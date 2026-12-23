@@ -196,7 +196,8 @@ async function makeImage(withAnswer) {
     const bg = g.createRadialGradient(0, 0, 0, 0, 0, 1300); bg.addColorStop(0, '#4d9bd6'); bg.addColorStop(.55, '#3179b4'); bg.addColorStop(1, '#2a6ca4')
     g.fillStyle = '#2a6ca4'; g.fillRect(0, 0, WD, 4200); g.save(); g.translate(WD / 2, 470); g.scale(1, 1.32); g.fillStyle = bg; g.fillRect(-WD, -500, WD * 2, 2000); g.restore()
   }
-  font(30); text('🀄 김마작 🀄', WD / 2, 78, '#ffffff', 'center')
+  try { await document.fonts.load('46px Brush', '김마작x아보카도') } catch {}
+  g.font = `42px Brush, ${FAMILY}`; text('🀄 김마작x아보카도 🥑', WD / 2, 66, '#fff', 'center')
   try { await document.fonts.load('60px Title', '뭘 버려야 할지 모름🥵') } catch {}
   g.font = `74px Title, ${FAMILY}`; text('뭘 버려야 할지 모름🥵', WD / 2, 152, '#fff', 'center')
   // 문제 판
