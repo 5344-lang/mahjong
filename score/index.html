@@ -121,6 +121,7 @@ h1{font-family:Title,'Pretendard Variable',Pretendard,sans-serif;font-weight:400
 #ad{margin:16px 0;text-align:center}#ad small{color:var(--cream)}#ad:has(ins[data-ad-status=unfilled]){display:none}
 .site{display:flex;justify-content:center;gap:22px;margin:0 0 16px}.site a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 0;opacity:.8}.site a[aria-current]{opacity:1;font-weight:700;box-shadow:0 2px 0 #fff}.site a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 .foot{display:block;margin:22px 0 0;padding:0 0 10px;text-align:center}.foot div{display:flex;flex-wrap:wrap;justify-content:center}.foot a{color:#fff;font-size:14.5px;font-weight:500;padding:9px 10px;text-decoration:none}.foot a:hover,.foot a[aria-current]{text-decoration:underline;text-underline-offset:4px}.foot .small a{font-size:13px;font-weight:400;opacity:.88}
+.howto{color:#fff;border-top:1px solid rgba(255,255,255,.28);margin:16px 0 0;padding:15px 4px 4px}.howto summary{font-weight:500;font-size:15px;color:#fff;cursor:pointer}.howto h2{color:#fff;font-size:16.5px;margin:18px 0 6px!important}
 </style>
 </head>
 <body>
@@ -129,12 +130,12 @@ h1{font-family:Title,'Pretendard Variable',Pretendard,sans-serif;font-weight:400
 <div class="site"><a href="/mahjong/">홈</a><a href="/mahjong/score/" aria-current=page>몇 판 몇 부</a><a href="/mahjong/nanikiru/">나니키루</a></div>
 <header><h1>화료는 했는데 점수를 모름🥵</h1></header>
 <div id="view"></div>
-<section class="card info">
+<details class="howto info"><summary>푸는 방법과 점수 계산</summary>
 <h2>이렇게 풀어요</h2>
 <ol><li>윗줄에서 장풍, 자풍, 본장, 리치를 확인해요. 동가면 친이에요.</li><li>패 모양을 보고 해당하는 역을 모두 눌러요. 도라는 표시패의 다음 패예요.</li><li>역과 도라를 더해 판을 고르고, 5판 미만이면 부도 골라요.</li><li>점수를 적고 정답 확인을 누르면 역과 부수의 이유가 나와요.</li></ol>
 <h2>점수가 정해지는 방법</h2>
 <p>기본점은 부 × 2<sup>(판+2)</sup>이에요. 자가 론하면 4배, 친이 론하면 6배를 받고 100점 단위로 올려요. 예를 들어 자가 3판 30부로 론하면 30 × 32 = 960, 4배는 3,840이라 3,900점이에요. 기본점이 2,000을 넘으면 만관이고, 5판부터는 부를 세지 않아요.</p>
-</section>
+</details>
 <aside id="ad" hidden></aside>
 <footer class="foot"><div><a href="/mahjong/guide/terms.html">용어 설명</a><a href="/mahjong/guide/yaku.html">역 목록</a><a href="/mahjong/guide/score.html">점수 계산법</a><a href="/mahjong/guide/fu.html">부 계산</a></div><div class="small"><a href="/mahjong/about.html">소개와 사용법</a><a href="/mahjong/privacy.html">개인정보처리방침</a><a href="https://mahjongboard.tistory.com">마작보드 블로그</a></div></footer>
 </main>
