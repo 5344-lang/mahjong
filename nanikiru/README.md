@@ -17,4 +17,4 @@
 ## 사용한 자료
 
 - 패 그림: [riichi-mahjong-tiles](https://github.com/FluffyStuff/riichi-mahjong-tiles) (CC0)
-- 글꼴: Pretendard, Bagel Fat One, Gasoek One, Dokdo (SIL Open Font License 1.1)
+- 글꼴: Pretendard, Bagel Fat One, Dokdo (SIL Open Font License 1.1)
