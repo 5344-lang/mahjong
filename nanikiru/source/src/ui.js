@@ -198,8 +198,8 @@ async function makeImage(withAnswer) {
   }
   try { await document.fonts.load('46px Brush', '김마작x아보카도') } catch {}
   g.font = `33px Brush, ${FAMILY}`; text('🀄 김마작x아보카도 🥑', WD / 2, 60, '#fff', 'center')
-  try { await document.fonts.load('60px Title', '뭘 버려야 할지 모름🥵') } catch {}
-  g.font = `74px Title, ${FAMILY}`; g.save(); g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = '#163a5c'; g.lineWidth = 12; g.strokeText('뭘 버려야 할지 모름🥵', WD / 2, 152); g.restore(); text('뭘 버려야 할지 모름🥵', WD / 2, 152, '#fff', 'center')
+  try { await document.fonts.load('60px Title', '뭘 버려야 할지 모름🤯') } catch {}
+  g.font = `74px Title, ${FAMILY}`; g.save(); g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = '#2468a0'; g.lineWidth = 12; g.strokeText('뭘 버려야 할지 모름🤯', WD / 2, 152); g.restore(); text('뭘 버려야 할지 모름🤯', WD / 2, 152, '#fff', 'center')
   // 문제 판
   let y = 190
   const BH = 640
