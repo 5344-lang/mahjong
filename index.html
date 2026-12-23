@@ -1810,7 +1810,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           const t = p.v ? tileKo(Array.isArray(p.v) ? p.v[0] : p.v) : "";
           if (p.t === "base") lines.push(["기본 부", p.fu, "화료하면 누구나 받고 시작하는 부예요."]);
           else if (p.t === "chiitoi") lines.push(["치또이쯔", 25, "치또이쯔는 다른 부를 더하지 않고 25부로 고정이에요."]);
-          else if (p.t === "closedRon") lines.push(["멘젠 론", 10, "멘젠(한 번도 울지 않은 손)으로 론해서 10부가 붙어요."]);
+          else if (p.t === "closedRon") lines.push(["멘젠 론", 10, "멘젠(한 번도 울지 않은 손패)로 론해서 10부가 붙어요."]);
           else if (p.t === "tsumo") lines.push(["쯔모", 2, "쯔모는 화료패를 내가 직접 뽑는 거예요. 2부가 붙어요."]);
           else if (p.t === "pinfuTsumo") lines.push(["핑후 쯔모", 0, "핑후로 쯔모하면 쯔모 2부를 붙이지 않고 20부예요."]);
           else if (p.t === "rinshanTsumo") lines.push(["영상 쯔모", 0, "이 룰에서는 영상패 쯔모에 부가 없어요."]);
@@ -1821,8 +1821,8 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
             const name = quad ? p.open ? "명깡" : "안깡" : p.open ? "밍커" : "안커";
             const byRon = !quad && p.open && !q.melds.some((m) => norm2(m.tiles[0]) === norm2(p.v[0]) && m.type === "pon");
             const base = quad ? p.open ? 8 : 16 : p.open ? 2 : 4;
-            const made = quad ? p.open ? "남의 패를 받아 깡했어요" : "내 패만으로 깡했어요" : byRon ? "론한 패로 완성해서 운 것(밍커)으로 쳐요" : p.open ? "퐁해서 만들었어요" : "내 손에서 만들었어요";
-            const what = { 안커: "안커는 남의 패 없이 내 손에서 모은 같은 패 3장이에요", 밍커: "밍커는 남의 패를 받아 완성한 같은 패 3장이에요", 안깡: "안깡은 내 손의 같은 패 4장으로 한 깡이에요", 명깡: "명깡은 남의 패를 쓴 같은 패 4장 깡이에요" }[name];
+            const made = quad ? p.open ? "남의 패를 받아 깡했어요" : "내 패만으로 깡했어요" : byRon ? "론한 패로 완성해서 운 것(밍커)으로 쳐요" : p.open ? "퐁해서 만들었어요" : "내 손패에서 만들었어요";
+            const what = { 안커: "안커는 남의 패 없이 내 손패에서 모은 같은 패 3장이에요", 밍커: "밍커는 남의 패를 받아 완성한 같은 패 3장이에요", 안깡: "안깡은 내 손패의 같은 패 4장으로 한 깡이에요", 명깡: "명깡은 남의 패를 쓴 같은 패 4장 깡이에요" }[name];
             lines.push([`${t} ${name}`, p.fu, `${what}. ${made}. ${josa2(name, "은", "는")} ${base}부${p.yaochuu ? `이고, 1·9·자패라 2배인 ${base * 2}부예요.` : "예요 (2~8 수패)."}`, keyOf(p.v)]);
           } else if (p.t === "wait" && p.w) {
             const note = { ryanmen: "양면은 23처럼 이어진 두 장이 1이나 4를 기다리는 모양이에요. 양쪽 두 종류를 기다리는 모양이라 부가 없어요.", shanpon: "샤보는 같은 패 2장짜리가 두 쌍인 모양이에요. 두 머리 중 하나가 커쯔가 되는 대기는 부가 없어요.", kanchan: "간짱은 46처럼 사이가 빈 모양이에요. 가운데 빠진 한 종류만 기다려서 2부예요.", penchan: "변짱은 끝이 막힌 모양이에요. 12에서 3, 89에서 7처럼 한쪽만 기다려서 2부예요.", tanki: "단기는 몸통 4개가 다 되고 한 장만 남은 모양이에요. 머리 한 장을 기다려서 2부예요." }[p.w];
@@ -1954,7 +1954,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           if (c > (t[0] === "0" ? t === "0p" ? 2 : 1 : 4)) return { error: "실제보다 많이 쓴 패가 있어요" };
         const closed = !isMenzen2(q) ? 0 : q.riichi;
         const kans = q.melds.some((m) => m.type.endsWith("kan"));
-        if (q.riichi && !isMenzen2(q)) return { error: "후로한 손은 리치할 수 없어요" };
+        if (q.riichi && !isMenzen2(q)) return { error: "후로한 손패는 리치할 수 없어요" };
         if (q.ippatsu && !q.riichi) return { error: "일발은 리치일 때만 가능해요" };
         if (q.kan && q.haitei) return { error: "영상·창깡과 해저·하저는 함께 고를 수 없어요" };
         if (q.kan && q.tsumo && !kans) return { error: "영상개화는 깡이 있어야 해요" };
@@ -2623,7 +2623,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
       table(["이럴 때", "부수"], [["안 울고 론", "40부"], ["안 울고 쯔모", "30부"], ["울었음 (치)", "30부"]]),
       h("h4", null, "3. 커쯔나 깡이 있으면 20부에서 더하기"),
       table(["이럴 때", "더하기"], [["안 울고 론", "+10"], ["쯔모", "+2"], ["머리가 백·발·중, 장풍, 자풍", "+2"], ["간짱·변짱·단기 대기", "+2"]]),
-      table(["커쯔와 깡", "2~8", "1·9·글자"], [["퐁, 론으로 완성한 커쯔", "+2", "+4"], ["내 손에서 모은 커쯔 (안커)", "+4", "+8"], ["명깡", "+8", "+16"], ["안깡", "+16", "+32"]]),
+      table(["커쯔와 깡", "2~8", "1·9·글자"], [["퐁, 론으로 완성한 커쯔", "+2", "+4"], ["내 손패에서 모은 커쯔 (안커)", "+4", "+8"], ["명깡", "+8", "+16"], ["안깡", "+16", "+32"]]),
       h("p", null, "다 더한 뒤 10 단위로 올려요. 32부면 40부예요. 머리가 장풍이면서 자풍이면 +4예요.")
     );
     el.ontoggle = () => {
@@ -2683,10 +2683,10 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
       return h(
         "div",
         { className: "trip" },
-        h("div", { className: "tl" }, show(g), h("small", null, g.called ? `${MELD[g.called]}한 패` : g.win && !q.tsumo ? "론패로 완성한 패" : "손에 있던 패"), done ? h("b", null, `+${v}`) : null),
-        ask("o" + i, !g.closedTrip, kan ? [[true, "명깡"], [false, "안깡"]] : [[true, "퐁했거나 론으로 완성"], [false, "내 손에서 모음"]]),
+        h("div", { className: "tl" }, show(g), h("small", null, g.called ? `${MELD[g.called]}한 패` : g.win && !q.tsumo ? "론패로 완성한 패" : "손패에 있던 패"), done ? h("b", null, `+${v}`) : null),
+        ask("o" + i, !g.closedTrip, kan ? [[true, "명깡"], [false, "안깡"]] : [[true, "퐁했거나 론으로 완성"], [false, "내 손패에서 모음"]]),
         ask("h" + i, edge(norm(g.tiles[0])), [[false, "2~8"], [true, "1·9·글자패"]]),
-        done ? term(kan ? x ? "명깡" : "안깡" : x ? "밍커" : "안커", `${kan ? x ? "남의 패를 받아 깡한 것" : "내 패 4장으로만 깡한 것" : x ? "남의 패로 완성한 같은 패 3장" : "내 손에서 모은 같은 패 3장"}이에요. 2~8이면 ${tripFu(g, x, false)}부${y ? `, 1·9·글자패는 2배라서 ${v}부예요.` : "예요. 1·9·글자패였다면 2배예요."}`) : null
+        done ? term(kan ? x ? "명깡" : "안깡" : x ? "밍커" : "안커", `${kan ? x ? "남의 패를 받아 깡한 것" : "내 패 4장으로만 깡한 것" : x ? "남의 패로 완성한 같은 패 3장" : "내 손패에서 모은 같은 패 3장"}이에요. 2~8이면 ${tripFu(g, x, false)}부${y ? `, 1·9·글자패는 2배라서 ${v}부예요.` : "예요. 1·9·글자패였다면 2배예요."}`) : null
       );
     })) : step("③", "같은 패 3장", say("이 문제에는 없어요. 넘어가도 돼요."));
     const keys = Object.keys(right), left = keys.filter((k) => A[k] === void 0).length;
