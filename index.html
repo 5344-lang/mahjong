@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>김마작의 마작 연습장: 점수 퀴즈와 계산법</title>
+<title>김마작의 마작 연습장: 점수 맞히기와 나니키루</title>
 <meta name="description" content="리치마작 점수 퀴즈, 나니키루, 점수 계산법, 부 계산, 역 목록을 모은 무료 연습장이에요.">
 <meta name="google-adsense-account" content="ca-pub-0542794622304512">
 <link rel="canonical" href="https://5344-lang.github.io/mahjong/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="김마작의 마작 연습장: 점수 퀴즈와 계산법">
+<meta property="og:title" content="김마작의 마작 연습장: 점수 맞히기와 나니키루">
 <meta property="og:description" content="리치마작 점수 퀴즈, 나니키루, 점수 계산법, 부 계산, 역 목록을 모은 무료 연습장이에요.">
 <meta property="og:url" content="https://5344-lang.github.io/mahjong/">
 <meta property="og:image" content="https://5344-lang.github.io/mahjong/og.png">
@@ -24,16 +24,14 @@ h1{margin:4px 0 0;font-size:clamp(25px,7.4vw,36px);line-height:1.3;font-weight:8
 main{width:100%;max-width:860px;margin:0 auto;display:grid;gap:16px}
 .door{display:block;text-align:center;text-decoration:none;color:#fdf6e3;border:3px solid #c9a45c;border-radius:22px;padding:22px 14px 20px;box-shadow:inset 0 0 40px rgba(0,0,0,.28),0 8px 20px rgba(0,0,0,.3);transition:transform .12s}
 .door:hover{transform:translateY(-3px)}.door:active{transform:translateY(1px)}
-.door:focus-visible,footer a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.door:focus-visible,.foot a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 .score{background:#1f5c46}.cut{background:#1f4a75}
 .door h2{margin:0;font-size:clamp(20px,5.8vw,25px);line-height:1.3;font-weight:800}
 .door p{margin:5px 0 0;font-size:15.5px}
 .tiles{display:flex;justify-content:center;gap:3px;margin:15px 0 18px}.tiles img{width:32px;height:43px;padding:3px;border-radius:5px;background:#f5f0eb;box-shadow:0 3px 0 #d9b25a}
 .tiles .up{transform:translateY(-9px);box-shadow:0 3px 0 #d9b25a,0 0 0 3px #ff8a1f}.tiles .gap{margin-left:9px}
 .go{display:inline-block;background:#fdf6e3;color:#2b2116;border-radius:999px;padding:9px 26px;font-weight:800;box-shadow:0 3px 0 #c9a45c}
-footer{max-width:860px;margin:24px auto 0;text-align:center}
-footer div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px}footer a{color:#fdf6e3;font-size:14.5px;padding:9px 10px;text-decoration:none}footer a:hover{text-decoration:underline}
-footer .small a{font-size:13px;opacity:.8}
+.foot{display:block;margin:22px 0 0;padding:0 0 10px;text-align:center}.foot div{display:flex;flex-wrap:wrap;justify-content:center}.foot a{color:#fdf6e3;font-size:14.5px;font-weight:600;padding:9px 10px;text-decoration:none}.foot a:hover,.foot a[aria-current]{text-decoration:underline;text-underline-offset:4px}.foot .small a{font-size:13px;font-weight:400;opacity:.75}
 #ad{max-width:860px;margin:16px auto 0;text-align:center}
 @media(min-width:720px){main{grid-template-columns:1fr 1fr}.door{padding:34px 20px 30px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
@@ -55,10 +53,7 @@ footer .small a{font-size:13px;opacity:.8}
 <span class="go">버릴 패 고르기</span>
 </a>
 </main>
-<footer>
-<div><a href="/mahjong/guide/score.html">점수 계산법</a><a href="/mahjong/guide/fu.html">부 계산</a><a href="/mahjong/guide/yaku.html">역 목록</a><a href="/mahjong/guide/how-to.html">점수 퀴즈 사용법</a></div>
-<div class="small"><a href="/mahjong/about.html">소개</a><a href="/mahjong/privacy.html">개인정보처리방침</a><a href="https://mahjongboard.tistory.com">마작보드 블로그</a></div>
-</footer>
+<footer class="foot"><div><a href="/mahjong/guide/terms.html">용어 설명</a><a href="/mahjong/guide/yaku.html">역 목록</a><a href="/mahjong/guide/score.html">점수 계산법</a><a href="/mahjong/guide/fu.html">부 계산</a></div><div class="small"><a href="/mahjong/about.html">소개와 사용법</a><a href="/mahjong/privacy.html">개인정보처리방침</a><a href="https://mahjongboard.tistory.com">마작보드 블로그</a></div></footer>
 <aside id="ad" hidden></aside>
 <script src="/mahjong/ads.js" defer></script>
 </body>
