@@ -9,7 +9,7 @@
 ## 사용한 자료
 
 - 점수 계산: [riichi, agari, syanten](https://github.com/takayama-lily) (MIT License, Copyright (c) 2020 takayama-lily). 라이선스 전문은 `score/index.html` 안에 있어요.
-- 글꼴: Pretendard, Bagel Fat One (SIL Open Font License 1.1)
+- 글꼴: Pretendard, Bagel Fat One, Gasoek One, Dokdo (SIL Open Font License 1.1)
 
 ## 파일
 

@@ -1,3 +1,4 @@
+import re
 import sys;sys.path.insert(0,'/home/claude/quiz')
 from footer import footer,FOOT
 # 나니키루를 5344-lang/mahjong 저장소의 nanikiru/ 용으로 바꿔 넣는다
@@ -23,6 +24,8 @@ s=s.replace(f,footer()+'\n'+f).replace('</style>',FOOT+'</style>',1)
 s=s.replace('<small>🀄 김마작x아보카도 🥑</small>','<small><a href="/mahjong/">🀄 김마작x아보카도 🥑</a></small>')
 s=s.replace('</style>','.site{display:flex;justify-content:center;gap:22px;margin:-8px 0 18px}.site a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 0;opacity:.8}.site a[aria-current]{opacity:1;font-weight:700;box-shadow:0 2px 0 #fff}.site a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}\n'+'</style>',1).replace('<main>\n<header>','<main>\n'+'<div class="site"><a href="/mahjong/">홈</a><a href="/mahjong/score/">몇 판 몇 부</a><a href="/mahjong/nanikiru/" aria-current=page>나니키루</a></div>'+'\n<header>',1)
 assert s.count('class="site"')==1
+s,n=re.subn(r'<main>\n(<div class="site">.*?</div>)\n<header><small>(.*?)</small>',r'<main>\n<div class="sign">\2</div>\n\1\n<header>',s,count=1,flags=re.S);assert n==1
+s=s.replace('header small{display:block;margin-bottom:4px;','.sign a{color:#fff!important;text-decoration:none}.sign{color:#fff;text-align:center;margin:-10px 0 12px;').replace('margin:-8px 0 18px}.site a','margin:0 0 16px}.site a')
 open(O+'/index.html','w').write(s)
 S=O+'/source';shutil.rmtree(S,ignore_errors=True);shutil.copytree(N+'/src',S+'/src',ignore=shutil.ignore_patterns('worker.txt'));os.makedirs(S+'/gen')
 for x in ('ev.cpp','live.cpp','live.wasm','fit.js','bank.js'):shutil.copy(N+'/gen/'+x,S+'/gen/')

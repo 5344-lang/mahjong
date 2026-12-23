@@ -197,7 +197,7 @@ async function makeImage(withAnswer) {
     g.fillStyle = '#2a6ca4'; g.fillRect(0, 0, WD, 4200); g.save(); g.translate(WD / 2, 470); g.scale(1, 1.32); g.fillStyle = bg; g.fillRect(-WD, -500, WD * 2, 2000); g.restore()
   }
   try { await document.fonts.load('46px Brush', '김마작x아보카도') } catch {}
-  g.font = `42px Brush, ${FAMILY}`; text('🀄 김마작x아보카도 🥑', WD / 2, 66, '#fff', 'center')
+  g.font = `33px Brush, ${FAMILY}`; text('🀄 김마작x아보카도 🥑', WD / 2, 60, '#fff', 'center')
   try { await document.fonts.load('60px Title', '뭘 버려야 할지 모름🥵') } catch {}
   g.font = `74px Title, ${FAMILY}`; text('뭘 버려야 할지 모름🥵', WD / 2, 152, '#fff', 'center')
   // 문제 판
