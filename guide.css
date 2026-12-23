@@ -1,6 +1,6 @@
 :root{--felt:#174b39;--felt2:#1f5c46;--gold:#c9a45c;--cream:#fdf6e3;--fg:#2b2116;--mute:#6b604f;--line:#e4d3a8;--red:#8c2318;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--felt);color:var(--fg);font:16px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html{background:#071a13}body{margin:0;min-height:100vh;background:radial-gradient(120% 620px at 50% 170px,#1b5a43 0%,#0f3527 48%,#071a13 100%) no-repeat #071a13;color:var(--fg);font:16px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 header{text-align:center;padding:22px 14px 10px}header a{color:#d9bd76;text-decoration:none;font-weight:700}
 nav,footer{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:0 10px}
 nav a,footer a{color:var(--cream);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px}
