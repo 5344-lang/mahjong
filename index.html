@@ -55,11 +55,26 @@ button.miss{border:2px dashed var(--green);color:var(--green);font-weight:800}
 .segs{display:flex;flex:1.5;background:var(--felt2);border:1px solid var(--gold);border-radius:999px;padding:3px}.segs button{flex:1 1 auto;height:34px;padding:0 8px;background:transparent;border:0;box-shadow:none;color:var(--cream)}.segs button.on{background:var(--cream);color:var(--felt);box-shadow:none}
 .picker .fresh{flex:1;font-weight:800}
 .fixed{border:1px dashed var(--line);border-radius:999px;padding:6px 14px;color:#a99d86;font-weight:600;cursor:default}.fixed.on{border:1px solid var(--felt2);background:var(--felt2);color:var(--cream);box-shadow:0 2px 0 #0f3326}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}nav button{padding:11px;font-weight:800}nav button.on{background:var(--cream);color:var(--felt);border-color:var(--gold);box-shadow:0 3px 0 var(--gold)}
+nav{display:flex;justify-content:center;gap:26px;margin-bottom:12px}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none;color:#cfe0d5;padding:8px 2px;font-size:15px}nav button.on{background:none;color:var(--cream);border-color:var(--gold);box-shadow:none;font-weight:800}
 .total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:var(--felt2);color:var(--cream);border-radius:12px;padding:8px 16px}.total b{font-size:24px}
 .verdict{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.verdict span{border-radius:999px;padding:3px 12px;color:#fff;font-weight:800;font-size:13px}.verdict .ok{background:var(--green)}.verdict .ng{background:var(--red)}
 .res{font-size:23px;font-weight:800;color:var(--felt)}.sub{color:var(--mute);font-size:13px}.total-han{text-align:center;font-size:20px;font-weight:800;color:var(--felt);background:var(--cream);border-radius:12px;padding:8px;margin:12px 0}.msg{color:var(--red);font-weight:700}
 .item{margin:8px 0}.line{display:flex;justify-content:space-between;gap:10px}.item .line b{font-size:15px}.item .line span{font-weight:800}.why{margin:1px 0 0;color:var(--mute);font-size:13.5px}
+.note{margin:8px 0;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:600}.note.ban{background:#ffe27a;color:#4a3500}.note.down{background:#e4f0ea;color:var(--felt)}
+.card button.ban{background:#ffd23f;border-color:#d9a900;color:#3a2500;box-shadow:0 2px 0 #d9a900}
+.fumode{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:15px}.fumode .segs{flex:1}.fumode .segs button{height:34px;padding:0 6px;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}.guide p{margin:6px 0}.guide .sum{font-size:17px;font-weight:700;color:var(--felt)}.guide .sum small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+.guide h4{margin:0 0 8px;font-size:14px;color:#8c2318}.step{border-top:1px solid var(--line);padding:12px 0 6px;margin-top:10px}.guide .row{margin:7px 0;gap:6px}.guide .row button{padding:6px 11px;font-size:13px}
+.gt{display:flex;gap:2px}.gt .t{width:30px;height:40px}.gt .t.hit{outline:3px solid #ee8a12;outline-offset:-1px}.sets{display:flex;flex-wrap:wrap;gap:8px}.term{background:#f3efe2;border-radius:10px;padding:7px 10px;font-size:13.5px}.term b{color:#8c2318}.item .gt{margin:5px 0}.item .gt .t{width:27px;height:36px}
+#result{container-type:inline-size}.handline{display:flex;justify-content:center;gap:7px;margin:10px 0 12px}.handline .gt{gap:1px}.handline .gt .t{--w:min(34px,calc((100cqw - var(--g)*7px - var(--n)*1px)/var(--n)));width:var(--w);height:calc(var(--w)*4/3)}.handline .gt .t.hit{outline-width:2px}
+.trip+.trip{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.tl{display:flex;align-items:center;gap:10px}.tl small{color:var(--mute)}.tl b{margin-left:auto;font-size:16px;color:var(--felt)}
+.go{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}.go .cta{margin:0}button.skip{background:none;border:0;box-shadow:none;color:var(--mute);text-decoration:underline;font-size:14px}button.cta:disabled{opacity:.4;cursor:default}
+.done{padding-top:12px;padding-bottom:12px}.done h2{display:flex;justify-content:space-between;margin:0;font-size:16px;color:var(--green)}.done p{margin:4px 0 0;font-size:14px;color:var(--mute)}.quizline{font-size:26px;font-weight:800;color:var(--felt);margin:4px 0 10px}.quizline small{font-size:16px;color:var(--mute)}
+.table>summary{font-size:16px;font-weight:800;color:var(--felt);padding:2px 0}#step3 p:not(.quizline){color:var(--mute);font-size:13.5px}
+.segrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.segrow .segs{flex:1 1 100px}.table table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.table th,.table td{padding:8px 3px;border-bottom:1px solid var(--line);text-align:center;font-weight:700;white-space:nowrap}.table th{color:var(--mute);font-size:13px}.table td.l{color:var(--mute);font-weight:500;font-size:13px}.table td,.table td button{white-space:pre-line;line-height:1.3}.table .hot{background:#fff3cf}.table .none{color:#c9bd9f}
+.table td button{padding:4px 0;width:100%;min-width:52px;border-radius:9px;font-size:14px;box-shadow:none}.table td .hid{background:var(--felt2);color:var(--cream);border-color:var(--felt2)}.table td .seen{border-color:transparent;background:transparent}.tw{overflow-x:auto}.table p{font-size:13.5px;color:var(--mute)}
+.fuhint{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px}.fuhint summary{padding:10px 0;font-size:14px;color:var(--felt2)}.fuhint h4{margin:12px 0 4px;font-size:14px;color:var(--felt)}.fuhint p{margin:8px 0 12px;font-size:13.5px;color:var(--fg)}
+.fuhint table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}.fuhint th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:left}.fuhint th,.fuhint td{padding:5px 0;border-bottom:1px solid var(--line)}.fuhint .n,.fuhint th:not(:first-child){text-align:right;white-space:nowrap;padding-left:12px}.fuhint .n{font-weight:800}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700}.sit-fold summary{font-size:14px;color:var(--felt2);padding:6px 0}
 .zone{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;margin:6px 0;min-height:66px;cursor:pointer}.zone.sel{border-color:var(--felt2);background:#eef6f1}.zone small{display:block;color:var(--mute)}
 .tray{margin:10px 0}.pal{margin:6px 0;gap:3px;flex-wrap:nowrap}.card .pal button.t{width:min(30px,calc((100vw - 96px)/10));height:auto;aspect-ratio:3/4}
@@ -1607,6 +1622,22 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
   var require_core = __commonJS({
     "src/core.js"(exports, module) {
       var Riichi = require_riichi();
+      var libFu = Riichi.prototype.calcFu;
+      Riichi.prototype.calcFu = function() {
+        libFu.call(this);
+        const res = this.tmpResult, w = this.agari, wait = res.pattern.find((p) => p.t === "wait");
+        if (!wait || wait.fu) return;
+        if (!this.isTsumo && wait.w === "shanpon" && wait.v.length === 3) return;
+        for (const v of this.currentPattern) {
+          if (typeof v === "string" || v.furo || v.length !== 3 || v[0] === v[1]) continue;
+          const kind = v[1] === w ? "kanchan" : v[0] === w && v[2][0] === "9" || v[2] === w && v[0][0] === "1" ? "penchan" : null;
+          if (!kind) continue;
+          Object.assign(wait, { w: kind, fu: 2, v });
+          res.pattern = res.pattern.filter((p) => p.t !== "openPinfu");
+          res.fu = Math.max(30, Math.ceil(res.pattern.reduce((a, p) => a + p.fu, 0) / 10) * 10);
+          return;
+        }
+      };
       var T2 = /^([0-9][mps]|[1-7]z)$/;
       var YAKU_KO = { 国士無双十三面待ち: "국사무쌍 13면", 国士無双: "국사무쌍", 純正九蓮宝燈: "순정구련보등", 九蓮宝燈: "구련보등", 四暗刻単騎待ち: "스안커 단기", 四暗刻: "스안커", 大四喜: "대사희", 小四喜: "소사희", 大三元: "대삼원", 字一色: "자일색", 緑一色: "녹일색", 清老頭: "청노두", 四槓子: "스깡쯔", 天和: "천화", 地和: "지화", 清一色: "청일색", 混一色: "혼일색", 二盃口: "량페코", 純全帯么九: "준찬타", 混全帯么九: "찬타", 対々和: "또이또이", 混老頭: "혼노두", 三槓子: "산깡쯔", 小三元: "소삼원", 三色同刻: "삼색동각", 三暗刻: "산안커", 七対子: "치또이쯔", ダブル立直: "더블리치", 一気通貫: "일기통관", 三色同順: "삼색동순", 断么九: "탕야오", 平和: "핑후", 一盃口: "이페코", 門前清自摸和: "멘젠쯔모", 立直: "리치", 一発: "일발", 嶺上開花: "영상개화", 搶槓: "창깡", 海底摸月: "해저로월", 河底撈魚: "하저로어", 場風東: "장풍 동", 場風南: "장풍 남", 場風西: "장풍 서", 場風北: "장풍 북", 自風東: "자풍 동", 自風南: "자풍 남", 自風西: "자풍 서", 自風北: "자풍 북", 役牌白: "역패 백", 役牌発: "역패 발", 役牌中: "역패 중", ドラ: "도라", 裏ドラ: "뒷도라", 赤ドラ: "적도라" };
       var norm2 = (t) => t[0] === "0" ? "5" + t[1] : t;
@@ -1674,7 +1705,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         적도라: "빨간 5"
       };
       var WAIT = { ryanmen: "양면", kanchan: "간짱", penchan: "변짱", tanki: "단기", shanpon: "샤보" };
-      var up100 = (n) => Math.ceil(n / 100) * 100;
+      var up1002 = (n) => Math.ceil(n / 100) * 100;
       var Calc = class extends Riichi {
         calcTen() {
           super.calcTen();
@@ -1682,7 +1713,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         }
       };
       var hasFinal = (w) => (w.charCodeAt(w.length - 1) - 44032) % 28 > 0;
-      var josa = (w, a, b) => w + (hasFinal(w) ? a : b);
+      var josa2 = (w, a, b) => w + (hasFinal(w) ? a : b);
       var SUIT_KO = { m: "만", p: "통", s: "삭" };
       var isSeq = (g) => g.length === 3 && norm2(g[0]) !== norm2(g[1]);
       var groupKo = (g) => isSeq(g) ? g.map((t) => norm2(t)[0]).join("") + SUIT_KO[g[0][1]] : `${tileKo(g[0])} ${g.length === 2 || g.length === 4 ? "깡" : "3장"}`;
@@ -1728,9 +1759,9 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           창깡: "상대가 가깡하는 패로 론했어요.",
           천화: "친이 처음 받은 14장으로 화료했어요.",
           지화: "자가 첫 쯔모로 화료했어요.",
-          핑후: `몸통 4개가 모두 슌쯔(${list(seqs)})이고, 머리 ${pair ? josa(tileKo(pair), "은", "는") : ""} 역패가 아니에요. ${waitSet && waitSet.v ? groupKo(waitSet.v) + "를 " : ""}양면으로 기다려 ${tileKo(q.win)}에 화료했어요.`,
+          핑후: `몸통 4개가 모두 슌쯔(${list(seqs)})이고, 머리 ${pair ? josa2(tileKo(pair), "은", "는") : ""} 역패가 아니에요. ${waitSet && waitSet.v ? groupKo(waitSet.v) + "를 " : ""}양면으로 기다려 ${tileKo(q.win)}에 화료했어요.`,
           탕야오: "모든 패가 2~8 수패예요. 1·9와 자패가 하나도 없어요.",
-          이페코: `같은 슌쯔 ${josa(dup()[0] || "", "이", "가")} 2개 있고, 울지 않았어요.`,
+          이페코: `같은 슌쯔 ${josa2(dup()[0] || "", "이", "가")} 2개 있고, 울지 않았어요.`,
           량페코: `같은 슌쯔 2개짜리가 두 쌍(${dup().join(", ")})이에요.`,
           "장풍 동": wind(1) + "이 장풍이에요.",
           "장풍 남": wind(2) + "이 장풍이에요.",
@@ -1772,6 +1803,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         };
       }
       var KAZE_KO = ["동", "남", "서", "북"];
+      var keyOf = (v) => [].concat(v).map(norm2).join();
       function fuLines(pattern, q) {
         const lines = [];
         for (const p of pattern) {
@@ -1783,7 +1815,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           else if (p.t === "pinfuTsumo") lines.push(["핑후 쯔모", 0, "핑후로 쯔모하면 쯔모 2부를 붙이지 않고 20부예요."]);
           else if (p.t === "rinshanTsumo") lines.push(["영상 쯔모", 0, "이 룰에서는 영상패 쯔모에 부가 없어요."]);
           else if (p.t === "openPinfu") lines.push(["울어서 만든 핑후 모양", 10, "울었고 붙은 부가 하나도 없으면 30부로 쳐요."]);
-          else if (p.t === "yakuhaiPair") lines.push([`머리 ${t}`, p.fu, `머리는 같은 패 2장이에요. 역패(삼원패·장풍·자풍)를 머리로 써서 2부가 붙어요.`]);
+          else if (p.t === "yakuhaiPair") lines.push([`머리 ${t}`, p.fu, p.double ? "머리는 같은 패 2장이에요. 장풍이면서 자풍인 패(연풍패)라 2부씩 두 번, 4부가 붙어요." : "머리는 같은 패 2장이에요. 역패(삼원패·장풍·자풍)를 머리로 써서 2부가 붙어요.", keyOf(p.v)]);
           else if (p.t === "quad" || p.t === "triplet") {
             const quad = p.t === "quad";
             const name = quad ? p.open ? "명깡" : "안깡" : p.open ? "밍커" : "안커";
@@ -1791,10 +1823,10 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
             const base = quad ? p.open ? 8 : 16 : p.open ? 2 : 4;
             const made = quad ? p.open ? "남의 패를 받아 깡했어요" : "내 패만으로 깡했어요" : byRon ? "론한 패로 완성해서 운 것(밍커)으로 쳐요" : p.open ? "퐁해서 만들었어요" : "내 손에서 만들었어요";
             const what = { 안커: "안커는 남의 패 없이 내 손에서 모은 같은 패 3장이에요", 밍커: "밍커는 남의 패를 받아 완성한 같은 패 3장이에요", 안깡: "안깡은 내 손의 같은 패 4장으로 한 깡이에요", 명깡: "명깡은 남의 패를 쓴 같은 패 4장 깡이에요" }[name];
-            lines.push([`${t} ${name}`, p.fu, `${what}. ${made}. ${name}는 ${base}부${p.yaochuu ? `이고, 1·9·자패라 2배인 ${base * 2}부예요.` : "예요 (2~8 수패)."}`]);
+            lines.push([`${t} ${name}`, p.fu, `${what}. ${made}. ${josa2(name, "은", "는")} ${base}부${p.yaochuu ? `이고, 1·9·자패라 2배인 ${base * 2}부예요.` : "예요 (2~8 수패)."}`, keyOf(p.v)]);
           } else if (p.t === "wait" && p.w) {
             const note = { ryanmen: "양면은 23처럼 이어진 두 장이 1이나 4를 기다리는 모양이에요. 양쪽 두 종류를 기다리는 모양이라 부가 없어요.", shanpon: "샤보는 같은 패 2장짜리가 두 쌍인 모양이에요. 두 머리 중 하나가 커쯔가 되는 대기는 부가 없어요.", kanchan: "간짱은 46처럼 사이가 빈 모양이에요. 가운데 빠진 한 종류만 기다려서 2부예요.", penchan: "변짱은 끝이 막힌 모양이에요. 12에서 3, 89에서 7처럼 한쪽만 기다려서 2부예요.", tanki: "단기는 몸통 4개가 다 되고 한 장만 남은 모양이에요. 머리 한 장을 기다려서 2부예요." }[p.w];
-            lines.push([`${WAIT[p.w]} 대기 (${tileKo(q.win)})`, p.fu, note]);
+            lines.push([`${WAIT[p.w]} 대기 (${tileKo(q.win)})`, p.fu, note, "win"]);
           }
         }
         return lines;
@@ -1815,19 +1847,19 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
             lines.push(`기본점 = 부 × 2^(판+2) = ${r.fu} × ${2 ** (r.han + 2)} = ${raw}`);
           }
         }
-        const part = (m) => `${base} × ${m} = ${base * m}${up100(base * m) !== base * m ? ` → ${up100(base * m)}` : ""}`;
+        const part = (m) => `${base} × ${m} = ${base * m}${up1002(base * m) !== base * m ? ` → ${up1002(base * m)}` : ""}`;
         if (!q.tsumo) lines.push(`${oya ? "친" : "자"} 론: ${part(oya ? 6 : 4)}`);
-        else if (oya) lines.push(`친 쯔모: 한 사람당 ${part(2)}`, `합계 ${up100(base * 2)} × 3 = ${r.ten}`);
-        else lines.push(`자 쯔모: 친은 ${part(2)}`, `다른 자는 ${part(1)}`, `합계 ${up100(base * 2)} + ${up100(base)} × 2 = ${r.ten}`);
+        else if (oya) lines.push(`친 쯔모: 한 사람당 ${part(2)}`, `합계 ${up1002(base * 2)} × 3 = ${r.ten}`);
+        else lines.push(`자 쯔모: 친은 ${part(2)}`, `다른 자는 ${part(1)}`, `합계 ${up1002(base * 2)} + ${up1002(base)} × 2 = ${r.ten}`);
         if (!q.tsumo || !oya) lines.push("100점 미만은 올림");
         return lines;
       }
       function payText(han, fu, q) {
         const base = han >= 13 ? 8e3 : han >= 11 ? 6e3 : han >= 8 ? 4e3 : han >= 6 ? 3e3 : han >= 5 ? 2e3 : Math.min(2e3, fu * 2 ** (han + 2));
         const oya = q.jikaze === 1, x = q.honba || 0;
-        if (!q.tsumo) return `${up100(base * (oya ? 6 : 4)) + 300 * x}`;
-        if (oya) return `${up100(base * 2) + 100 * x} 올`;
-        return `${up100(base) + 100 * x} / ${up100(base * 2) + 100 * x}`;
+        if (!q.tsumo) return `${up1002(base * (oya ? 6 : 4)) + 300 * x}`;
+        if (oya) return `${up1002(base * 2) + 100 * x} 올`;
+        return `${up1002(base) + 100 * x} / ${up1002(base * 2) + 100 * x}`;
       }
       function groupsOf(r, q, names) {
         const pool = [...q.hand, q.win, ...q.melds.flatMap((m) => m.tiles)];
@@ -1841,7 +1873,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           const a = [].concat(v);
           const full = typeof v === "string" ? [v, v] : a.length === 1 ? [a[0], a[0], a[0]] : a.length === 2 ? [a[0], a[0], a[0], a[0]] : a;
           const pair = full.length === 2, seq = !pair && isSeq(full);
-          return { key: key(v), pair, seq, tiles: sortTiles2(full.map(take)), name: pair ? "머리" : seq ? "슌쯔" : "커쯔", fu: 0, yaku: [], wait: "", closedTrip: false };
+          return { key: key(v), pair, seq, tiles: sortTiles2(full.map(take)), name: pair ? "머리" : seq ? "슌쯔" : "커쯔", fu: 0, yaku: [], wait: "", closedTrip: false, called: "" };
         });
         if (!groups.length || pool.length) return { groups: [], whole: names };
         for (const p of r.pattern || []) {
@@ -1856,6 +1888,10 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           if (p.t === "yakuhaiPair") g.name = "역패 머리";
           if (p.t === "wait" && p.w) g.wait = WAIT[p.w] + " 대기";
         }
+        for (const m of q.melds) {
+          const k = sortTiles2(m.tiles).map(norm2).join(), same = groups.filter((x) => !x.called && x.tiles.map(norm2).join() === k), g = same.find((x) => !x.wait) || same[0];
+          if (g) g.called = m.type;
+        }
         const win = norm2(q.win);
         if (names.includes("핑후")) {
           const g = groups.find((x) => x.seq && (norm2(x.tiles[0]) === win && +win[0] < 7 || norm2(x.tiles[2]) === win && +win[0] > 3));
@@ -1864,6 +1900,17 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         if (names.includes("치또이쯔")) {
           const g = groups.find((x) => x.key === win);
           if (g) g.wait = "단기 대기";
+        }
+        const winG = groups.find((g) => g.wait) || groups.find((g) => !g.called && g.tiles.some((t) => norm2(t) === win));
+        if (winG) {
+          winG.win = true;
+          if (!winG.tiles.includes(q.win)) {
+            const other = groups.find((g) => g.tiles.includes(q.win)), i = winG.tiles.findIndex((t) => norm2(t) === win);
+            if (other && i >= 0) {
+              const j = other.tiles.indexOf(q.win);
+              [winG.tiles[i], other.tiles[j]] = [other.tiles[j], winG.tiles[i]];
+            }
+          }
         }
         const first = (g) => norm2(g.tiles[0]);
         const mark = (name, list) => list.forEach((g) => g.yaku.push(name));
@@ -1927,7 +1974,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         if (q.kan) extra += "k";
         if (q.first) extra += "t";
         s += "+" + extra;
-        const r = new Calc(s, { allLocalYaku: false }).calc();
+        const r = new Calc(s, { allLocalYaku: false, doubleWindFu: true }).calc();
         if (!r.isAgari) return { error: "화료 모양이 아니에요" };
         if (!r.yakuman && !r.han) return { error: "역이 없어요 (도라만으로는 화료할 수 없어요)" };
         let pay;
@@ -1942,7 +1989,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         const why = reasons(r, q);
         const yakuInfo = yaku.map(([n, v]) => {
           let desc = why[n] || YAKU_DESC2[n] || "";
-          const doraWhy = (list2) => list2.map((d) => `표시패가 ${josa(tileKo(d), "이라서", "라서")} 다음 패인 ${josa(tileKo(doraOf(d)), "이", "가")} 도라예요.`).join(" ");
+          const doraWhy = (list2) => list2.map((d) => `표시패가 ${josa2(tileKo(d), "이라서", "라서")} 다음 패인 ${josa2(tileKo(doraOf(d)), "이", "가")} 도라예요.`).join(" ");
           if (n === "도라") desc = doraWhy(q.dora);
           if (n === "뒷도라") desc = "리치로 화료해서 뒷도라도 봐요. " + doraWhy(q.ura);
           if (n === "적도라") desc = "빨간 5는 1장에 1판이에요.";
@@ -1958,7 +2005,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         const shapeNames = yaku.map((y) => y[0]).filter((n) => !["리치", "더블리치", "일발", "멘젠쯔모", "해저로월", "하저로어", "영상개화", "창깡", "천화", "지화", "도라", "뒷도라", "적도라"].includes(n));
         return { ...groupsOf(r, q, shapeNames), honba, honbaAdd: 300 * honba, base: r.ten, tsumo: q.tsumo, fuLines: fl, fuSum: fl.reduce((a, l) => a + l[1], 0), scoreLines: lines, yakuInfo, han: r.yakuman ? 13 : Math.min(r.han, 13), rawHan: r.han, fu: r.fu, ten: r.ten + 300 * honba, yakuman: r.yakuman, pay, yaku, name };
       }
-      module.exports = { payText, YAKU_DESC: YAKU_DESC2, blank: blank2, solve: solve2, doraOf, sortTiles: sortTiles2, meldOk, norm: norm2, isMenzen: isMenzen2, T: T2 };
+      module.exports = { payText, YAKU_DESC: YAKU_DESC2, blank: blank2, solve: solve2, doraOf, sortTiles: sortTiles2, meldOk, norm: norm2, isMenzen: isMenzen2, T: T2, josa: josa2 };
     }
   });
 
@@ -2021,6 +2068,18 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           q.riichi = 1;
           q.ippatsu = chance(0.1);
         }
+        for (const s of SUIT) {
+          const five = "5" + s, spots = [];
+          if (q.win === five) spots.push(() => {
+            q.win = "0" + s;
+          });
+          for (const a of [q.hand, ...q.melds.map((m) => m.tiles)]) a.forEach((t, i) => {
+            if (t === five) spots.push(() => {
+              a[i] = "0" + s;
+            });
+          });
+          if (chance(spots.length / 4)) pick(spots)();
+        }
         const ind = () => chance(0.2) ? 1 + R(7) + "z" : 1 + R(9) + pick(SUIT);
         const shown = 1 + q.melds.filter((m) => m.type === "minkan" || m.type === "ankan").length;
         q.dora = Array.from({ length: shown }, ind);
@@ -2055,7 +2114,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
 
   // src/ui.js
   var core = require_core();
-  var { blank, solve, sortTiles, norm, isMenzen, T, YAKU_DESC } = core;
+  var { blank, solve, sortTiles, norm, isMenzen, T, YAKU_DESC, josa } = core;
   var { randomQuestion } = require_random();
   var TILES = require_tiles();
   var shoutFont = window.FontFace && new FontFace("Shout", `url(${require_shout()})`);
@@ -2115,8 +2174,13 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
     return o;
   }
   var saved = store.get("mjq2") || {};
-  var S = { tab: "solve", q: null, draft: blank(), target: "hand", manual: false, extra: false, easy: true, yakuman: false, play: null };
-  var freshPlay = () => ({ sel: [], dora: {}, han: null, fu: null, pts: [], checked: false });
+  var S = { tab: "solve", q: null, draft: blank(), target: "hand", manual: false, extra: false, mode: "easy", yakuman: false, play: null, table: false, tbl: { oya: false, tsumo: false, hide: false, seen: {} } };
+  try {
+    const m = localStorage.getItem("mjq-mode");
+    if (m === "pro" || m === "god") S.mode = m;
+  } catch {
+  }
+  var freshPlay = () => ({ sel: [], dora: {}, han: null, fu: null, pts: [], checked: false, ban: [], notes: [], step: 1, steps: {}, fuBad: [], fuLine: "", peekYaku: false, peekFu: false });
   var use = (q) => {
     S.q = q;
     S.play = freshPlay();
@@ -2166,7 +2230,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
   var roundNote = (r) => r.fu === 25 ? "" : r.fuSum !== r.fu ? `모두 더하면 ${r.fuSum}부, 10부 단위로 올려 ${r.fu}부` : `모두 더해 ${r.fu}부`;
   function sections(r) {
     const out = [["왜 이 역일까", r.yakuInfo]];
-    if (r.fuLines.length) out.push(["왜 이 부수일까", r.fuLines.map(([n, f, w]) => [n, `${f}부`, w]).concat(roundNote(r) ? [[roundNote(r), "", ""]] : [])]);
+    if (r.fuLines.length) out.push(["왜 이 부수일까", r.fuLines.map(([n, f, w, k]) => [n, `${f}부`, w, k && r.groups.find((g) => k === "win" ? g.win : g.key === k)]).concat(roundNote(r) ? [[roundNote(r), "", ""]] : [])]);
     if (r.honba) out.push(["연장(본장) 점수", [
       ["손패 점수", `${r.base}점`, ""],
       [`${r.honba}본장 (연장)`, `+${r.honbaAdd}점`, r.tsumo ? `1본장마다 세 사람이 100점씩 더 내요. 한 사람당 +${100 * r.honba}점이에요.` : `1본장마다 론당한 사람이 300점을 더 내요.`],
@@ -2174,12 +2238,27 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
     ]]);
     return out;
   }
-  var block = (name, lines) => h("div", null, h("h3", null, name), lines.map(([l, v, w]) => h("div", { className: "item" }, h("div", { className: "line" }, h("span", null, l), h("b", null, v)), w ? h("p", { className: "why" }, w) : null)));
-  function answerBox(r) {
+  var groupTiles = (g, win) => {
+    const hit = g.win ? g.tiles.indexOf(win) : -1;
+    return h("div", { className: "gt" }, g.tiles.map((t, i) => {
+      const el = tile(g.called === "ankan" && (i === 0 || i === 3) ? null : t);
+      if (i === hit) el.classList.add("hit");
+      return el;
+    }));
+  };
+  var handLine = (r, win) => {
+    if (!r.groups.length) return null;
+    const el = h("div", { className: "handline" }, r.groups.map((g) => groupTiles(g, win)));
+    el.style.setProperty("--n", r.groups.reduce((a, g) => a + g.tiles.length, 0));
+    el.style.setProperty("--g", r.groups.length);
+    return el;
+  };
+  var block = (name, lines, top, win) => h("div", null, h("h3", null, name), top, lines.map(([l, v, w, g]) => h("div", { className: "item" }, h("div", { className: "line" }, h("span", null, l), h("b", null, v)), g ? groupTiles(g, win) : null, w ? h("p", { className: "why" }, w) : null)));
+  function answerBox(r, q) {
     return [
       h("div", { className: "res" }, headline(r)),
       h("div", { className: "sub" }, r.pay),
-      sections(r).map(([name, lines]) => block(name, lines)),
+      sections(r).map(([name, lines]) => block(name, lines, name === "왜 이 역일까" ? handLine(r, q.win) : null, q.win)),
       h("details", null, h("summary", null, "점수 계산식 보기"), h("div", null, r.scoreLines.map((l) => h("div", { className: "line" }, l))))
     ];
   }
@@ -2210,13 +2289,25 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
       g.fillText(s, x, y2);
     };
     const wrap = (s, max) => {
-      const out2 = [""];
-      for (const ch of s) {
-        const n = out2[out2.length - 1] + ch;
-        if (g.measureText(n).width > max && out2[out2.length - 1]) out2.push(ch.trim());
-        else out2[out2.length - 1] = n;
+      const out2 = [];
+      let line = "";
+      for (const word2 of String(s).split(" ")) {
+        const next = line ? `${line} ${word2}` : word2;
+        if (g.measureText(next).width <= max) {
+          line = next;
+          continue;
+        }
+        if (line) out2.push(line);
+        line = "";
+        for (const c of word2) {
+          if (line && g.measureText(line + c).width > max) {
+            out2.push(line);
+            line = "";
+          }
+          line += c;
+        }
       }
-      return out2;
+      return out2.concat(line);
     };
     const rect = (x, y2, w, hh, rad, fill, stroke, lw = 2) => {
       g.beginPath();
@@ -2419,9 +2510,9 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
       const rows = [];
       for (const [name, lines] of sections(r)) {
         rows.push({ head: name });
-        for (const [l, v, why] of lines) {
+        for (const [l, v, why, set] of lines) {
           font(30, 800);
-          wrap(l, W - 2 * P - (v ? 130 : 0)).forEach((s, i) => rows.push({ s, v: i ? "" : v }));
+          wrap(l, W - 2 * P - (v ? 130 : 0)).forEach((s, i) => rows.push({ s, v: i ? "" : v, set: i ? null : set }));
           if (why) {
             font(28, 500);
             wrap(why, W - 2 * P).forEach((s) => rows.push({ s, why: true }));
@@ -2433,7 +2524,8 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
         font(30);
         q.memo.split("\n").forEach((p) => wrap(p, W - 2 * P).forEach((s) => rows.push({ s })));
       }
-      const hgt = 200 + rows.reduce((a, l) => a + (l.head ? 80 : 48), 0);
+      const RT = 54, rowH = (l) => l.head ? 80 : l.set ? 84 : 48;
+      const hgt = 200 + rows.reduce((a, l) => a + rowH(l), 0);
       rect(28, y, W - 56, hgt, 36, "#fdf6e3", "#c9a45c", 6);
       font(56, 800);
       text(headline(r), P, y + 90, "#174b39");
@@ -2447,6 +2539,17 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
           text(l.head, P, ly - 16, "#8c2318");
           g.fillStyle = "#d9bd76";
           g.fillRect(P, ly - 2, W - 2 * P, 3);
+        } else if (l.set) {
+          const top2 = ly + 6;
+          ly += 84;
+          font(30, 800);
+          text(l.s, P, top2 + 50, "#2b2116");
+          text(l.v, W - P, top2 + 50, "#2b2116", "right");
+          const tx = P + g.measureText(l.s).width + 26, hit = l.set.win ? l.set.tiles.indexOf(q.win) : -1;
+          l.set.tiles.forEach((t, i) => {
+            draw(l.set.called === "ankan" && (i === 0 || i === 3) ? null : t, tx + i * RT, top2, RT);
+            if (i === hit) rect(tx + i * RT + 1, top2 + 5, RT - 2, (RT - 5) * 4 / 3 + 5, 8, null, "#e8860c", 5);
+          });
         } else {
           ly += 48;
           font(l.why ? 28 : 30, l.why ? 500 : 800);
@@ -2495,7 +2598,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
   var chipOf = (n) => ["도라", "뒷도라", "적도라"].includes(n) ? null : n.startsWith("장풍") ? "장풍" : n.startsWith("자풍") ? "자풍" : n.startsWith("역패 ") ? n.slice(3) : { "국사무쌍 13면": "국사무쌍", "스안커 단기": "스안커", 순정구련보등: "구련보등" }[n] || n;
   var HAN2 = ["더블리치", "치또이쯔", "또이또이", "산안커", "산깡쯔", "삼색동각", "소삼원", "혼노두"];
   var DOWN = { 삼색동순: 2, 일기통관: 2, 찬타: 2, 혼일색: 3, 준찬타: 3, 청일색: 6 };
-  var CLOSED_ONLY = ["리치", "더블리치", "일발", "멘젠쯔모", "핑후", "이페코", "치또이쯔", "량페코", "천화", "지화", "국사무쌍", "구련보등"];
+  var CLOSED_ONLY = ["리치", "더블리치", "일발", "멘젠쯔모", "핑후", "이페코", "치또이쯔", "량페코", "천화", "지화", "국사무쌍", "구련보등", "스안커"];
   function hanOf(n, open) {
     if (open && CLOSED_ONLY.includes(n)) return "울면 불가";
     if (YAKUMAN.includes(n) || n === "천화" || n === "지화") return "역만";
@@ -2503,20 +2606,172 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
     return `${n === "량페코" ? 3 : HAN2.includes(n) ? 2 : 1}판`;
   }
   var condOf = (n) => ({ 장풍: "장풍패를 3장 모아야 해요.", 자풍: "내 자풍패를 3장 모아야 해요.", 백: "백을 3장 모아야 해요.", 발: "발을 3장 모아야 해요.", 중: "중을 3장 모아야 해요." })[n] || `${n}: ${YAKU_DESC[n] || "역만 조건이 필요해요"}.`;
+  function fuHint() {
+    const table = (head, rows) => h(
+      "table",
+      null,
+      h("thead", null, h("tr", null, head.map((t) => h("th", null, t)))),
+      h("tbody", null, rows.map((r) => h("tr", null, r.map((t, i) => h("td", { className: i ? "n" : "" }, t)))))
+    );
+    const el = h(
+      "details",
+      { className: "fuhint", open: !!S.fuOpen },
+      h("summary", null, "💡 부수 힌트"),
+      h("h4", null, "1. 먼저 확인하기"),
+      table(["이럴 때", "부수"], [["5판 이상", "안 세도 돼요"], ["치또이쯔", "25부"], ["핑후 + 쯔모", "20부"], ["핑후 + 론", "30부"]]),
+      h("h4", null, "2. 커쯔(같은 패 3장)와 깡이 없으면"),
+      table(["이럴 때", "부수"], [["안 울고 론", "40부"], ["안 울고 쯔모", "30부"], ["울었음 (치)", "30부"]]),
+      h("h4", null, "3. 커쯔나 깡이 있으면 20부에서 더하기"),
+      table(["이럴 때", "더하기"], [["안 울고 론", "+10"], ["쯔모", "+2"], ["머리가 백·발·중, 장풍, 자풍", "+2"], ["간짱·변짱·단기 대기", "+2"]]),
+      table(["커쯔와 깡", "2~8", "1·9·글자"], [["퐁, 론으로 완성한 커쯔", "+2", "+4"], ["내 손에서 모은 커쯔 (안커)", "+4", "+8"], ["명깡", "+8", "+16"], ["안깡", "+16", "+32"]]),
+      h("p", null, "다 더한 뒤 10 단위로 올려요. 32부면 40부예요. 머리가 장풍이면서 자풍이면 +4예요.")
+    );
+    el.ontoggle = () => {
+      S.fuOpen = el.open;
+    };
+    return el;
+  }
+  var NARROW = /간짱|변짱|단기/;
+  var pairFu = (t, q) => t[1] !== "z" ? 0 : (+t[0] > 4 ? 2 : 0) + (+t[0] === q.bakaze ? 2 : 0) + (+t[0] === q.jikaze ? 2 : 0);
+  var edge = (t) => t[1] === "z" || "19".includes(t[0]);
+  var tripFu = (g, open, high) => 2 * (open ? 1 : 2) * (high ? 2 : 1) * (g.tiles.length === 4 ? 4 : 1);
+  var say = (...t) => h("p", null, t);
+  var big = (...t) => h("p", { className: "sum" }, t);
+  function fixedFu(q, r) {
+    const has = (n) => r.yakuInfo.some((y) => y[0] === n);
+    if (has("치또이쯔")) return [25, "치또이쯔는 언제나 25부예요."];
+    if (has("핑후")) return q.tsumo ? [20, "핑후로 쯔모하면 언제나 20부예요."] : [30, "핑후로 론하면 언제나 30부예요."];
+    return null;
+  }
+  function fuStep(q, r, p) {
+    const closed = isMenzen(q), start = q.tsumo ? 22 : closed ? 30 : 20;
+    const intro = big(q.tsumo ? "쯔모라서 " : closed ? "안 울고 론이라서 " : "울고 론이라서 ", h("b", null, `${start}부에서 시작!`), h("small", null, q.tsumo ? "기본 20 + 쯔모 2" : closed ? "기본 20 + 안 울고 론 10" : "기본 20"));
+    const winG = r.groups.find((g) => g.win), head = r.groups.find((g) => g.pair), trips = r.groups.filter((g) => !g.pair && !g.seq);
+    const show = (g) => groupTiles(g, q.win);
+    const A = p.steps, right = {};
+    const ask = (key, answer, opts) => {
+      right[key] = answer;
+      return h("div", { className: "row" }, opts.map(([v, name]) => btn(name, () => {
+        A[key] = v;
+        p.fuBad = p.fuBad.filter((k) => k !== key);
+        render();
+      }, A[key] !== v ? "" : p.fuBad.includes(key) ? "ban" : "on")));
+    };
+    const term = (name, why) => h("p", { className: "term" }, h("b", null, name), " ", why);
+    const step = (n, name, ...kids) => h("div", { className: "step" }, h("h4", null, `${n} ${name}`), kids);
+    const adds = [];
+    const s1 = step(
+      "①",
+      "머리 (같은 패 2장)",
+      show(head),
+      ask("pair", pairFu(norm(head.tiles[0]), q), [[0, "보통 패 +0"], [2, "백·발·중, 장풍, 자풍 +2"], [4, "장풍이면서 자풍 +4"]]),
+      A.pair === void 0 ? null : term(A.pair ? "역패 머리" : "그냥 머리", A.pair === 4 ? "장풍으로 2부, 자풍으로 2부, 합쳐서 4부예요." : A.pair ? "점수가 되는 글자패라서 머리로만 써도 2부가 붙어요." : "숫자패나 내 바람이 아닌 바람패는 0부예요.")
+    );
+    adds.push(A.pair || 0);
+    const s2 = step(
+      "②",
+      `${q.tsumo ? "쯔모패" : "론패"}가 들어간 묶음`,
+      show(winG),
+      say("주황 테두리 패를 빼고 남은 모양을 보세요. 몇 종류를 기다렸을까요?"),
+      ask("wait", NARROW.test(winG.wait) ? 2 : 0, [[0, "두 종류 +0"], [2, "한 종류만 +2"]]),
+      A.wait === void 0 ? say("45처럼 양옆이 다 되거나 같은 패 2장이면 두 종류, 13·12·89나 한 장이면 한 종류예요.") : A.wait ? term("간짱 · 변짱 · 단기", "13처럼 가운데를 기다리면 간짱, 12·89처럼 끝이 막히면 변짱, 한 장만 남으면 단기예요. 기다리기 어려운 모양이라 셋 다 2부예요.") : term("양면 · 샤보", "45처럼 양옆을 기다리면 양면, 같은 패 2장이 두 쌍이면 샤보예요. 기다리기 쉬운 모양이라 0부예요.")
+    );
+    adds.push(A.wait || 0);
+    const s3 = trips.length ? step("③", trips.some((g) => g.tiles.length === 4) ? "같은 패 3장, 4장" : "같은 패 3장", trips.map((g, i) => {
+      const kan = g.tiles.length === 4, x = A["o" + i], y = A["h" + i], done = x !== void 0 && y !== void 0, v = done ? tripFu(g, x, y) : 0;
+      adds.push(v);
+      return h(
+        "div",
+        { className: "trip" },
+        h("div", { className: "tl" }, show(g), h("small", null, g.called ? `${MELD[g.called]}한 패` : g.win && !q.tsumo ? "론패로 완성한 패" : "손에 있던 패"), done ? h("b", null, `+${v}`) : null),
+        ask("o" + i, !g.closedTrip, kan ? [[true, "명깡"], [false, "안깡"]] : [[true, "퐁했거나 론으로 완성"], [false, "내 손에서 모음"]]),
+        ask("h" + i, edge(norm(g.tiles[0])), [[false, "2~8"], [true, "1·9·글자패"]]),
+        done ? term(kan ? x ? "명깡" : "안깡" : x ? "밍커" : "안커", `${kan ? x ? "남의 패를 받아 깡한 것" : "내 패 4장으로만 깡한 것" : x ? "남의 패로 완성한 같은 패 3장" : "내 손에서 모은 같은 패 3장"}이에요. 2~8이면 ${tripFu(g, x, false)}부${y ? `, 1·9·글자패는 2배라서 ${v}부예요.` : "예요. 1·9·글자패였다면 2배예요."}`) : null
+      );
+    })) : step("③", "같은 패 3장", say("이 문제에는 없어요. 넘어가도 돼요."));
+    const keys = Object.keys(right), left = keys.filter((k) => A[k] === void 0).length;
+    const sum = adds.reduce((x, y) => x + y, start), plus = adds.filter(Boolean);
+    const line = [start, ...plus].join(" + ") + (plus.length ? ` = ${sum}` : ""), fu = !closed && sum === 20 ? 30 : Math.ceil(sum / 10) * 10;
+    const pass = () => {
+      p.fuLine = `${line} → ${fu}부`;
+      p.step = 3;
+      render();
+      toTop();
+    };
+    const check = () => {
+      p.fuBad = keys.filter((k) => A[k] !== right[k]);
+      if (p.fuBad.length) render();
+      else pass();
+    };
+    const peek = () => {
+      Object.assign(A, right);
+      p.fuBad = [];
+      p.peekFu = true;
+      p.fuLine = r.fuLines.map((l) => `${l[0]} ${l[1]}`).join(" + ");
+      p.step = 3;
+      render();
+      toTop();
+    };
+    return h(
+      "div",
+      { className: "card", id: "step2" },
+      h("h2", null, "2. 부수를 세어 보세요"),
+      h(
+        "div",
+        { className: "guide" },
+        intro,
+        s1,
+        s2,
+        s3,
+        big(line, left ? h("small", null, `아직 ${left}개 남았어요`) : [" → ", h("b", null, `${fu}부`), h("small", null, fu === sum ? "딱 떨어져요" : sum === 20 ? "울고 론인데 더한 게 없으면 30부로 쳐요" : "10 단위로 올려요")])
+      ),
+      p.fuBad.length ? h("p", { className: "note ban", role: "status" }, "노란 버튼을 다시 보세요.") : null,
+      h("div", { className: "go" }, btn("부수 확인", check, "cta", !!left), btn("정답 보고 넘어가기", peek, "skip"))
+    );
+  }
+  var toTop = () => scrollTo(0, 0);
+  function whyNot(n, q, r) {
+    const ko = (t) => label(norm(t)), all = [...q.hand, q.win, ...q.melds.flatMap((m) => m.tiles)];
+    if (n === "핑후") {
+      const g = r.groups.find((g2) => !g2.pair && !g2.seq), head = r.groups.find((g2) => g2.pair), w = r.groups.find((g2) => g2.win);
+      if (g) return `${josa(ko(g.tiles[0]), "이", "가")} ${g.tiles.length}장이라 핑후가 아니에요. 핑후는 이어진 패만 있어야 해요.`;
+      if (head && pairFu(norm(head.tiles[0]), q)) return `머리 ${josa(ko(head.tiles[0]), "이", "가")} 역패라서 핑후가 아니에요.`;
+      if (w && NARROW.test(w.wait)) return `${w.wait}라서 핑후가 아니에요. 핑후는 양쪽으로 기다려야 해요.`;
+    }
+    const e = all.find((t) => edge(norm(t)));
+    if (n === "탕야오" && e) return `${josa(ko(e), "이", "가")} 있어서 탕야오가 아니에요. 탕야오는 2~8만 있어야 해요.`;
+    if (n === "치또이쯔") return "머리(같은 패 2장)가 7개가 아니라서 치또이쯔가 아니에요.";
+    return `${condOf(n)} 이 손패에는 해당하지 않아요.`;
+  }
   function solveView(q, r) {
-    const p = S.play, open = !isMenzen(q);
+    const p = S.play, open = !isMenzen(q), easy = S.mode === "easy", god = S.mode === "god";
     const all = [...new Set(r.yakuInfo.map((y) => chipOf(y[0])).filter(Boolean))];
     const given = all.filter((n) => SITUATION.includes(n)), answer = all.filter((n) => !SITUATION.includes(n));
-    const red = [...q.hand, q.win, ...q.melds.flatMap((m) => m.tiles)].some((t) => t && t[0] === "0");
-    const doraRows = ["도라", q.riichi && "뒷도라", red && "적도라"].filter(Boolean).map((n) => [n, r.yakuInfo.filter((y) => y[0] === n).reduce((a, y) => a + (parseInt(y[1]) || 0), 0)]);
+    const doraRows = ["도라", q.riichi && "뒷도라", "적도라"].filter(Boolean).map((n) => [n, r.yakuInfo.filter((y) => y[0] === n).reduce((a, y) => a + (parseInt(y[1]) || 0), 0)]);
     const mark = (mine, is) => !p.checked ? mine ? "on" : "" : mine ? is ? "ok" : "ng" : is ? "miss" : "";
     const chip = (name) => {
-      const on = p.sel.includes(name), is = answer.includes(name);
-      return btn(on || p.checked && is ? `${name} ${hanOf(name, open)}` : name, () => {
+      const on = p.sel.includes(name), is = answer.includes(name), warned = easy && !p.checked && p.ban.includes(name), banned = open && CLOSED_ONLY.includes(name);
+      const text = banned ? warned ? `${name} 울면 불가` : name : god && !p.checked ? name : on || p.checked && is ? `${name} ${hanOf(name, open)}` : name;
+      return btn(text, () => {
         if (p.checked) return;
+        p.notes = [];
+        if (easy) {
+          if (banned) {
+            if (!warned) p.ban.push(name);
+            p.notes = [["ban", `울면 ${josa(name, "은", "는")} 될 수 없어요. 안 울었을 때만 되는 역이에요.`]];
+            render();
+            return;
+          }
+          if (warned) {
+            p.notes = [["ban", whyNot(name, q, r)]];
+            render();
+            return;
+          }
+          if (open && DOWN[name] && !on) p.notes = [["down", `${josa(name, "은", "는")} 울면 1판 줄어요. ${DOWN[name]}판이 아니라 ${DOWN[name] - 1}판이에요.`]];
+        }
         p.sel = on ? p.sel.filter((x) => x !== name) : [...p.sel, name];
         render();
-      }, mark(on, is));
+      }, warned ? "ban" : mark(on, is));
     };
     const yakumanFold = h("details", { open: S.yakuman || p.checked && answer.some((n) => YAKUMAN.includes(n)) }, h("summary", null, "역만"), h("div", { className: "row" }, YAKUMAN.map(chip)));
     yakumanFold.ontoggle = () => {
@@ -2524,101 +2779,215 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
     };
     const doraPick = doraRows.map(([name, v]) => {
       const mine = p.dora[name] || 0;
-      return h("div", null, h("h3", null, name), h("div", { className: "row" }, Array.from({ length: 4 * (name === "도라" ? Math.max(1, q.dora.length) : name === "뒷도라" ? Math.max(1, q.ura.length) : 1) + 1 }, (_, i) => btn(`${i}판`, () => {
+      return h("div", null, h("h3", null, name), h("div", { className: "row" }, Array.from({ length: 4 * (name === "도라" ? Math.max(1, q.dora.length) : name === "뒷도라" ? Math.max(1, q.ura.length) : 1) + 1 }, (_, i) => btn(god ? `${i}장` : `${i}판`, () => {
         if (p.checked) return;
         p.dora[name] = i;
+        p.notes = [];
         render();
       }, mark(mine === i, i === v)))));
     });
     const picked = [...given, ...p.sel];
     const isYakuman = picked.some((n) => hanOf(n, open) === "역만");
     const total = picked.reduce((a, n) => a + (parseInt(hanOf(n, open)) || 0), 0) + doraRows.reduce((a, [n]) => a + (p.dora[n] || 0), 0);
+    const totalBox = h("div", { className: "total-han" }, `지금까지 ${isYakuman ? "역만" : total + "판"}`);
     const rightHan = r.yakuman ? 13 : Math.min(r.rawHan, 13), rightFu = rightHan < 5 ? r.fu : null;
     const rightPts = r.pay.match(/\d+/g);
+    const yakuOk = p.sel.length === answer.length && answer.every((n) => p.sel.includes(n)) && doraRows.every(([n, v]) => (p.dora[n] || 0) === v);
+    const yakuBody = [
+      h(
+        "details",
+        { className: "sit-fold" },
+        h("summary", null, "상황역: ", given.length ? given.map((n) => god ? n : `${n} ${hanOf(n, open)}`).join(", ") : "없음"),
+        h("div", { className: "row" }, SITUATION.map((n) => given.includes(n) ? h("span", { className: "fixed on" }, god ? n : `${n} ${hanOf(n, open)}`) : h("span", { className: "fixed" }, n)))
+      ),
+      h("h3", null, "패 모양", h("span", null, "직접 고르기")),
+      h("div", { className: "row" }, SHAPE.map(chip)),
+      yakumanFold,
+      doraPick,
+      god ? null : totalBox
+    ];
+    const notes = p.notes.map(([kind, t]) => h("p", { className: `note ${kind}`, role: "status" }, t));
+    const labels = !q.tsumo ? ["론당한 사람이 내는 점수"] : q.jikaze === 1 ? ["세 사람이 각자 내는 점수"] : ["자가 각각 내는 점수", "친이 내는 점수"];
+    const inputs = labels.map((name, i) => {
+      const input = h("input", {
+        type: "text",
+        inputMode: "numeric",
+        maxLength: 6,
+        placeholder: "예: 3900",
+        value: p.pts[i] || "",
+        readOnly: p.checked,
+        className: p.checked && p.pts[i] ? p.pts[i] === rightPts[i] ? "ok" : "ng" : ""
+      });
+      input.oninput = () => {
+        input.value = p.pts[i] = input.value.replace(/\D/g, "");
+      };
+      return h("label", { className: "pts" }, h("span", null, name), input, p.checked ? h("b", null, `정답 ${rightPts[i]}`) : null);
+    });
+    const ptsOk = rightPts.every((v, i) => p.pts[i] === v);
+    const finish = () => {
+      p.checked = true;
+      render();
+      document.getElementById("result").scrollIntoView();
+    };
+    const again = h("div", { className: "row" }, btn("다시 풀기", () => {
+      S.play = freshPlay();
+      render();
+      scrollTo(0, 0);
+    }), btn("다음 문제", () => {
+      use(randomQuestion(S.mode === "easy"));
+      render();
+      scrollTo(0, 0);
+    }, "on"));
+    const memo = q.memo ? h("p", { className: "memo" }, q.memo) : null;
+    if (easy) {
+      const hanName = r.yakuman ? "역만" : `${rightHan}판`, fixed = rightFu === null ? null : fixedFu(q, r);
+      const toFu = () => {
+        p.notes = [];
+        p.step = rightFu === null || fixed || !r.groups.length ? 3 : 2;
+        render();
+        toTop();
+      };
+      const check = () => {
+        const wrong = p.sel.filter((n) => !answer.includes(n)), short = answer.some((n) => !p.sel.includes(n)), dora = doraRows.filter(([n, v]) => (p.dora[n] || 0) !== v);
+        p.ban = [.../* @__PURE__ */ new Set([...p.ban, ...wrong])];
+        p.sel = p.sel.filter((n) => answer.includes(n));
+        if (!wrong.length && !short && !dora.length) return toFu();
+        p.notes = [...wrong.map((n) => ["ban", whyNot(n, q, r)]), ...dora.map(([n]) => ["ban", n === "적도라" ? "적도라 수가 달라요. 빨간 5를 세어 보세요." : `${n} 수가 달라요. 표시패의 다음 패가 도라예요.`]), ...short ? [["down", "아직 더 있어요. 다른 역도 찾아보세요."]] : []];
+        render();
+      };
+      const peek = () => {
+        p.sel = [...answer];
+        for (const [n, v] of doraRows) p.dora[n] = v;
+        p.peekYaku = true;
+        toFu();
+      };
+      const step1 = p.step === 1 ? h("div", { className: "card", id: "step1" }, h("h2", null, "1. 해당하는 역을 모두 누르세요"), yakuBody, notes, h("div", { className: "go" }, btn("역 확인", check, "cta"), btn("정답 보고 넘어가기", peek, "skip"))) : h("div", { className: "card done", id: "step1" }, h("h2", null, p.peekYaku ? `정답은 ${hanName}이에요` : `맞았어요! ${hanName}이에요 👏`), h("p", null, r.yaku.map(([n, v]) => `${n} ${v}`).join(", ")));
+      const step2 = p.step === 2 ? fuStep(q, r, p) : p.step === 3 && rightFu !== null ? h("div", { className: "card done", id: "step2" }, h("h2", null, fixed ? `부수는 ${rightFu}부예요` : p.peekFu ? `정답은 ${rightFu}부예요` : `맞았어요! ${rightFu}부예요 👏`), h("p", null, fixed ? fixed[1] : p.fuLine)) : null;
+      const step3 = p.step === 3 ? h(
+        "div",
+        { className: "card", id: "step3" },
+        h("h2", null, rightFu === null ? "2. 점수는 얼마일까요?" : "3. 점수는 얼마일까요?"),
+        h("p", { className: "quizline" }, rightFu === null ? hanName : `${hanName} ${rightFu}부`, r.honba ? h("small", null, ` + ${r.honba}본장`) : null),
+        rightFu === null ? say(`${r.name || hanName}이라 부수와 상관없이 점수가 정해져 있어요.`) : null,
+        inputs,
+        p.checked ? null : say("아직 몰라도 괜찮아요. 비워 두고 정답을 봐도 돼요."),
+        p.checked ? null : btn("정답 확인", finish, "cta")
+      ) : null;
+      const clean2 = p.checked && ptsOk && !p.peekYaku && !p.peekFu;
+      const result2 = p.checked ? h(
+        "div",
+        { className: "card", id: "result" },
+        p.pts.some(Boolean) ? h("div", { className: "verdict" }, h("span", { className: ptsOk ? "ok" : "ng" }, `점수 ${ptsOk ? "정답" : "오답"}`)) : null,
+        clean2 ? h("p", { className: "note down" }, "전부 스스로 맞혔어요! 익숙해지면 작사용도 도전해 보세요 🀄") : null,
+        answerBox(r, q),
+        memo,
+        again
+      ) : null;
+      return [step1, step2, step3, result2];
+    }
     const title = (text) => h("h3", null, text, h("span", null, "선택"));
     const choose = (key, list, name, right) => h("div", { className: "row nums" }, list.map((v) => btn(name(v), () => {
       if (p.checked) return;
       p[key] = p[key] === v ? null : v;
       render();
     }, mark(p[key] === v, v === right))));
-    const hanfu = h(
+    const typed = (key, name, max, right, answer2) => {
+      const input = h("input", { type: "text", inputMode: "numeric", maxLength: 3, placeholder: "?", value: p[key] || "", readOnly: p.checked, className: p.checked ? right ? "ok" : "ng" : "" });
+      input.oninput = () => {
+        input.value = input.value.replace(/\D/g, "");
+        p[key] = Math.min(+input.value, max) || null;
+      };
+      return h("label", { className: "pts" }, h("span", null, name), input, p.checked ? h("b", null, `정답 ${answer2}`) : null);
+    };
+    const hanOk = p.han === rightHan, fuOk = rightFu === null || p.fu === rightFu;
+    const hanfu = god ? h(
       "div",
       null,
-      h("div", { className: "total-han" }, `지금까지 ${isYakuman ? "역만" : total + "판"}`),
+      h("h3", null, "몇 판 몇 부일까요?", h("span", null, "직접 적기")),
+      typed("han", "몇 판", 13, hanOk, r.yakuman ? "13 이상 (역만)" : `${r.rawHan}`),
+      typed("fu", "몇 부", 999, fuOk, rightFu === null ? "안 적어도 됨" : `${rightFu}`),
+      say("5판 이상이면 부수는 비워 두세요. 역만은 13이라고 적어요.")
+    ) : h(
+      "div",
+      null,
       title("몇 판 몇 부일까요?"),
       h("div", { className: "pick" }, h("b", null, "판"), choose("han", [...Array.from({ length: 12 }, (_, i) => i + 1), 13], (v) => v === 13 ? "역만" : `${v}판`, rightHan)),
       h("div", { className: "pick" }, h("b", null, "부"), choose("fu", [20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110], (v) => `${v}부`, rightFu)),
-      h("div", { className: "sub" }, "5판 이상은 부를 고르지 않아도 돼요.")
-    );
-    const labels = !q.tsumo ? ["론당한 사람이 내는 점수"] : q.jikaze === 1 ? ["세 사람이 각자 내는 점수"] : ["자가 각각 내는 점수", "친이 내는 점수"];
-    const score = h(
-      "div",
-      null,
-      title(`점수는 얼마일까요?${q.honba ? " (본장 포함)" : ""}`),
-      labels.map((name, i) => {
-        const input = h("input", {
-          type: "text",
-          inputMode: "numeric",
-          maxLength: 6,
-          placeholder: "예: 3900",
-          value: p.pts[i] || "",
-          readOnly: p.checked,
-          className: p.checked && p.pts[i] ? p.pts[i] === rightPts[i] ? "ok" : "ng" : ""
-        });
-        input.oninput = () => {
-          input.value = p.pts[i] = input.value.replace(/\D/g, "");
-        };
-        return h("label", { className: "pts" }, h("span", null, name), input, p.checked ? h("b", null, `정답 ${rightPts[i]}`) : null);
-      })
+      fuHint()
     );
     const verdict = [];
     if (p.checked) {
-      const yakuOk = p.sel.length === answer.length && answer.every((n) => p.sel.includes(n)) && doraRows.every(([n, v]) => (p.dora[n] || 0) === v);
       verdict.push(["역과 도라", yakuOk]);
-      if (p.han || p.fu) verdict.push(["판과 부", p.han === rightHan && (rightFu === null || p.fu === rightFu)]);
-      if (p.pts.some(Boolean)) verdict.push(["점수", rightPts.every((v, i) => p.pts[i] === v)]);
+      if (god || p.han) verdict.push(["판", hanOk]);
+      if (rightFu !== null && (god || p.fu)) verdict.push(["부수", fuOk]);
+      if (god || p.pts.some(Boolean)) verdict.push(["점수", ptsOk]);
     }
     const ask = h(
       "div",
       { className: "card" },
       h("h2", null, "해당하는 역을 모두 누르세요"),
-      h(
-        "details",
-        { className: "sit-fold" },
-        h("summary", null, "상황역: ", given.length ? given.map((n) => `${n} ${hanOf(n, open)}`).join(", ") : "없음"),
-        h("div", { className: "row" }, SITUATION.map((n) => given.includes(n) ? h("span", { className: "fixed on" }, `${n} ${hanOf(n, open)}`) : h("span", { className: "fixed" }, n)))
-      ),
-      h("h3", null, "패 모양", h("span", null, "직접 고르기")),
-      h("div", { className: "row" }, SHAPE.map(chip)),
-      yakumanFold,
-      doraPick,
+      yakuBody,
       hanfu,
-      score,
-      p.checked ? null : btn("정답 확인", () => {
-        p.checked = true;
-        render();
-        document.getElementById("result").scrollIntoView();
-      }, "cta")
+      god ? h("h3", null, `점수는 얼마일까요?${q.honba ? " (본장 포함)" : ""}`, h("span", null, "직접 적기")) : title(`점수는 얼마일까요?${q.honba ? " (본장 포함)" : ""}`),
+      inputs,
+      p.checked ? null : btn("정답 확인", finish, "cta")
     );
     const wrongPicks = p.sel.filter((n) => !answer.includes(n));
     const result = p.checked ? h(
       "div",
       { className: "card", id: "result" },
       h("div", { className: "verdict" }, verdict.map(([n, ok]) => h("span", { className: ok ? "ok" : "ng" }, `${n} ${ok ? "정답" : "오답"}`))),
-      answerBox(r),
-      wrongPicks.length ? block("이 손패가 아닌 역", wrongPicks.map((n) => [n, "", `${condOf(n)} 이 손패에는 해당하지 않아요.`])) : null,
-      q.memo ? h("p", { className: "memo" }, q.memo) : null,
-      h("div", { className: "row" }, btn("다시 풀기", () => {
-        S.play = freshPlay();
-        render();
-        scrollTo(0, 0);
-      }), btn("다음 문제", () => {
-        use(randomQuestion(S.easy));
-        render();
-        scrollTo(0, 0);
-      }, "on"))
+      ptsOk && verdict.every((v) => v[1]) ? h("p", { className: "note down" }, god ? "전부 정답! 혼천의 경지예요 🀄" : "전부 정답! 이제 혼천용도 도전해 보세요 🀄") : null,
+      answerBox(r, q),
+      wrongPicks.length ? block("이 손패가 아닌 역", wrongPicks.map((n) => [n, "", open && CLOSED_ONLY.includes(n) ? `울면 ${josa(n, "은", "는")} 될 수 없어요.` : whyNot(n, q, r)])) : null,
+      memo,
+      again
     ) : null;
-    return [ask, result];
+    return [ask, result, god ? null : tableView()];
+  }
+  var up100 = (n) => Math.ceil(n / 100) * 100;
+  function cellOf(han, fu, oya, tsumo) {
+    if (fu === 20 && (!tsumo || han < 2) || fu === 25 && han < (tsumo ? 3 : 2)) return null;
+    return payOf(Math.min(2e3, fu * 2 ** (han + 2)), oya, tsumo);
+  }
+  var payOf = (base, oya, tsumo) => !tsumo ? `${up100(base * (oya ? 6 : 4))}` : oya ? `${up100(base * 2)} 올` : `${up100(base)}
+${up100(base * 2)}`;
+  function tableView() {
+    const T2 = S.tbl, seg = (key, list) => h("div", { className: "segs", role: "group" }, list.map(([v, name]) => btn(name, () => {
+      T2[key] = v;
+      T2.seen = {};
+      render();
+    }, T2[key] === v ? "on" : "")));
+    const cell = (id, text) => text === null ? h("td", { className: "none" }, "–") : h("td", null, T2.hide ? btn(T2.seen[id] ? text : "?", () => {
+      T2.seen[id] = !T2.seen[id];
+      render();
+    }, T2.seen[id] ? "seen" : "hid") : text);
+    const fus = [20, 25, 30, 40, 50, 60, 70], high = [["만관", "5판", 2e3], ["하네만", "6~7판", 3e3], ["배만", "8~10판", 4e3], ["삼배만", "11~12판", 6e3], ["역만", "13판 이상", 8e3]];
+    const el = h(
+      "details",
+      { className: "card table", open: !!S.table },
+      h("summary", null, "📋 점수표 보고 외우기"),
+      h("div", { className: "segrow" }, seg("oya", [[false, "자"], [true, "친"]]), seg("tsumo", [[false, "론"], [true, "쯔모"]]), seg("hide", [[false, "보기"], [true, "외우기"]])),
+      T2.hide ? say("? 를 누르면 답이 보여요. 먼저 말해 보고 눌러 보세요.") : say(T2.tsumo ? T2.oya ? '"올"은 세 사람이 각각 내는 점수예요.' : "위는 자가 각각, 아래는 친이 내는 점수예요." : "론당한 사람이 혼자 다 내요."),
+      h("div", { className: "tw" }, h(
+        "table",
+        null,
+        h("thead", null, h("tr", null, h("th", null, ""), [1, 2, 3, 4].map((n) => h("th", null, `${n}판`)))),
+        h("tbody", null, fus.map((f) => h("tr", { className: f === 30 || f === 40 ? "hot" : "" }, h("th", null, `${f}부`), [1, 2, 3, 4].map((n) => cell(`${n}-${f}`, cellOf(n, f, T2.oya, T2.tsumo))))))
+      )),
+      say("30부와 40부가 제일 많이 나와요. 이 두 줄부터 외우세요."),
+      h("h3", null, "5판부터는 부수와 상관없어요"),
+      h("div", { className: "tw" }, h("table", null, h("tbody", null, high.map(([n, han, b]) => h("tr", null, h("th", null, n), h("td", { className: "l" }, han), cell(n, payOf(b, T2.oya, T2.tsumo))))))),
+      say("본장이 있으면 여기에 더해요. 론은 1본장에 300점, 쯔모는 한 사람당 100점이에요."),
+      T2.hide ? btn("다시 가리기", () => {
+        T2.seen = {};
+        render();
+      }) : null
+    );
+    el.ontoggle = () => {
+      S.table = el.open;
+    };
+    return el;
   }
   var PALETTE = ["m", "p", "s"].map((s) => [1, 2, 3, 4, 5, 0, 6, 7, 8, 9].map((n) => n + s)).concat([[1, 2, 3, 4, 5, 6, 7].map((n) => n + "z")]);
   var MELD = { chi: "치", pon: "퐁", minkan: "명깡", ankan: "안깡" };
@@ -2792,12 +3161,18 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
     const picker = h(
       "div",
       { className: "picker" },
-      h("div", { className: "segs", role: "group", ariaLabel: "난이도" }, [[true, "만관 미만"], [false, "만관 이상 포함"]].map(([v, name]) => btn(name, () => {
-        S.easy = v;
+      h("div", { className: "segs", role: "group", ariaLabel: "난이도" }, [["easy", "초보용"], ["pro", "작사용"], ["god", "혼천용"]].map(([v, name]) => btn(name, () => {
+        if (S.mode === v) return;
+        S.mode = v;
+        S.play = freshPlay();
+        try {
+          localStorage.setItem("mjq-mode", v);
+        } catch {
+        }
         render();
-      }, S.easy === v ? "on" : ""))),
-      btn("새 랜덤 문제", () => {
-        use(randomQuestion(S.easy));
+      }, S.mode === v ? "on" : ""))),
+      btn("새 문제", () => {
+        use(randomQuestion(S.mode === "easy"));
         render();
       }, "fresh")
     );
