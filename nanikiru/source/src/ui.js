@@ -51,7 +51,7 @@ function make(no) {
 
 /* ---------- 상태 ---------- */
 const S = { no: 0, line: '', draw: 0, sel: null, done: false, say: '', x: null, seen: [], daily: 0, next: 0, msg: '', find: '' }
-function load(no, line) { S.no = no; S.line = line; S.x = W.open(line); S.draw = drawOf(no); S.sel = S.at = null; S.done = false; S.msg = ''; S.find = ''; if (isDaily(no)) S.daily = no }
+function load(no, line) { S.no = no; S.line = line; S.x = W.open(line); S.draw = drawOf(no); S.sel = S.at = null; S.done = false; S.msg = ''; S.find = ''; S.findOpen = false; if (isDaily(no)) S.daily = no }
 const save = () => { try { localStorage.setItem('nani2', JSON.stringify({ no: S.no, line: S.line, seen: S.seen.slice(-3000), sel: S.done ? S.sel : null, say: S.say, daily: S.daily })) } catch {} }
 const fresh = () => { let n; do n = LIVE + Math.floor(Math.random() * (LIVE_END - LIVE + 1)); while (S.seen.includes(n)); return n }
 // 다음 문제를 미리 만들어 둔다
@@ -105,7 +105,7 @@ function board() {
       onclick: () => { const again = S.sel === t && S.at === k; S.sel = again ? null : t; S.at = again ? null : k; render(); document.querySelectorAll('.hand button')[k].focus({ preventScroll: true }) } })
   }
   return h('div', { className: 'felt' },
-    h('div', { className: 'top' }, h('i', null, `${WIND[q.b - 1]}장`), h('i', null, `${WIND[q.j - 1]}가`), h('i', { className: 'turn' }, `${q.t}순`), h('span', { className: 'no' }, isDaily(S.no) ? h('small', null, '오늘의 문제') : null, codeOf(S.no))),
+    h('div', { className: 'top' }, h('i', null, `${WIND[q.b - 1]}장`), h('i', null, `${WIND[q.j - 1]}가`), h('i', { className: 'turn' }, `${q.t}순`), h('button', { type: 'button', className: 'no', title: '번호로 다른 문제 열기', ariaExpanded: String(!!S.findOpen), onclick: () => { S.findOpen = !S.findOpen; render(); if (S.findOpen) document.getElementById('find').focus() } }, isDaily(S.no) ? h('small', null, '오늘의 문제') : null, codeOf(S.no))),
     h('div', { className: 'doras' }, h('div', null, h('small', null, '도라표시패'), tile(q.ind)), h('b', null, `도라는 ${name(a.dora)}`)),
     h('div', { className: 'shout' }, '뭘 버릴까?'),
     h('div', { className: 'hand' }, hand.map((t, i) => one(t, i)), one(drawn, 13, ' drawn')),
@@ -117,6 +117,7 @@ const kindOf = b => b.kind === 'solo' ? '외톨이' : KIND[b.kind]
 function submit() {
   if (!S.sel || S.done) return
   S.done = true
+  S.findOpen = false
   S.say = pick(mineOf().grade.say)
   prepare()
   render()
@@ -140,7 +141,7 @@ function result() {
       return h('details', { className: `${o === me ? 'me ' : ''}` }, h('summary', null, h('span', null, `${o.rank}등`), tile(o.t), h('span', { className: `nm ${o.grade.id}` }, `${o.grade.name}`), h('span', { className: `bar ${o.grade.id}` }, bar), h('span', { className: 'n' }, o.back ? '멀어짐' : `${o.n}장`), h('p', null, W.shortWhy(x, o))),
         h('div', null, o.back ? '완성에서 한 걸음 멀어지는 패예요. ' : `도움 되는 패 ${o.acc.length}종 ${o.n}장. `, `완성 확률 약 ${o.win.toFixed(0)}%, 완성하면 평균 ${won(o.avg)}점.`, o.back ? null : accTiles(o.acc)))
     }), h('p', { style: 'margin:12px 0 0;font-size:13px;color:#6b604f' }, '한 줄을 누르면 도움 되는 패가 보여요. 막대는 정답을 100으로 봤을 때 얼마나 버는지예요.')),
-    h('div', { className: 'row' }, btn('문제 그림 저장', () => showImage(false), 'gold'), btn('정답 그림 저장', () => showImage(true), 'gold')),
+    h('div', { className: 'row' }, btn('문제 그림 저장', () => showImage(false)), btn('정답 그림 저장', () => showImage(true)), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today()))),
   ]
 }
 const rules = () => h('details', { className: 'card fold' }, h('summary', null, '순위는 이렇게 정해요'),
@@ -154,20 +155,21 @@ function finder() {
   const clean = () => { const v = tidy(input.value); if (v !== input.value) input.value = v; S.find = v }
   input.oninput = e => { if (!e.isComposing) clean() }
   input.addEventListener('compositionend', clean)
-  const f = h('form', { className: 'find' }, isDaily(S.no) ? null : btn('📅 오늘의 문제', () => openNo(today())), input, h('button', { type: 'submit' }, '번호로 열기'))
+  const f = h('form', { className: 'find' }, input, h('button', { type: 'submit' }, '번호로 열기'))
   f.onsubmit = e => { e.preventDefault(); clean(); if (/\d/.test(S.find)) openNo(noOf(S.find)) }
   return f
 }
 function render() {
   document.getElementById('view').replaceChildren(...[
     board(),
-    S.done ? result() : [
-      h('div', { className: 'card' }, h('p', { className: 'hint' }, S.sel ? `${josa(name(S.sel), '을', '를')} 버릴까요?` : '14장 중에 버릴 패를 눌러 주세요'), Object.assign(btn(S.sel ? `${name(S.sel)} 버리기` : '패를 먼저 골라요', submit, 'cta'), { disabled: !S.sel })),
-      h('div', { className: 'row' }, btn('문제 그림 저장', () => showImage(false)), btn('다른 문제', another))],
+    S.findOpen ? finder() : null,
     S.msg ? h('p', { className: 'note', role: 'status' }, S.msg) : null,
-    finder(),
+    S.done ? result() : [
+      h('div', { className: 'card ask' }, h('p', { className: 'hint' }, S.sel ? `${josa(name(S.sel), '을', '를')} 버릴까요?` : '14장 중에 버릴 패를 눌러 주세요'), Object.assign(btn(S.sel ? `${name(S.sel)} 버리기` : '패를 먼저 골라요', submit, 'cta'), { disabled: !S.sel })),
+      h('div', { className: 'row' }, btn('문제 그림 저장', () => showImage(false)), btn('다른 문제', another), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today())))],
+
     rules(),
-    h('a', { className: 'other', href: 'https://5344-lang.github.io/mahjong/score/', target: window.claude ? '_blank' : null, rel: 'noopener' }, '화료는 했는데 점수를 모름🥵', h('small', null, '점수 계산도 연습해 보세요')),
+    !window.claude ? null : h('a', { className: 'other', href: 'https://5344-lang.github.io/mahjong/score/', target: window.claude ? '_blank' : null, rel: 'noopener' }, '화료는 했는데 점수를 모름🥵', h('small', null, '점수 계산도 연습해 보세요')),
   ].flat(Infinity).filter(Boolean))
   save()
 }
@@ -191,17 +193,18 @@ async function makeImage(withAnswer) {
   const draw = (t, x, y, w) => { const hh = w * 4 / 3; rect(x + 1, y + 7, w - 2, hh, w * .12, '#d9b25a'); g.drawImage(cache.front, x, y, w, hh); g.drawImage(cache[t], x + w * .08, y + hh * .08, w * .84, hh * .84) }
   const shoutText = (s, size, y, color, lw, rot = 0) => { g.save(); g.translate(WD / 2, y); g.rotate(rot * Math.PI / 180); g.font = `${size}px Shout, ${FAMILY}`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = lw; g.strokeStyle = '#fff'; g.strokeText(s, 0, 0); g.fillStyle = color; g.fillText(s, 0, 0); g.restore() }
   { // 배경: 위쪽이 은은하게 밝은 그라데이션 (화면과 같은 모양)
-    const bg = g.createRadialGradient(0, 0, 0, 0, 0, 1300); bg.addColorStop(0, '#22517f'); bg.addColorStop(.48, '#112c4b'); bg.addColorStop(1, '#071322')
-    g.fillStyle = '#071322'; g.fillRect(0, 0, WD, 4200); g.save(); g.translate(WD / 2, 470); g.scale(1, 1.32); g.fillStyle = bg; g.fillRect(-WD, -500, WD * 2, 2000); g.restore()
+    const bg = g.createRadialGradient(0, 0, 0, 0, 0, 1300); bg.addColorStop(0, '#4d9bd6'); bg.addColorStop(.55, '#3179b4'); bg.addColorStop(1, '#2a6ca4')
+    g.fillStyle = '#2a6ca4'; g.fillRect(0, 0, WD, 4200); g.save(); g.translate(WD / 2, 470); g.scale(1, 1.32); g.fillStyle = bg; g.fillRect(-WD, -500, WD * 2, 2000); g.restore()
   }
-  font(30); text('🀄 김마작 🀄', WD / 2, 78, '#e5cd8d', 'center')
-  font(64, 800); text('뭘 버려야 할지 모름🥵', WD / 2, 152, '#fdf6e3', 'center')
+  font(30); text('🀄 김마작 🀄', WD / 2, 78, '#ffffff', 'center')
+  try { await document.fonts.load('60px Title', '뭘 버려야 할지 모름🥵') } catch {}
+  g.font = `74px Title, ${FAMILY}`; text('뭘 버려야 할지 모름🥵', WD / 2, 152, '#fff', 'center')
   // 문제 판
   let y = 190
   const BH = 640
-  rect(28, y, WD - 56, BH, 36, '#1f4a75', '#c9a45c', 6)
+  rect(28, y, WD - 56, BH, 36, '#1c5789', '#e9cf92', 5)
   let bx = 60
-  for (const [s, f, c] of [[`${WIND[q.b - 1]}장`, '#fff', '#17375a'], [`${WIND[q.j - 1]}가`, '#fff', '#17375a'], [`${q.t}순`, '#ffd23f', '#3a2500']]) { font(33, 800); const w = g.measureText(s).width + 44; rect(bx, y + 32, w, 60, 30, f); text(s, bx + 22, y + 74, c); bx += w + 12 }
+  for (const [s, f, c] of [[`${WIND[q.b - 1]}장`, '#fff', '#163a5c'], [`${WIND[q.j - 1]}가`, '#fff', '#163a5c'], [`${q.t}순`, '#ffd23f', '#3a2500']]) { font(33, 800); const w = g.measureText(s).width + 44; rect(bx, y + 32, w, 60, 30, f); text(s, bx + 22, y + 74, c); bx += w + 12 }
   font(42, 800); text(codeOf(S.no), WD - 60, y + 77, '#fdf6e3', 'right')
   font(28); text('도라표시패', 60, y + 142, '#f3e3b5'); draw(q.ind, 60, y + 158, 66)
   font(38, 800); text(`도라는 ${name(a.dora)}`, 148, y + 216, '#f3e3b5')
@@ -220,8 +223,8 @@ async function makeImage(withAnswer) {
     const lines = [], ties = x.rank.filter(o => o !== best && o.r >= .985)
     for (const [t, s, acc] of whys) { lines.push(['h', t]); font(30, 500); wrap(s, WD - 2 * P).forEach(l => lines.push(['p', l])); if (acc) for (let i = 0; i < acc.length; i += 14) lines.push(['t', acc.slice(i, i + 14)]) }
     const LH = { h: 62, p: 46, t: 132 }, CH = 172 + lines.reduce((s, l) => s + LH[l[0]], 0)
-    rect(28, y, WD - 56, CH, 36, '#fdf6e3', '#c9a45c', 6)
-    draw(best.t, P, y + 32, 72); font(50, 800); text(`정답은 ${name(best.t)}`, P + 98, y + (ties.length ? 80 : 98), '#17375a')
+    rect(28, y, WD - 56, CH, 36, '#fdf8ec')
+    draw(best.t, P, y + 32, 72); font(50, 800); text(`정답은 ${name(best.t)}`, P + 98, y + (ties.length ? 80 : 98), '#163a5c')
     if (ties.length) { font(28); text(`${ties.map(o => name(o.t)).join(', ')}도 거의 차이 없는 공동 1등`, P + 98, y + 122, '#6b604f') }
     let ly = y + 142
     for (const [k, v] of lines) {
@@ -242,7 +245,7 @@ async function makeImage(withAnswer) {
       for (const [w, os] of same) { font(29, 500); const tx = TX + (os.length - 1) * 60, ls = wrap(w, WD - P - tx - 8); items.push({ os, tx, ls, hh: Math.max(94, 58 + ls.length * 40) }) }
     }
     const RH = 100 + items.reduce((s, i) => s + i.hh, 0) + 24
-    rect(28, y, WD - 56, RH, 36, '#fdf6e3', '#c9a45c', 6)
+    rect(28, y, WD - 56, RH, 36, '#fdf8ec')
     font(38, 800); text('등급별로 보면', P, y + 72, '#8c2318')
     let ry = y + 100
     for (const it of items) {
