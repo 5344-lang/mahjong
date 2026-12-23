@@ -2743,6 +2743,19 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
     if (n === "치또이쯔") return "머리(같은 패 2장)가 7개가 아니라서 치또이쯔가 아니에요.";
     return `${condOf(n)} 이 손패에는 해당하지 않아요.`;
   }
+  function digitsOnly(input, len, set) {
+    const clean2 = () => {
+      const v = input.value.normalize("NFKC").replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "").slice(0, len);
+      if (input.value !== v) input.value = v;
+      set(v);
+    };
+    input.oninput = (e) => {
+      if (!e.isComposing) clean2();
+    };
+    input.addEventListener("compositionend", clean2);
+    input.onchange = clean2;
+    return input;
+  }
   function solveView(q, r) {
     const p = S.play, open = !isMenzen(q), easy = S.mode === "easy", god = S.mode === "god";
     const all = [...new Set(r.yakuInfo.map((y) => chipOf(y[0])).filter(Boolean))];
@@ -2812,15 +2825,16 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
       const input = h("input", {
         type: "text",
         inputMode: "numeric",
-        maxLength: 6,
+        maxLength: 20,
+        autocomplete: "off",
         placeholder: "예: 3900",
         value: p.pts[i] || "",
         readOnly: p.checked,
         className: p.checked && p.pts[i] ? p.pts[i] === rightPts[i] ? "ok" : "ng" : ""
       });
-      input.oninput = () => {
-        input.value = p.pts[i] = input.value.replace(/\D/g, "");
-      };
+      digitsOnly(input, 6, (v) => {
+        p.pts[i] = v;
+      });
       return h("label", { className: "pts" }, h("span", null, name), input, p.checked ? h("b", null, `정답 ${rightPts[i]}`) : null);
     });
     const ptsOk = rightPts.every((v, i) => p.pts[i] === v);
@@ -2892,11 +2906,10 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
       render();
     }, mark(p[key] === v, v === right))));
     const typed = (key, name, max, right, answer2) => {
-      const input = h("input", { type: "text", inputMode: "numeric", maxLength: 3, placeholder: "?", value: p[key] || "", readOnly: p.checked, className: p.checked ? right ? "ok" : "ng" : "" });
-      input.oninput = () => {
-        input.value = input.value.replace(/\D/g, "");
-        p[key] = Math.min(+input.value, max) || null;
-      };
+      const input = h("input", { type: "text", inputMode: "numeric", maxLength: 20, autocomplete: "off", placeholder: "?", value: p[key] || "", readOnly: p.checked, className: p.checked ? right ? "ok" : "ng" : "" });
+      digitsOnly(input, 3, (v) => {
+        p[key] = Math.min(+v, max) || null;
+      });
       return h("label", { className: "pts" }, h("span", null, name), input, p.checked ? h("b", null, `정답 ${answer2}`) : null);
     };
     const hanOk = p.han === rightHan, fuOk = rightFu === null || p.fu === rightFu;
