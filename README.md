@@ -10,3 +10,10 @@
 
 - 점수 계산: [riichi, agari, syanten](https://github.com/takayama-lily) (MIT License, Copyright (c) 2020 takayama-lily). 라이선스 전문은 `index.html` 안에 있어요.
 - 글꼴: Pretendard, Bagel Fat One (SIL Open Font License 1.1)
+
+## 파일
+
+- `index.html`: 퀴즈. `guide/`: 점수 계산법, 부 계산, 역 목록, 사용법. `about.html`, `privacy.html`
+- `ads.js`: 애드센스 승인 뒤 `SLOT`에 광고 단위 번호를 넣으면 하단 광고가 켜져요.
+- `tiles/`: [riichi-mahjong-tiles](https://github.com/FluffyStuff/riichi-mahjong-tiles) (CC0)
+- 첫 화면과 ads.txt는 [5344-lang.github.io](https://github.com/5344-lang/5344-lang.github.io) 저장소에 있어요.
