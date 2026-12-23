@@ -13,7 +13,7 @@
 
 ## 파일
 
-- `index.html`: 점수 퀴즈와 나니키루 중에 고르는 화면. `score/`: 점수 퀴즈(몇 판 몇 부). `nanikiru/`: 나니키루(뭘 버려야 할지 모름). `guide/`: 점수 계산법, 부 계산, 역 목록, 용어 설명. `about.html`(소개와 사용법), `privacy.html`
+- `index.html`: 점수 퀴즈와 나니키루 중에 고르는 화면. `score/`: 점수 퀴즈(몇판몇부). `nanikiru/`: 나니키루(뭘 버려야 할지 모름). `guide/`: 점수 계산법, 부 계산, 역 목록, 용어 설명. `about.html`(소개와 사용법), `privacy.html`
 - `ads.js`: 애드센스 승인 뒤 `SLOT`에 광고 단위 번호를 넣으면 하단 광고가 켜져요.
 - `tiles/`: [riichi-mahjong-tiles](https://github.com/FluffyStuff/riichi-mahjong-tiles) (CC0)
 - ads.txt는 [5344-lang.github.io](https://github.com/5344-lang/5344-lang.github.io) 저장소에 있어요.
