@@ -1,4 +1,4 @@
-const E = require('./engine'), W = require('./why')
+const E = require('./engine'), W = require('./why'), picture = require('./picture')
 const { name, josa, KIND } = E
 const { won } = W
 /* ---------- 패 그림: FluffyStuff/riichi-mahjong-tiles (CC0) ---------- */
@@ -141,7 +141,7 @@ function result() {
       return h('details', { className: `${o === me ? 'me ' : ''}` }, h('summary', null, h('span', null, `${o.rank}등`), tile(o.t), h('span', { className: `nm ${o.grade.id}` }, `${o.grade.name}`), h('span', { className: `bar ${o.grade.id}` }, bar), h('span', { className: 'n' }, o.back ? '멀어짐' : `${o.n}장`), h('p', null, W.shortWhy(x, o))),
         h('div', null, o.back ? '완성에서 한 걸음 멀어지는 패예요. ' : `도움 되는 패 ${o.acc.length}종 ${o.n}장. `, `완성 확률 약 ${o.win.toFixed(0)}%, 완성하면 평균 ${won(o.avg)}점.`, o.back ? null : accTiles(o.acc)))
     }), h('p', { style: 'margin:12px 0 0;font-size:13px;color:#6b604f' }, '한 줄을 누르면 도움 되는 패가 보여요. 막대는 정답을 100으로 봤을 때 얼마나 버는지예요.')),
-    h('div', { className: 'row' }, btn('문제 그림 저장', () => showImage(false)), btn('정답 그림 저장', () => showImage(true)), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today()))),
+    h('div', { className: 'row' }, btn('문제 그림', () => showImage(false)), btn('정답 그림', () => showImage(true)), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today()))),
   ]
 }
 const rules = () => h('details', { className: 'card fold' }, h('summary', null, '순위는 이렇게 정해요'),
@@ -166,7 +166,7 @@ function render() {
     S.msg ? h('p', { className: 'note', role: 'status' }, S.msg) : null,
     S.done ? result() : [
       h('div', { className: 'card ask' }, h('p', { className: 'hint' }, S.sel ? `${josa(name(S.sel), '을', '를')} 버릴까요?` : '14장 중에 버릴 패를 눌러 주세요'), Object.assign(btn(S.sel ? `${name(S.sel)} 버리기` : '패를 먼저 골라요', submit, 'cta'), { disabled: !S.sel })),
-      h('div', { className: 'row' }, btn('문제 그림 저장', () => showImage(false)), btn('다른 문제', another), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today())))],
+      h('div', { className: 'row' }, btn('문제 그림', () => showImage(false)), btn('다른 문제', another), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today())))],
 
     rules(),
     !window.claude ? null : h('a', { className: 'other', href: 'https://5344-lang.github.io/mahjong/score/', target: window.claude ? '_blank' : null, rel: 'noopener' }, '화료는 했는데 점수를 모름🥵', h('small', null, '점수 계산도 연습해 보세요')),
@@ -268,22 +268,10 @@ async function makeImage(withAnswer) {
 }
 let downloads = null
 window.claude?.use?.('downloads').then(d => { downloads = d })
-async function showImage(withAnswer) {
-  const cv = await makeImage(withAnswer), url = cv.toDataURL('image/png'), filename = `nanikiru-${codeOf(S.no)}-${withAnswer ? 'answer' : 'quiz'}.png`
-  const note = h('p', { className: 'note' }, '그림을 길게 누르거나 오른쪽 클릭해서 저장할 수도 있어요.')
-  const close = () => { dlg.remove(); removeEventListener('keydown', esc) }, esc = e => { if (e.key === 'Escape') close() }
-  const keep = async () => {
-    try {
-      const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/png'))
-      if (downloads) return await downloads.save({ filename, data: blob })
-      const l = h('a', { href: URL.createObjectURL(blob), download: filename }); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 60000)
-    } catch { note.textContent = '저장하지 못했어요. 그림을 길게 누르거나 오른쪽 클릭해 저장해 주세요.' }
-  }
-  const dlg = h('div', { className: 'dlg', role: 'dialog', ariaLabel: '그림 저장' }, h('div', { className: 'row' }, btn('그림 저장', keep, 'gold'), btn('닫기', close)), note, h('img', { src: url, alt: withAnswer ? '정답 그림' : '문제 그림' }))
-  dlg.onclick = e => { if (!e.target.closest('img, button')) close() }
-  addEventListener('keydown', esc)
-  document.body.append(dlg)
-}
+const showImage = withAnswer => picture({
+  make: () => makeImage(withAnswer), downloads: () => downloads,
+  filename: `nanikiru-${codeOf(S.no)}-${withAnswer ? 'answer' : 'quiz'}.png`, alt: withAnswer ? '정답 그림' : '문제 그림', title: `뭘 버려야 할지 모름 ${codeOf(S.no)}`
+})
 start()
 render()
 prepare()

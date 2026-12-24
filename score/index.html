@@ -117,6 +117,8 @@ h1{font-family:Title,'Pretendard Variable',Pretendard,sans-serif;font-weight:400
 .top i{font-size:12px}
 h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round}
 /* 제목 끝 */
+/* 그림 창 */
+.dlg .row{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;max-width:400px;margin:0 auto 10px}.dlg .row button{flex:1 1 0;min-width:0;margin:0;padding:13px 6px;border:0;border-radius:14px;background:#fff;color:#2b2116;font-weight:700;font-size:16px;white-space:nowrap;box-shadow:none}.dlg .row button.gold{background:#ffd23f;color:#3a2500}.dlg .row button:focus-visible{outline:3px solid #fff;outline-offset:3px}.dlg .copied{min-height:24px;margin:0 0 12px;color:#ffd23f;font-size:15.5px;font-weight:700}.dlg .copied.no{color:#fff;font-weight:500}
 .info{line-height:1.7}.info h2{margin-top:22px}.info h2:first-child{margin-top:0}.info a{color:#14603f;font-weight:600}.info ul,.info ol{margin:6px 0;padding-left:22px}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}.links a{color:var(--cream);text-decoration:none;padding:8px 12px;font-size:14px}.links a:hover{text-decoration:underline}
 #ad{margin:16px 0;text-align:center}#ad small{color:var(--cream)}#ad:has(ins[data-ad-status=unfilled]){display:none}
@@ -2307,6 +2309,88 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     }
   });
 
+  // src/picture.js
+  var require_picture = __commonJS({
+    "src/picture.js"(exports, module) {
+      var el = (tag, props, ...kids) => {
+        const e = Object.assign(document.createElement(tag), props);
+        e.append(...kids.filter(Boolean));
+        return e;
+      };
+      var PNG = "image/png";
+      module.exports = async function picture2({ make, filename, alt, title, downloads: downloads2 }) {
+        const canvas = Promise.resolve().then(make);
+        const blob = canvas.then((cv) => new Promise((ok, no) => cv.toBlob((b) => b ? ok(b) : no(new Error("blob")), PNG)));
+        blob.catch(() => {
+        });
+        const copy = async () => {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ [PNG]: blob })]);
+            return true;
+          } catch {
+            return false;
+          }
+        };
+        const copied = copy();
+        const url = (await canvas).toDataURL(PNG), data = await blob;
+        const note = el("p", { className: "note copied" });
+        note.setAttribute("role", "status");
+        const tell = (ok) => {
+          note.textContent = ok ? "복사했어요! 채팅방에 붙여넣으세요." : "이 기기에서는 복사가 안 돼요. 저장하거나 그림을 길게 눌러 주세요.";
+          note.classList.toggle("no", !ok);
+        };
+        const button = (text, onclick, className) => el("button", { type: "button", onclick, className: className || "" }, text);
+        const file = new File([data], filename, { type: PNG });
+        const phone = matchMedia("(pointer: coarse)").matches, ours = document.querySelector("link[rel=canonical]");
+        let canShare = false;
+        try {
+          canShare = !!(phone && ours && navigator.canShare?.({ files: [file] }));
+        } catch {
+        }
+        const share = async () => {
+          try {
+            await navigator.share({ files: [file], title });
+          } catch (e) {
+            if (e.name !== "AbortError") note.textContent = "공유하지 못했어요. 복사하거나 저장해 주세요.";
+          }
+        };
+        const save = async () => {
+          try {
+            const d = downloads2?.();
+            if (d) return void await d.save({ filename, data });
+            const a = el("a", { href: URL.createObjectURL(data), download: filename });
+            document.body.append(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+          } catch {
+            note.textContent = "저장하지 못했어요. 그림을 길게 누르거나 오른쪽 클릭해 저장해 주세요.";
+          }
+        };
+        const back = document.activeElement;
+        const close = () => {
+          dlg.remove();
+          removeEventListener("keydown", esc);
+          back?.focus?.({ preventScroll: true });
+        }, esc = (e) => {
+          if (e.key === "Escape") close();
+        };
+        const first = button("복사", async () => tell(await copy()), canShare ? "" : "gold");
+        const dlg = el("div", { className: "dlg" }, el("div", { className: "row" }, canShare && button("공유", share, "gold"), first, button("저장", save), button("닫기", close)), note, el("img", { src: url, alt }));
+        dlg.setAttribute("role", "dialog");
+        dlg.setAttribute("aria-modal", "true");
+        dlg.setAttribute("aria-label", alt);
+        dlg.onclick = (e) => {
+          if (!e.target.closest("img, button")) close();
+        };
+        addEventListener("keydown", esc);
+        document.body.append(dlg);
+        dlg.querySelector("button").focus({ preventScroll: true });
+        tell(await copied);
+      };
+    }
+  });
+
   // src/tiles.json
   var require_tiles = __commonJS({
     "src/tiles.json"(exports, module) {
@@ -2325,6 +2409,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
   var core = require_core();
   var { blank, solve, sortTiles, norm, isMenzen, T, YAKU_DESC, josa } = core;
   var { randomQuestion } = require_random();
+  var picture = require_picture();
   var TILES = require_tiles();
   var shoutFont = window.FontFace && new FontFace("Shout", `url(${require_shout()})`);
   if (shoutFont) {
@@ -2804,30 +2889,14 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     out.getContext("2d").drawImage(cv, 0, 0);
     return out;
   }
-  async function showImage(q, withAnswer) {
-    const heading = withAnswer ? "해설 그림" : "문제 그림";
-    const cv = await makeImage(q, solve(q), withAnswer);
-    const url = cv.toDataURL("image/png"), filename = `mahjong-${withAnswer ? "answer" : "quiz"}.png`;
-    const note = h("p", { className: "note" }, "그림을 길게 누르거나 오른쪽 클릭해서 저장할 수도 있어요.");
-    const close = () => dlg.remove();
-    const save = async () => {
-      try {
-        const blob = await new Promise((ok, no) => cv.toBlob((b) => b ? ok(b) : no(new Error("blob")), "image/png"));
-        const a = h("a", { href: URL.createObjectURL(blob), download: filename });
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
-      } catch {
-        note.textContent = "저장하지 못했어요. 그림을 길게 누르거나 오른쪽 클릭해 저장해 주세요.";
-      }
-    };
-    const dlg = h("div", { className: "dlg", role: "dialog" }, h("div", { className: "row" }, btn("그림 저장", save, "on"), btn("닫기", close)), note, h("img", { src: url, alt: heading }));
-    dlg.onclick = (e) => {
-      if (!e.target.closest("img, button")) close();
-    };
-    document.body.append(dlg);
-  }
+  var downloads = null;
+  var showImage = (q, withAnswer) => picture({
+    make: () => makeImage(q, solve(q), withAnswer),
+    downloads: () => downloads,
+    filename: `mahjong-${withAnswer ? "answer" : "quiz"}.png`,
+    alt: withAnswer ? "해설 그림" : "문제 그림",
+    title: "화료는 했는데 점수를 모름"
+  });
   var SITUATION = ["리치", "더블리치", "일발", "멘젠쯔모", "해저로월", "하저로어", "영상개화", "창깡", "천화", "지화"];
   var SHAPE = ["탕야오", "핑후", "이페코", "장풍", "자풍", "백", "발", "중", "치또이쯔", "또이또이", "산안커", "삼색동순", "삼색동각", "일기통관", "찬타", "산깡쯔", "소삼원", "혼노두", "혼일색", "준찬타", "량페코", "청일색"];
   var YAKUMAN = ["국사무쌍", "스안커", "대삼원", "소사희", "대사희", "자일색", "녹일색", "청노두", "구련보등", "스깡쯔"];
@@ -3424,7 +3493,7 @@ ${up100(base * 2)}`;
         render();
       }, "fresh")
     );
-    const save = h("div", { className: "row" }, btn("문제 그림 저장", () => showImage(q, false), "gold"), btn("해설 그림 저장", () => showImage(q, true), "gold"));
+    const save = h("div", { className: "row" }, btn("문제 그림", () => showImage(q, false), "gold"), btn("해설 그림", () => showImage(q, true), "gold"));
     const body = S.tab === "make" ? [board(q), picker, save, editorView()] : [board(q), picker, ...solveView(q, r)];
     document.getElementById("view").replaceChildren(...[nav, ...body].flat().filter(Boolean));
     persist();
