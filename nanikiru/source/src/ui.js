@@ -52,16 +52,16 @@ function make(no) {
 /* ---------- 상태 ---------- */
 const S = { no: 0, line: '', draw: 0, sel: null, done: false, say: '', x: null, seen: [], daily: 0, next: 0, msg: '', find: '' }
 function load(no, line) { S.no = no; S.line = line; S.x = W.open(line); S.draw = drawOf(no); S.sel = S.at = null; S.done = false; S.msg = ''; S.find = ''; S.findOpen = false; if (isDaily(no)) S.daily = no }
-const save = () => { try { localStorage.setItem('nani2', JSON.stringify({ no: S.no, line: S.line, seen: S.seen.slice(-3000), sel: S.done ? S.sel : null, say: S.say, daily: S.daily })) } catch {} }
+const save = () => { try { localStorage.setItem('nani3', JSON.stringify({ no: S.no, line: S.line, seen: S.seen.slice(-3000), sel: S.done ? S.sel : null, say: S.say, daily: S.daily })) } catch {} }
 const fresh = () => { let n; do n = LIVE + Math.floor(Math.random() * (LIVE_END - LIVE + 1)); while (S.seen.includes(n)); return n }
 // 다음 문제를 미리 만들어 둔다
 const prepare = () => { if (!S.next || S.seen.includes(S.next)) S.next = fresh(); return make(S.next) }
 // 계산이 안 되는 기기에서는 오늘의 문제가 한참 뒤에야 쓸 뒷번호에서 꺼낸다
-const spare = () => { let n, k = 0; do n = BANK.length - Math.floor(Math.random() * 1500); while (S.seen.includes(n) && ++k < 50); return n }
+const spare = () => { let n, k = 0; do n = BANK.length - Math.floor(Math.random() * Math.floor(BANK.length * .6)); while (S.seen.includes(n) && ++k < 50); return n }
 async function another() {
   const no = S.next || fresh(); S.next = no
   let line = made.get(no)
-  if (!line) { S.msg = '문제를 만들고 있어요…'; render(); line = await Promise.race([make(no), new Promise(ok => setTimeout(ok, 6000))]) }
+  if (!line) { S.msg = '문제를 만들고 있어요…'; render(); line = await Promise.race([make(no), new Promise(ok => setTimeout(ok, 9000))]) }
   const n = line ? no : spare()
   S.seen.push(n); S.next = 0
   load(n, line || BANK[n - 1]); go()
@@ -79,7 +79,7 @@ const hashNo = () => { const m = /^#([ab]\d{1,6})$/i.exec(location.hash); return
 addEventListener('hashchange', () => { const n = hashNo(); if (n && n !== S.no) openNo(n) })
 function start() {
   let o = null
-  try { o = JSON.parse(localStorage.getItem('nani2')) } catch {}
+  try { o = JSON.parse(localStorage.getItem('nani3')) } catch {}
   if (o) { S.seen = Array.isArray(o.seen) ? o.seen.filter(Number.isInteger) : []; S.daily = +o.daily || 0 }
   const want = hashNo(), keep = o && (inBank(o.no) || isLive(o.no)) && (!want || want === o.no) && (want || S.daily === today())
   try {

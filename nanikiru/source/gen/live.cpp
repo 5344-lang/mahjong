@@ -115,6 +115,7 @@ struct Solver{
 // 같은 번호면 어디서나 같은 문제가 나오도록 난수도 직접 만든다
 static uint32_t X=1;static uint32_t rng(){X^=X<<13;X^=X>>17;X^=X<<5;return X*2654435761u>>3;}
 static string ts(int i,bool red=false){return string(1,red?'0':char('1'+(i<27?i%9:i-27)))+"mpsz"[i/9];}
+static bool lone(const H&h){for(int i=0;i<34;i++)if(h[i]==1){if(i>26)return true;bool n=false;for(int d:{-2,-1,1,2}){int j=i+d;if(j>=0&&j<27&&j/9==i/9&&h[j])n=true;}if(!n)return true;}return false;}
 static int uke(const H&h,const H&un,int s,vector<int>*o=0){int n=0;for(int x=0;x<34;x++)if(h[x]<4&&un[x]){H g=h;g[x]++;if(sh(g)<s){n+=un[x];if(o)o->push_back(x);}}return n;}
 static bool analyze(const Q&q,string&os,int K,bool back){
   static Solver S,S0;S.init(q);S.lim=250000;int s=sh(q.hand);if(s<1||s>3)return false;
@@ -147,6 +148,6 @@ extern "C" __attribute__((export_name("make"))) const char* make(uint32_t seed){
     if(bd<0)return "";
     q.hand[bd]--;if(bd<27&&bd%9==4&&!q.hand[bd])redid[bd/9]=0;}
   add(w[pos++]);q.turn=turn;q.red=redid[0]|redid[1]<<1|redid[2]<<2;
-  int s=sh(q.hand);if(s<1||s>2)return "";
+  if(lone(q.hand))return "";int s=sh(q.hand);if(s<1||s>2)return "";if(s==1&&rng()%5)return ""; // 1샨텐은 헷갈리는 문제가 드물어서 조금만
   analyze(q,OUT,s==1?2:1,true);return OUT.c_str();
 }

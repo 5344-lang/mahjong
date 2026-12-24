@@ -5,8 +5,8 @@ module.exports = async bytes => {
   const x = instance.exports
   if (x._initialize) x._initialize()
   return no => {
-    for (let k = 0; k < 400; k++) {
-      const at = x.make((no * 401 + k) >>> 0), mem = new Uint8Array(x.memory.buffer)
+    for (let k = 0; k < 4000; k++) {
+      const at = x.make((no * 4001 + k) >>> 0), mem = new Uint8Array(x.memory.buffer)
       let end = at; while (mem[end]) end++
       if (end === at) continue
       const line = pass(JSON.parse(new TextDecoder().decode(mem.subarray(at, end))))

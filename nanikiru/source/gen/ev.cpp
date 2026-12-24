@@ -105,6 +105,7 @@ struct Solver{
 };
 static mt19937 rng;
 static string ts(int i,bool red=false){return string(1,red?'0':char('1'+(i<27?i%9:i-27)))+"mpsz"[i/9];}
+static bool lone(const H&h){for(int i=0;i<34;i++)if(h[i]==1){if(i>26)return true;bool n=false;for(int d:{-2,-1,1,2}){int j=i+d;if(j>=0&&j<27&&j/9==i/9&&h[j])n=true;}if(!n)return true;}return false;}
 static int uke(const H&h,const H&un,int s,vector<int>*o=0){int n=0;for(int x=0;x<34;x++)if(h[x]<4&&un[x]){H g=h;g[x]++;if(sh(g)<s){n+=un[x];if(o)o->push_back(x);}}return n;}
 static bool analyze(const Q&q,ostream&os,int K,bool back){
   Solver S;S.init(q);S.lim=back?3000000:6000000;int s=sh(q.hand);if(s<1||s>3)return false;
@@ -143,7 +144,7 @@ int main(int c,char**v){
       int bd=-1;double bs=-1;for(int d=0;d<34;d++)if(q.hand[d]){H g=q.hand;g[d]--;if(sh(g)!=s)continue;double z=uke(g,un,s)+(d>=27?.6:yao(d)?.4:0)-(d==q.dora?4:0)-(d>=31||d==q.bk||d==q.jk?.3:0);if(z>bs){bs=z;bd=d;}}
       q.hand[bd]--;if(bd<27&&bd%9==4&&!q.hand[bd])redid[bd/9]=0;}
     int n=0;for(int k=0;k<34;k++)n+=q.hand[k];if(n!=13)continue;add(w[pos++]);q.turn=turn;q.red=redid[0]|redid[1]<<1|redid[2]<<2;
-    int s=sh(q.hand);if(s<1||s>2)continue;if(s==2&&rng()%10<3)continue;
+    if(lone(q.hand))continue;int s=sh(q.hand);if(s<1||s>2)continue;
     if(analyze(q,cout,s==1?2:1,true)){made++;cout.flush();}
   }
 }
