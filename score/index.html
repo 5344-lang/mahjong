@@ -2057,7 +2057,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       var SUIT = ["m", "p", "s"];
       var run = (n, s) => [n + s, n + 1 + s, n + 2 + s];
       var LEVELS = [
-        { share: 75, themes: [
+        { share: 78, themes: [
           ["탕야오", 2, true],
           ["핑후", 2, false],
           ["이페코", 1, false],
@@ -2071,9 +2071,9 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
           ["일기통관", 1.5, true],
           ["없음", 1, false]
         ] },
-        { share: 15, themes: [["찬타", 1, true], ["준찬타", 1, true], ["산안커", 1, true], ["량페코", 1, false], ["청일색", 1, true]] },
+        { share: 16, themes: [["찬타", 1, true], ["준찬타", 1, true], ["산안커", 1, true], ["량페코", 1, false], ["청일색", 1, true]] },
         { share: 5, themes: [["산깡쯔", 1, true], ["삼색동각", 1, true], ["혼노두", 1, true], ["소삼원", 1, true]] },
-        { share: 5, yakuman: true, themes: [["국사무쌍", 3, false], ["스안커", 3, false], ["대삼원", 3, true], ["자일색", 1, true], ["녹일색", 1, true], ["소사희", 1, true], ["청노두", 1, true], ["구련보등", 1, false], ["대사희", 0.5, true], ["스깡쯔", 0.5, true]] }
+        { share: 1, yakuman: true, themes: [["국사무쌍", 3, false], ["스안커", 3, false], ["대삼원", 3, true], ["자일색", 1, true], ["녹일색", 1, true], ["소사희", 1, true], ["청노두", 1, true], ["구련보등", 1, false], ["대사희", 0.5, true], ["스깡쯔", 0.5, true]] }
       ];
       var THEMES = LEVELS.flatMap((l) => l.themes);
       var CAN_OPEN = Object.fromEntries(THEMES.map((t) => [t[0], t[2]]));
