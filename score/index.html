@@ -2054,53 +2054,193 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       var pick = (a) => a[R(a.length)];
       var SUIT = ["m", "p", "s"];
       var run = (n, s) => [n + s, n + 1 + s, n + 2 + s];
-      function shape() {
-        const style = pick(["normal", "normal", "normal", "normal", "pinfu", "pinfu", "tanyao", "tanyao", "honitsu", "toitoi", "chiitoi"]);
-        const main = pick(SUIT);
-        const suit = () => style === "honitsu" ? main : pick(SUIT);
-        const honor = () => 1 + R(7) + "z";
-        const single = () => {
-          if (style === "tanyao") return 2 + R(7) + suit();
-          if (style === "honitsu" && chance(0.35) || chance(0.12)) return honor();
-          return 1 + R(9) + suit();
+      var LEVELS = [
+        { share: 75, themes: [
+          ["탕야오", 2, true],
+          ["핑후", 2, false],
+          ["이페코", 1, false],
+          ["역패", 2, true],
+          ["장풍", 1, true],
+          ["자풍", 1, true],
+          ["치또이쯔", 1, false],
+          ["또이또이", 1.5, true],
+          ["혼일색", 1.5, true],
+          ["삼색동순", 1.5, true],
+          ["일기통관", 1.5, true],
+          ["없음", 1, false]
+        ] },
+        { share: 15, themes: [["찬타", 1, true], ["준찬타", 1, true], ["산안커", 1, true], ["량페코", 1, false], ["청일색", 1, true]] },
+        { share: 5, themes: [["산깡쯔", 1, true], ["삼색동각", 1, true], ["혼노두", 1, true], ["소삼원", 1, true]] },
+        { share: 5, yakuman: true, themes: [["국사무쌍", 3, false], ["스안커", 3, false], ["대삼원", 3, true], ["자일색", 1, true], ["녹일색", 1, true], ["소사희", 1, true], ["청노두", 1, true], ["구련보등", 1, false], ["대사희", 0.5, true], ["스깡쯔", 0.5, true]] }
+      ];
+      var THEMES = LEVELS.flatMap((l) => l.themes);
+      var CAN_OPEN = Object.fromEntries(THEMES.map((t) => [t[0], t[2]]));
+      var BIG = 0.13;
+      var SITUATION2 = /리치|쯔모|일발|도라/;
+      var has = (theme, names) => theme === "없음" ? names.every((n) => SITUATION2.test(n)) : names.some((n) => /풍$|^역패|^국사|^스안커/.test(theme) ? n.startsWith(theme) : n.replace("순정", "") === theme);
+      var tri = (t) => [t, t, t];
+      var mix = (a) => {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = R(i + 1);
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      function shape(theme, q) {
+        const main = pick(SUIT), wind = [q.bakaze, q.jikaze];
+        const num = (s = pick(SUIT)) => 1 + R(9) + s, honor = () => 1 + R(7) + "z", seq = (s = pick(SUIT)) => run(1 + R(7), s);
+        const any = () => chance(0.3) ? tri(chance(0.2) ? honor() : num()) : seq();
+        const head = () => chance(0.2) ? honor() : num();
+        const end = () => (chance(0.5) ? 1 : 9) + pick(SUIT), side = () => run(chance(0.5) ? 1 : 7, pick(SUIT));
+        const fill = (sets2, f = any) => {
+          while (sets2.length < 4) sets2.push(f());
+          return sets2;
         };
-        if (style === "chiitoi") {
-          const set = /* @__PURE__ */ new Set();
-          while (set.size < 7) set.add(single());
-          return { sets: [...set].map((t) => [t, t]), chiitoi: true };
+        const n = 1 + R(7);
+        let sets, pair = head();
+        switch (theme) {
+          case "치또이쯔": {
+            const set = /* @__PURE__ */ new Set(), k = chance(0.25) ? "tan" : "";
+            while (set.size < 7) set.add(k ? 2 + R(7) + pick(SUIT) : chance(0.2) ? honor() : num());
+            return { sets: [...set].map((t) => [t, t]), chiitoi: true };
+          }
+          case "탕야오":
+            sets = fill([], () => chance(0.35) ? tri(2 + R(7) + pick(SUIT)) : run(2 + R(5), pick(SUIT)));
+            pair = 2 + R(7) + pick(SUIT);
+            break;
+          case "핑후":
+            sets = fill([], () => seq());
+            pair = num();
+            break;
+          case "이페코": {
+            const r = seq();
+            sets = fill([r, [...r]]);
+            break;
+          }
+          case "량페코": {
+            const r = seq(), t = seq();
+            sets = [r, [...r], t, [...t]];
+            break;
+          }
+          case "역패":
+            sets = fill([tri(5 + R(3) + "z")]);
+            break;
+          case "장풍":
+            sets = fill([tri(wind[0] + "z")]);
+            break;
+          case "자풍":
+            sets = fill([tri(wind[1] + "z")]);
+            break;
+          case "삼색동순":
+            sets = fill(SUIT.map((s) => run(n, s)));
+            break;
+          case "삼색동각":
+            sets = fill(SUIT.map((s) => tri(1 + (n + R(2)) % 9 + s)));
+            {
+              const v = sets[0][0][0];
+              for (let i = 0; i < 3; i++) sets[i] = tri(v + SUIT[i]);
+            }
+            break;
+          case "일기통관":
+            sets = fill([run(1, main), run(4, main), run(7, main)]);
+            break;
+          case "찬타":
+            sets = fill([side(), side()], () => chance(0.4) ? tri(chance(0.6) ? honor() : end()) : side());
+            pair = chance(0.6) ? honor() : end();
+            break;
+          case "준찬타":
+            sets = fill([side(), side()], () => chance(0.25) ? tri(end()) : side());
+            pair = end();
+            break;
+          case "또이또이":
+          case "산깡쯔":
+          case "산안커":
+            sets = fill([tri(head()), tri(head()), tri(head())], () => theme === "산안커" ? seq() : theme === "산깡쯔" ? any() : tri(head()));
+            break;
+          case "혼일색":
+            sets = fill([], () => chance(0.3) ? tri(chance(0.6) ? honor() : num(main)) : seq(main));
+            pair = chance(0.6) ? honor() : num(main);
+            break;
+          case "청일색":
+            sets = fill([], () => chance(0.3) ? tri(num(main)) : seq(main));
+            pair = num(main);
+            break;
+          case "소삼원": {
+            const d = mix(["5z", "6z", "7z"]);
+            sets = fill([tri(d[0]), tri(d[1])]);
+            pair = d[2];
+            break;
+          }
+          case "혼노두":
+            sets = fill([], () => tri(chance(0.45) ? honor() : end()));
+            pair = chance(0.5) ? honor() : end();
+            break;
+          case "국사무쌍": {
+            const t = ["1m", "9m", "1p", "9p", "1s", "9s", "1z", "2z", "3z", "4z", "5z", "6z", "7z"];
+            return { sets: [...t.map((x) => [x]), [pick(t)]] };
+          }
+          case "스안커":
+          case "스깡쯔":
+            sets = fill([], () => tri(head()));
+            break;
+          case "대삼원":
+            sets = fill([tri("5z"), tri("6z"), tri("7z")]);
+            break;
+          case "소사희": {
+            const w = mix(["1z", "2z", "3z", "4z"]);
+            sets = fill(w.slice(1).map(tri));
+            pair = w[0];
+            break;
+          }
+          case "대사희":
+            sets = ["1z", "2z", "3z", "4z"].map(tri);
+            break;
+          case "자일색": {
+            const z = mix([1, 2, 3, 4, 5, 6, 7].map((x) => x + "z"));
+            sets = z.slice(1, 5).map(tri);
+            pair = z[0];
+            break;
+          }
+          case "청노두": {
+            const e = mix(SUIT.flatMap((x) => ["1" + x, "9" + x]));
+            sets = e.slice(1, 5).map(tri);
+            pair = e[0];
+            break;
+          }
+          case "녹일색": {
+            const g = () => pick(["2s", "3s", "4s", "6s", "8s", "6z"]);
+            sets = fill([], () => chance(0.4) ? run(2, "s") : tri(g()));
+            pair = g();
+            break;
+          }
+          case "구련보등":
+            return { sets: [..."1112345678999"].map((x) => [x + main]).concat([[1 + R(9) + main]]) };
+          default:
+            sets = fill([]);
         }
-        const sets = [];
-        for (let i = 0; i < 4; i++) {
-          const triplet = style === "toitoi" || style !== "pinfu" && chance(0.3);
-          if (triplet) {
-            const t = single();
-            sets.push([t, t, t]);
-          } else sets.push(run(style === "tanyao" ? 2 + R(5) : 1 + R(7), suit()));
-        }
-        const p = single();
-        sets.push([p, p]);
-        return { sets, style };
+        return { sets: [...mix(sets), [pair, pair]] };
       }
-      function attempt() {
+      function attempt(theme, yakuman) {
         const q = blank2();
-        const { sets, chiitoi, style } = shape();
-        const open = !chiitoi && style !== "pinfu" && chance(0.3);
+        q.bakaze = chance(0.6) ? 1 : 2;
+        q.jikaze = 1 + R(4);
+        const { sets } = shape(theme, q);
+        const open = CAN_OPEN[theme] && chance(0.5), kans = { 산깡쯔: 3, 스깡쯔: 4 }[theme] || 0;
         const rest = [];
         for (const s of sets) {
-          if (open && s.length === 3 && q.melds.length < 2 && chance(0.45)) {
-            const same = s[0] === s[1];
-            if (same && chance(0.12)) q.melds.push({ type: chance(0.5) ? "minkan" : "ankan", tiles: [...s, s[0]], from: R(3) });
+          const same = s.length === 3 && s[0] === s[1];
+          if (s.length === 3 && (kans && same && q.melds.length < kans || open && q.melds.length < 2 && chance(0.45) || theme !== "핑후" && same && chance(0.06))) {
+            if (same && !open && !kans) q.melds.push({ type: "ankan", tiles: [...s, s[0]], from: R(3) });
+            else if (same && (kans || chance(0.2))) q.melds.push({ type: chance(0.5) ? "minkan" : "ankan", tiles: [...s, s[0]], from: R(3) });
             else q.melds.push({ type: same ? "pon" : "chi", tiles: s, from: same ? R(3) : 0 });
           } else rest.push(...s);
         }
         q.win = rest.splice(R(rest.length), 1)[0];
         q.hand = rest;
         q.tsumo = chance(0.45);
-        q.bakaze = chance(0.7) ? 1 : 2;
-        q.jikaze = 1 + R(4);
         q.honba = chance(0.5) ? 1 + R(3) : 0;
         const menzen = q.melds.every((m) => m.type === "ankan");
-        if (menzen && chance(0.65)) {
+        if (menzen && !yakuman && chance(0.55)) {
           q.riichi = 1;
           q.ippatsu = chance(0.1);
         }
@@ -2122,15 +2262,48 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
         if (q.riichi) q.ura = Array.from({ length: shown }, ind);
         return q;
       }
-      function randomQuestion2(easy) {
-        for (let i = 0; i < 5e3; i++) {
-          const q = attempt(), r = solve2(q);
-          if (r.error || r.yakuman || easy && r.han > 4) continue;
+      var age = Object.fromEntries(THEMES.map((t) => [t[0], 1 + R(20)]));
+      var last = {};
+      function draw(list, weight) {
+        const w = list.map(weight);
+        let x = Math.random() * w.reduce((p, c) => p + c, 0);
+        const k = w.findIndex((v) => (x -= v) < 0);
+        return list[k < 0 ? w.findIndex((v) => v > 0) : k];
+      }
+      function nextTheme() {
+        const level = draw(LEVELS, (l) => l.share);
+        const [name] = draw(level.themes, ([n, base]) => n === last.theme ? 0 : base * age[n]);
+        for (const t of level.themes) age[t[0]]++;
+        age[name] = 1;
+        return { name, level };
+      }
+      var levelOf = (n) => LEVELS.findIndex((l) => l.themes.some((t) => t[0] === n));
+      function randomQuestion2() {
+        const { name: theme, level } = nextTheme(), at = LEVELS.indexOf(level);
+        const big2 = level.yakuman || theme === "청일색" || chance(BIG);
+        let spare = null;
+        for (let i = 0; i < 2e4; i++) {
+          const q = attempt(theme, level.yakuman), r = solve2(q);
+          if (r.error || !!r.yakuman !== !!level.yakuman) continue;
+          const names = r.yaku.map((y) => y[0]);
+          if (!has(theme, names)) continue;
+          if (!level.yakuman) {
+            if (names.some((n) => levelOf(n) > at) || r.rawHan > 12) continue;
+            spare ||= q;
+            if (i < 4e3 && big2 !== r.rawHan >= 5) continue;
+          }
+          const score = r.yakuman ? "Y" : r.rawHan >= 5 ? `${r.rawHan}` : `${r.rawHan}/${r.fu}`;
+          if (score === last.score && !level.yakuman && i < 2e3) continue;
+          Object.assign(last, { theme, score });
           return q;
         }
-        throw new Error("문제를 만들지 못했어요");
+        if (spare) {
+          Object.assign(last, { theme, score: "" });
+          return spare;
+        }
+        throw new Error("문제를 만들지 못했어요: " + theme);
       }
-      module.exports = { randomQuestion: randomQuestion2 };
+      module.exports = { randomQuestion: randomQuestion2, LEVELS };
     }
   });
 
@@ -2210,7 +2383,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     return o;
   }
   var saved = store.get("mjq2") || {};
-  var S = { tab: "solve", q: null, draft: blank(), target: "hand", manual: false, extra: false, mode: "easy", yakuman: false, play: null, table: false, tbl: { oya: false, tsumo: false, hide: false, seen: {} } };
+  var S = { tab: "solve", q: null, draft: blank(), target: "hand", manual: false, extra: false, mode: "easy", play: null, table: false, tbl: { oya: false, tsumo: false, hide: false, seen: {} } };
   try {
     const m = localStorage.getItem("mjq-mode");
     if (m === "pro" || m === "god") S.mode = m;
@@ -2222,7 +2395,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     S.play = freshPlay();
   };
   var stored = saved.q && clean(saved.q);
-  use(stored && !solve(stored).error ? stored : randomQuestion(true));
+  use(stored && !solve(stored).error ? stored : randomQuestion());
   var persist = () => store.set("mjq2", { q: S.q });
   var shoutsOf = (q) => [q.tsumo ? "쯔모!" : "론!"];
   var flagsOf = (q) => [`${q.honba}본장 (연장)`, q.riichi === 1 && "리치", q.riichi === 2 && "더블리치", q.ippatsu && "일발", q.haitei && (q.tsumo ? "해저" : "하저"), q.kan && (q.tsumo ? "영상" : "창깡"), q.first && "첫 순 쯔모"].filter(Boolean);
@@ -2794,6 +2967,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
   }
   var toTop = () => scrollTo(0, 0);
   function whyNot(n, q, r) {
+    if (r.yakuman && !YAKUMAN.includes(n)) return `${josa(n, "은", "는")} 여기서 세지 않아요. 이 손패는 역만이라 다른 역과 도라는 더하지 않아요.`;
     const ko = (t) => label(norm(t)), all = [...q.hand, q.win, ...q.melds.flatMap((m) => m.tiles)];
     if (n === "핑후") {
       const g = r.groups.find((g2) => !g2.pair && !g2.seq), head = r.groups.find((g2) => g2.pair), w = r.groups.find((g2) => g2.win);
@@ -2824,6 +2998,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     const all = [...new Set(r.yakuInfo.map((y) => chipOf(y[0])).filter(Boolean))];
     const given = all.filter((n) => SITUATION.includes(n)), answer = all.filter((n) => !SITUATION.includes(n));
     const doraRows = ["도라", q.riichi && "뒷도라", "적도라"].filter(Boolean).map((n) => [n, r.yakuInfo.filter((y) => y[0] === n).reduce((a, y) => a + (parseInt(y[1]) || 0), 0)]);
+    const doraOk = ([n, v]) => !!r.yakuman || (p.dora[n] || 0) === v;
     const mark = (mine, is) => !p.checked ? mine ? "on" : "" : mine ? is ? "ok" : "ng" : is ? "miss" : "";
     const chip = (name) => {
       const on = p.sel.includes(name), is = answer.includes(name), warned = easy && !p.checked && p.ban.includes(name), banned = open && CLOSED_ONLY.includes(name);
@@ -2849,10 +3024,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
         render();
       }, warned ? "ban" : mark(on, is));
     };
-    const yakumanFold = h("details", { open: S.yakuman || p.checked && answer.some((n) => YAKUMAN.includes(n)) }, h("summary", null, "역만"), h("div", { className: "row" }, YAKUMAN.map(chip)));
-    yakumanFold.ontoggle = () => {
-      S.yakuman = yakumanFold.open;
-    };
+    const yakumanFold = h("div", null, h("h3", null, "역만"), h("div", { className: "row" }, YAKUMAN.map(chip)));
     const doraPick = doraRows.map(([name, v]) => {
       const mine = p.dora[name] || 0;
       return h("div", null, h("h3", null, name), h("div", { className: "row" }, Array.from({ length: 4 * (name === "도라" ? Math.max(1, q.dora.length) : name === "뒷도라" ? Math.max(1, q.ura.length) : 1) + 1 }, (_, i) => btn(god ? `${i}장` : `${i}판`, () => {
@@ -2860,7 +3032,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
         p.dora[name] = i;
         p.notes = [];
         render();
-      }, mark(mine === i, i === v)))));
+      }, r.yakuman ? mine === i && !p.checked ? "on" : "" : mark(mine === i, i === v)))));
     });
     const picked = [...given, ...p.sel];
     const isYakuman = picked.some((n) => hanOf(n, open) === "역만");
@@ -2868,7 +3040,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     const totalBox = h("div", { className: "total-han" }, `지금까지 ${isYakuman ? "역만" : total + "판"}`);
     const rightHan = r.yakuman ? 13 : Math.min(r.rawHan, 13), rightFu = rightHan < 5 ? r.fu : null;
     const rightPts = r.pay.match(/\d+/g);
-    const yakuOk = p.sel.length === answer.length && answer.every((n) => p.sel.includes(n)) && doraRows.every(([n, v]) => (p.dora[n] || 0) === v);
+    const yakuOk = p.sel.length === answer.length && answer.every((n) => p.sel.includes(n)) && doraRows.every(doraOk);
     const yakuBody = [
       h(
         "details",
@@ -2911,7 +3083,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       render();
       scrollTo(0, 0);
     }), btn("다음 문제", () => {
-      use(randomQuestion(S.mode === "easy"));
+      use(randomQuestion());
       render();
       scrollTo(0, 0);
     }, "on"));
@@ -2925,7 +3097,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
         toTop();
       };
       const check = () => {
-        const wrong = p.sel.filter((n) => !answer.includes(n)), short = answer.some((n) => !p.sel.includes(n)), dora = doraRows.filter(([n, v]) => (p.dora[n] || 0) !== v);
+        const wrong = p.sel.filter((n) => !answer.includes(n)), short = answer.some((n) => !p.sel.includes(n)), dora = doraRows.filter((d) => !doraOk(d));
         p.ban = [.../* @__PURE__ */ new Set([...p.ban, ...wrong])];
         p.sel = p.sel.filter((n) => answer.includes(n));
         if (!wrong.length && !short && !dora.length) return toFu();
@@ -3248,7 +3420,7 @@ ${up100(base * 2)}`;
         render();
       }, S.mode === v ? "on" : ""))),
       btn("새 문제", () => {
-        use(randomQuestion(S.mode === "easy"));
+        use(randomQuestion());
         render();
       }, "fresh")
     );
