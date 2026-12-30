@@ -169,7 +169,7 @@ function render() {
       h('div', { className: 'row' }, btn('문제 그림', () => showImage(false)), btn('다른 문제', another), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today())))],
 
     rules(),
-    !window.claude ? null : h('a', { className: 'other', href: 'https://5344-lang.github.io/mahjong/score/', target: window.claude ? '_blank' : null, rel: 'noopener' }, '화료는 했는데 점수를 모름🥵', h('small', null, '점수 계산도 연습해 보세요')),
+    !window.claude ? null : h('a', { className: 'other', href: 'https://kimmajak.web.app/score/', target: window.claude ? '_blank' : null, rel: 'noopener' }, '화료는 했는데 점수를 모름🥵', h('small', null, '점수 계산도 연습해 보세요')),
   ].flat(Infinity).filter(Boolean))
   save()
 }

@@ -2,9 +2,9 @@
 
 리치마작 나니키루(무엇을 버릴까) 연습 사이트예요. 14장 중에 버릴 패를 고르면 등수와 등급(혼천부터 노텐까지), 이유가 나와요.
 
-- 사이트: https://5344-lang.github.io/mahjong/nanikiru/
+- 사이트: https://kimmajak.web.app/nanikiru/
 - 만든이: 김마작 ([마작보드](https://mahjongboard.tistory.com))
-- 짝꿍 사이트: [화료는 했는데 점수를 모름](https://5344-lang.github.io/mahjong/score/)
+- 짝꿍 사이트: [화료는 했는데 점수를 모름](https://kimmajak.web.app/score/)
 
 ## 문제 번호
 

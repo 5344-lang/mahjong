@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "kimmajak",
+    "public": "site",
+    "ignore": ["**/.*"]
+  }
+}
