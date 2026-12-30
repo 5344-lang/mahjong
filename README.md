@@ -13,7 +13,7 @@
 
 ## 파일
 
-새 주소에 올라가는 것은 `site/` 폴더예요(Firebase Hosting, 프로젝트 avocadomahjong, 사이트 kimmajak). main에 합쳐도 저절로 올라가지 않아요. 맨 바깥의 html은 옛 주소로 온 분을 새 주소로 보내는 화면이라 고치지 않아요.
+새 주소에 올라가는 것은 `site/` 폴더예요(Firebase Hosting, 프로젝트 avocadomahjong, 사이트 kimmajak). main에 합쳐도 저절로 올라가지 않아요. 맨 바깥의 html은 옛 주소로 온 분을 새 주소로 보내는 화면이라 고치지 않아요. 바깥의 `tiles/`, `guide.css`, `ads.js`, `og.png`는 마작보드 블로그 등 다른 곳이 옛 주소로 불러 쓰는 파일이라 지우지 않아요.
 
 아래는 `site/` 안의 파일이에요.
 
