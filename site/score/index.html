@@ -135,10 +135,15 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
 .foot{display:block;margin:22px 0 0;padding:0 0 10px;text-align:center}.foot div{display:flex;flex-wrap:wrap;justify-content:center}.foot a{color:#fff;font-size:14.5px;font-weight:500;padding:9px 10px;text-decoration:none}.foot a:hover,.foot a[aria-current]{text-decoration:underline;text-underline-offset:4px}.foot .small a{font-size:13px;font-weight:400;opacity:.88}
 .howto{color:#fff;border-top:1px solid rgba(255,255,255,.28);margin:16px 0 0;padding:15px 4px 4px}.howto summary{font-weight:500;font-size:15px;color:#fff;cursor:pointer}.howto h2{color:#fff;font-size:16.5px;margin:18px 0 6px!important}
 /* 화료계산 */
-.calc h2{margin-bottom:2px}.lead{margin:0 0 4px;font-weight:600}.zones{margin-top:8px}
-.bar2{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;margin:14px -8px -8px;padding:9px 14px;border-radius:12px;background:var(--felt2);color:#fff}.bar2 small{display:block;font-size:13px;line-height:1.4;opacity:.9}.bar2 b{font-size:21px;line-height:1.3}.bar2 .err{display:block;color:#ffd23f;font-weight:700;font-size:15px}.bar2 button{flex:none;min-height:44px;background:#ffd23f;color:#3a2500;border:0;font-weight:700}
-.calc .res{font-size:36px;line-height:1.2}.calc .res small{margin-left:8px;font-size:17px;font-weight:700;white-space:nowrap}.calc .who{margin:4px 0 14px;font-size:16px;font-weight:600}.calc .sub a{color:#14603f;font-weight:600}
-.zones{display:grid;grid-template-columns:96px 1fr;gap:6px}.zones>*{grid-column:1/-1;margin:0;min-width:0}.zones>:nth-child(2){grid-column:1}.zones>:nth-child(3){grid-column:2}.zones>:first-child{container-type:inline-size}.zones>:first-child .tiles{flex-wrap:nowrap}.zones>:first-child .t{width:min(30px,calc((100cqw - 12px)/13));height:auto;aspect-ratio:3/4}
+.calc .help{margin:0 0 12px;color:var(--mute);font-size:14.5px}.calc .lead{margin:8px 0;font-weight:700;color:var(--felt)}.calc h2{margin-bottom:4px;font-size:21px;line-height:1.35}.calc .cta{margin-top:14px}.calc .sub a{color:#14603f;font-weight:600}
+.prog{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-bottom:4px;color:var(--mute);font-size:14px;font-weight:700}
+.handzone{container-type:inline-size;cursor:default}.handzone .tiles{gap:1px}.card .handzone button.t{width:min(34px,calc((100cqw - 12px)/13));height:auto;aspect-ratio:3/4}
+.mine{display:flex;flex-wrap:wrap;gap:6px 7px;margin:10px 0 14px}.card .mine .t{width:min(26px,calc((100vw - 88px)/14 - 1px));height:auto;aspect-ratio:3/4}.mine .last .t{outline:2px solid #e8860c;outline-offset:1px}
+.answers{display:grid;gap:9px}.answers button{min-height:60px;padding:10px 16px;border:1.5px solid #cdbf9c;border-radius:14px;text-align:left;font-size:17px;font-weight:700}.answers small{display:block;color:var(--mute);font-size:13.5px;font-weight:500}
+.oops{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:#fff3cf;color:#4a3500;font-size:14.5px;font-weight:600}.oops p{margin:0 0 6px}
+.bar2{position:sticky;top:0;z-index:3;margin:14px 0;padding:12px 16px;border-radius:14px;background:var(--felt2);color:#fff;box-shadow:0 4px 14px rgba(0,30,20,.3)}.bar2 b{font-size:29px;line-height:1.2}.bar2 small{display:block;font-size:14px;line-height:1.5}.bar2 .diff{color:#ffd23f;font-weight:700}
+.waits{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.waits button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;padding:8px 6px 6px}.waits .t{display:block}.waits small{font-size:13px;font-weight:700}
+.calc .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.calc .lbl{min-width:52px}
 </style>
 </head>
 <body>
@@ -2026,7 +2031,9 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
         if (q.kan) extra += "k";
         if (q.first) extra += "t";
         s += "+" + extra;
-        const r = new Calc(s, { allLocalYaku: false, doubleWindFu: true }).calc();
+        const calc = new Calc(s, { allLocalYaku: false, doubleWindFu: true });
+        calc.setHairi(false);
+        const r = calc.calc();
         if (!r.isAgari) return { error: "화료 모양이 아니에요" };
         if (!r.yakuman && !r.han) return { error: "역이 없어요 (도라만으로는 화료할 수 없어요)" };
         let pay;
@@ -2495,22 +2502,9 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
   };
   var stored = saved.q && clean(saved.q);
   use(stored && !solve(stored).error ? stored : randomQuestion());
-  // 화료계산 탭은 문제 생성과 같은 입력칸을 쓰되 넣은 패는 따로 둔다. S.other는 지금 안 보이는 쪽의 패
-  var CALC = false;
-  S.other = clean(store.get("mjq-calc") || {});
-  function setTab(key) {
-    if (CALC !== (key === "calc")) {
-      [S.draft, S.other] = [S.other, S.draft];
-      CALC = !CALC;
-      S.target = "hand";
-      S.wipe = false;
-    }
-    S.tab = key;
-    document.querySelector(".howto").hidden = CALC;
-  }
   var persist = () => {
     store.set("mjq2", { q: S.q });
-    store.set("mjq-calc", CALC ? S.draft : S.other);
+    store.set("mjq-calc", { d: C.d, step: C.step });
   };
   var shoutsOf = (q) => [q.tsumo ? "쯔모!" : "론!"];
   var flagsOf = (q) => [`${q.honba}본장 (연장)`, q.riichi === 1 && "리치", q.riichi === 2 && "더블리치", q.ippatsu && "일발", q.haitei && (q.tsumo ? "해저" : "하저"), q.kan && (q.tsumo ? "영상" : "창깡"), q.first && "첫 순 쯔모"].filter(Boolean);
@@ -3415,10 +3409,7 @@ ${up100(base * 2)}`;
     if (k === "hand") {
       if (d.hand.length < need) d.hand.push(t);
       if (d.hand.length >= need) S.target = "win";
-    } else if (k === "win") {
-      d.win = t;
-      if (CALC && !d.dora.length && d.hand.length === need) S.target = "dora";
-    }
+    } else if (k === "win") d.win = t;
     else if (k === "dora" || k === "ura") {
       if (d[k].length < 5) d[k].push(t);
     } else {
@@ -3474,42 +3465,14 @@ ${up100(base * 2)}`;
       d.memo = memo.value;
       persist();
     };
-    const targetName = S.target === "hand" ? `손패 ${d.hand.length}/${13 - 3 * d.melds.length}` : { win: "화료패", dora: "도라표시패", ura: "뒷도라표시패" }[S.target] || MELD[S.target];
-    const calls = [
-      row(CALC ? "운 패" : "넣을 곳", ...Object.entries(MELD).map(([k, v]) => btn(v, () => {
-        S.target = CALC && S.target === k ? "hand" : k;
-        render();
-      }, S.target === k ? "on" : "", d.melds.length >= 4))),
-      S.target in MELD ? h("div", { className: "sub" }, S.target === "chi" ? "치: 가장 작은 패를 누르세요. 후로 속 5는 눌러서 적5로 바꿔요." : "울 패를 누르세요. 후로 속 5는 눌러서 적5로 바꿔요.") : null
-    ];
-    const situation = row("상황", toggle("ippatsu", "일발", !d.riichi), toggle("haitei", "해저/하저"), toggle("kan", "영상/창깡"), toggle("first", "천화/지화", !isMenzen(d)));
-    const wipe = btn(S.wipe ? "한 번 더 누르면 비워져요" : "비우기", () => {
-      if (!S.wipe) {
-        S.wipe = true;
-        render();
-        setTimeout(() => {
-          if (S.wipe) {
-            S.wipe = false;
-            render();
-          }
-        }, 3e3);
-        return;
-      }
-      S.wipe = false;
-      S.draft = blank();
-      S.target = "hand";
-      render();
-      if (CALC) scrollTo(0, 0);
-    });
     return h(
       "div",
-      { className: CALC ? "card calc" : "card" },
-      h("h2", null, CALC ? "화료계산" : "직접 만들기"),
-      CALC ? h("p", { className: "lead" }, "내가 난 패를 넣으면 몇 점인지 알려 줘요") : null,
+      { className: "card" },
+      h("h2", null, "직접 만들기"),
       h("div", { className: "sub" }, "칸을 고른 뒤 아래 패를 누르면 들어가요. 넣은 패를 누르면 빠져요."),
       h(
         "div",
-        CALC ? { className: "zones" } : null,
+        null,
         zone("hand", `손패 ${d.hand.length}/${13 - 3 * d.melds.length}`, zoneTiles("hand")),
         zone("win", "화료패", d.win ? [tile(d.win, () => {
           d.win = null;
@@ -3533,7 +3496,7 @@ ${up100(base * 2)}`;
           })
         ))) : null
       ),
-      CALC ? calls : h("div", { className: "now" }, "지금 넣는 곳: ", h("b", null, targetName)),
+      h("div", { className: "now" }, "지금 넣는 곳: ", h("b", null, S.target === "hand" ? `손패 ${d.hand.length}/${13 - 3 * d.melds.length}` : { win: "화료패", dora: "도라표시패", ura: "뒷도라표시패" }[S.target] || MELD[S.target])),
       h("div", { className: "tray" }, PALETTE.map((line) => h("div", { className: "tiles pal" }, line.map((t) => tile(t, () => add(t), S.target === "chi" && (t[1] === "z" || +norm(t)[0] > 7)))))),
       row("화료", ...chips("tsumo", [[false, "론"], [true, "쯔모"]])),
       row("장풍", ...chips("bakaze", KAZE.map((k, i) => [i + 1, k]))),
@@ -3546,13 +3509,17 @@ ${up100(base * 2)}`;
         d.honba = Math.min(20, d.honba + 1);
         render();
       })),
-      CALC ? situation : fold(
+      fold(
         "extra",
         "후로 · 특수 상황",
-        calls,
-        situation
+        row("넣을 곳", ...Object.entries(MELD).map(([k, v]) => btn(v, () => {
+          S.target = k;
+          render();
+        }, S.target === k ? "on" : "", d.melds.length >= 4))),
+        S.target in MELD ? h("div", { className: "sub" }, S.target === "chi" ? "치: 가장 작은 패를 누르세요. 후로 속 5는 눌러서 적5로 바꿔요." : "울 패를 누르세요. 후로 속 5는 눌러서 적5로 바꿔요.") : null,
+        row("상황", toggle("ippatsu", "일발", !d.riichi), toggle("haitei", "해저/하저"), toggle("kan", "영상/창깡"), toggle("first", "천화/지화", !isMenzen(d)))
       ),
-      CALC ? [h("div", { className: "row" }, wipe), scoreBar(r, targetName)] : [memo,
+      memo,
       r.error ? h("div", { className: "msg" }, r.error) : h("div", { className: "sub" }, `완성됐어요: ${headline(r)}`),
       h(
         "div",
@@ -3568,42 +3535,272 @@ ${up100(base * 2)}`;
           S.target = "hand";
           render();
         }),
-        wipe
-      )]
+        btn(S.wipe ? "한 번 더 누르면 비워져요" : "비우기", () => {
+          if (!S.wipe) {
+            S.wipe = true;
+            render();
+            setTimeout(() => {
+              if (S.wipe) {
+                S.wipe = false;
+                render();
+              }
+            }, 3e3);
+            return;
+          }
+          S.wipe = false;
+          S.draft = blank();
+          S.target = "hand";
+          render();
+        })
+      )
     );
   }
-  var short = (r) => r.yakuman ? r.name : `${r.rawHan}판 ${r.fu}부${r.name ? ` · ${r.name}` : ""}`;
-  function scoreBar(r, targetName) {
-    const d = S.draft, full = d.win && d.hand.length === 13 - 3 * d.melds.length;
-    return h(
-      "div",
-      { className: "bar2", role: "status" },
-      h("div", null, r.error ? full ? h("span", { className: "err" }, r.error) : null : [h("b", null, `${r.ten}점`), " ", short(r)], h("small", null, "지금 넣는 곳: ", targetName)),
-      r.error ? null : btn("풀이 보기", () => document.getElementById("result").scrollIntoView({ behavior: "smooth" }))
-    );
-  }
-  function whoPays(q, r) {
-    const [a, b] = r.pay.match(/\d+/g);
-    if (!q.tsumo) return `론당한 사람이 ${a}점을 내요.`;
-    return q.jikaze === 1 ? `세 사람이 각자 ${a}점씩 내요.` : `친이 ${b}점, 나머지 두 사람이 각자 ${a}점을 내요.`;
+  // 화료계산: 하나씩 묻고, 점수가 나온 뒤에는 답을 바꿔 가며 본다. 문제 생성과 따로 저장한다
+  var kept = store.get("mjq-calc") || {};
+  var C = { d: clean(kept.d || {}), step: kept.step || "hand", call: null, pick: null, last: null, changed: false, diff: "", wipe: false };
+  var needOf = (d) => 13 - 3 * d.melds.length;
+  if (!["hand", "win", "how", "dora", "riichi", "ura", "seat", "extra", "result"].includes(C.step) || C.d.hand.length !== needOf(C.d) || !C.d.win && C.step !== "win") C.step = "hand";
+  var stepsOf = (d) => ["hand", "win", "how", "dora", isMenzen(d) && "riichi", d.riichi && "ura", "seat", "extra", "result"].filter(Boolean);
+  var goStep = (key) => {
+    Object.assign(C, { step: key, call: null, pick: null, last: null, diff: "", wipe: false });
+    render();
+    scrollTo(0, 0);
+  };
+  var nextStep = () => {
+    const list = stepsOf(C.d);
+    goStep(list[list.indexOf(C.step) + 1]);
+  };
+  // 이 손패를 완성하는 패. 역이 없어도 모양만 되면 넣는다
+  function waitsOf(d) {
+    return PALETTE.flat().map((t) => ({ t, r: solve({ ...d, win: t }) })).filter(({ t }) => {
+      const e = solve({ ...d, win: t, haitei: false, kan: false, first: false }).error;
+      return !e || e.startsWith("역이 없어요");
+    });
   }
   function calcView() {
-    const q = S.draft, r = solve(q);
-    return [editorView(), r.error ? null : h(
+    const d = C.d, need = needOf(d);
+    if (!isMenzen(d)) d.riichi = 0;
+    if (!d.riichi) {
+      d.ippatsu = false;
+      d.ura = [];
+    }
+    if (d.riichi || d.melds.length || !d.tsumo) d.first = false;
+    if (d.tsumo && !d.melds.some((m) => m.type.endsWith("kan"))) d.kan = false;
+    if (C.step === "result") return resultView(d);
+    const steps = stepsOf(d), at = steps.indexOf(C.step);
+    const palette = (on, off) => h("div", { className: "tray" }, PALETTE.map((line) => h("div", { className: "tiles pal" }, line.map((t) => tile(t, () => on(t), off && off(t))))));
+    const mine = () => h("div", { className: "mine" }, h("div", { className: "tiles fix" }, sortTiles(d.hand).map((t) => tile(t))), d.melds.map((m) => h("div", { className: "tiles fix" }, m.tiles.map((t) => tile(t)))), d.win && C.step !== "win" ? h("div", { className: "tiles fix last" }, tile(d.win)) : null);
+    const tiny = (t) => h("p", { className: "sub" }, t);
+    const pickOne = (list) => h("div", { className: "answers" }, list.map(([name, small, on, sel]) => h("button", { type: "button", className: sel ? "on" : "", on }, name, h("small", null, small))));
+    const next = (name, off) => btn(name, nextStep, "cta", off);
+    const page = {
+      hand: () => ["지금 가진 패 " + need + "장은 무엇인가요?", "마지막에 나온 패는 빼고, 하나씩 착착 눌러 주세요.", [
+        zoneOf(`${d.hand.length} / ${need}장`, d.hand, true),
+        d.hand.length > need ? h("p", { className: "msg" }, `운 패를 넣어서 손패는 ${need}장이면 돼요. ${d.hand.length - need}장을 눌러서 빼 주세요.`) : null,
+        d.melds.length ? h("div", { className: "row" }, d.melds.map((m, i) => h("span", { className: "meld" }, m.tiles.map((t, j) => tile(t, () => {
+          if (norm(t)[0] === "5") {
+            m.tiles[j] = (t[0] === "5" ? "0" : "5") + t[1];
+            render();
+          }
+        })), btn("×", () => {
+          d.melds.splice(i, 1);
+          render();
+        })))) : null,
+        C.call ? h("p", { className: "lead" }, C.call === "chi" ? "치한 패 3장 중 가장 작은 패를 눌러 주세요." : `${MELD[C.call]}한 패를 한 번만 눌러 주세요.`) : null,
+        palette((t) => {
+          if (C.call) {
+            const m = meldFrom(C.call, t);
+            if (!m) return;
+            d.melds.push({ ...m, from: Math.floor(Math.random() * 3) });
+            C.call = null;
+          } else if (d.hand.length < need) d.hand.push(t);
+          if (d.hand.length === needOf(d) && d.hand.length) return goStep("win");
+          render();
+        }, (t) => C.call === "chi" && (t[1] === "z" || +norm(t)[0] > 7)),
+        h("div", { className: "row" }, h("span", { className: "lbl" }, "운 패가 있어요"), Object.entries(MELD).map(([k, v]) => btn(v, () => {
+          C.call = C.call === k ? null : k;
+          render();
+        }, C.call === k ? "on" : "", d.melds.length >= 4))),
+        d.melds.some((m) => m.tiles.some((t) => norm(t)[0] === "5")) ? tiny("운 패 속 5는 누르면 빨간 5로 바뀌어요.") : null,
+        d.hand.length === need ? next("다음") : null
+      ]],
+      win: () => {
+        const bad = d.win ? solve({ ...d, haitei: false, kan: false, first: false }).error : null, wrong = bad && !bad.startsWith("역이 없어요");
+        const waits = wrong ? waitsOf(d) : [];
+        return ["마지막에 나온 패는 무엇인가요?", "이 패가 나와서 이긴 거예요. 화료패라고 불러요.", [
+          mine(),
+          wrong ? h("div", { className: "oops", role: "status" }, h("p", null, `${label(d.win)}, 이 패로는 아직 완성이 안 돼요.`), waits.length ? [h("p", null, "이 손패는 이 패가 나와야 완성돼요."), h("div", { className: "tiles" }, waits.map(({ t }) => tile(t, () => choose(t))))] : [h("p", null, "손패 중에 잘못 누른 패가 있는지 볼까요?"), btn("손패 고치기", () => goStep("hand"))]) : null,
+          palette(choose),
+          d.win && !wrong ? next("다음") : null
+        ]];
+        function choose(t) {
+          d.win = t;
+          const e = solve({ ...d, haitei: false, kan: false, first: false }).error;
+          if (!e || e.startsWith("역이 없어요")) nextStep();
+          else render();
+        }
+      },
+      how: () => ["그 패는 어떻게 나왔나요?", "누가 점수를 내는지가 여기서 정해져요.", [
+        mine(),
+        pickOne([["다른 사람이 버렸어요", "론", false], ["내가 직접 뽑았어요", "쯔모", true]].map(([n, s, v]) => [n, s, () => {
+          d.tsumo = v;
+          nextStep();
+        }, false]))
+      ]],
+      dora: () => ["도라표시패는 무엇인가요?", "패산에서 앞면이 보이게 펼쳐 둔 패예요. 보이는 그대로 눌러 주시면 도라는 제가 셀게요.", [
+        zoneOf("도라표시패", d.dora),
+        palette((t) => {
+          if (d.dora.length < 5) d.dora.push(t);
+          render();
+        }),
+        tiny("깡을 했으면 여러 장일 수 있어요."),
+        next(d.dora.length ? "다음" : "없어요, 넘어갈게요")
+      ]],
+      riichi: () => ["리치를 걸었나요?", "1,000점을 내고 \"리치!\"를 외쳤는지 떠올려 보세요.", [
+        mine(),
+        pickOne([["아니요", "안 걸었어요", 0], ["네, 걸었어요", "리치", 1], ["첫 차례에 바로 걸었어요", "더블리치", 2]].map(([n, s, v]) => [n, s, () => {
+          d.riichi = v;
+          nextStep();
+        }, false]))
+      ]],
+      ura: () => ["뒷도라표시패는 무엇인가요?", "리치로 이기면 도라표시패 밑에 깔린 패도 볼 수 있어요.", [
+        zoneOf("뒷도라표시패", d.ura),
+        palette((t) => {
+          if (d.ura.length < 5) d.ura.push(t);
+          render();
+        }),
+        next(d.ura.length ? "다음" : "몰라요, 넘어갈게요")
+      ]],
+      seat: () => ["내 자리는 어디였나요?", "친(동)이면 점수를 더 많이 받아요.", [
+        seatRows(d, (k, v) => {
+          d[k] = v;
+          render();
+        }),
+        next("다음")
+      ]],
+      extra: () => {
+        const some = d.honba || d.ippatsu || d.haitei || d.kan || d.first;
+        return ["혹시 해당되는 게 있나요?", "드문 일이라 없을 때가 많아요. 있으면 눌러 주세요.", [
+          rareRows(d, (k, v) => {
+            d[k] = v;
+            render();
+          }),
+          next(some ? "점수 보기" : "없어요, 점수 보기")
+        ]];
+      }
+    }[C.step];
+    const [ask, help, body] = page();
+    return [h(
       "div",
-      { className: "card calc", id: "result" },
-      h("div", { className: "res" }, `${r.ten}점`, h("small", null, short(r))),
-      h("p", { className: "who" }, whoPays(q, r)),
-      answerBox(r, q).filter((x) => !/^(res|sub)$/.test(x.className)),
-      h("div", { className: "row" }, btn("해설 그림", () => showImage(q, true), "gold")),
-      h("div", { className: "sub" }, "리치에 건 1,000점은 넣지 않은 점수예요. ", h("a", { href: "/about.html#rule" }, "이 사이트가 쓰는 규칙"))
+      { className: "card calc", id: "ask" },
+      h("div", { className: "prog" }, h("span", null, `${at + 1} / ${steps.length - 1}`), at ? btn("← 이전", () => goStep(steps[at - 1])) : d.hand.length || d.melds.length ? wipeBtn() : null),
+      h("h2", null, ask),
+      h("p", { className: "help" }, help),
+      body
     )];
+  }
+  function zoneOf(name, list, hand) {
+    return h("div", { className: hand ? "zone handzone" : "zone" }, h("small", null, name, list.length ? " (누르면 빠져요)" : ""), h("div", { className: "tiles" }, (hand ? sortTiles(list) : list).map((t) => tile(t, () => {
+      list.splice(list.indexOf(t), 1);
+      C.changed = true;
+      render();
+    }))));
+  }
+  var wipeBtn = () => btn(C.wipe ? "한 번 더 누르면 지워져요" : "처음부터 다시", () => {
+    if (C.wipe) {
+      C.d = blank();
+      return goStep("hand");
+    }
+    C.wipe = true;
+    render();
+    setTimeout(() => {
+      if (!C.wipe) return;
+      C.wipe = false;
+      render();
+    }, 3e3);
+  });
+  function seatRows(d, set) {
+    const chips = (k, list) => list.map((name, i) => btn(name, () => set(k, i + 1), d[k] === i + 1 ? "on" : ""));
+    return [
+      row("내 자리", ...chips("jikaze", ["동(친)", "남", "서", "북"])),
+      row("지금 장", ...chips("bakaze", ["동", "남", "서", "북"]))
+    ];
+  }
+  function rareRows(d, set) {
+    const toggle = (k, name) => btn(name, () => set(k, !d[k]), d[k] ? "on" : "");
+    const kans = d.melds.some((m) => m.type.endsWith("kan"));
+    return [
+      h("div", { className: "row" }, d.riichi ? toggle("ippatsu", "리치하고 한 바퀴 안에 (일발)") : null, toggle("haitei", d.tsumo ? "맨 마지막 패로 (해저)" : "맨 마지막 버림패로 (하저)"), d.tsumo ? kans ? toggle("kan", "깡 하고 뽑은 패로 (영상)") : null : toggle("kan", "남이 깡 한 패로 (창깡)"), d.tsumo && !d.melds.length && !d.riichi ? toggle("first", d.jikaze === 1 ? "처음 받은 패로 바로 (천화)" : "첫 차례에 바로 (지화)") : null),
+      row("연장", btn("−", () => set("honba", Math.max(0, d.honba - 1)), "", !d.honba), h("b", null, `${d.honba}본장`), btn("+", () => set("honba", Math.min(20, d.honba + 1))))
+    ];
+  }
+  var short = (r) => r.yakuman ? r.name : `${r.rawHan}판 ${r.fu}부${r.name ? ` · ${r.name}` : ""}`;
+  function whoPays(q, r) {
+    const [a, b] = r.pay.match(/\d+/g);
+    if (!q.tsumo) return `버린 사람이 ${a}점을 내요.`;
+    return q.jikaze === 1 ? `세 사람이 각자 ${a}점씩 내요.` : `친이 ${b}점, 나머지 두 사람이 각자 ${a}점을 내요.`;
+  }
+  function resultView(d) {
+    const r = solve(d), closed = isMenzen(d);
+    if (C.changed) C.diff = r.error || C.last === null ? "" : C.last === r.ten ? "바꿔도 점수는 그대로예요" : `${C.last}점 → ${r.ten}점`;
+    C.changed = false;
+    if (!r.error) C.last = r.ten;
+    const set = (k, v) => {
+      d[k] = v;
+      C.changed = true;
+      render();
+    };
+    const chips = (k, list) => list.map(([v, name]) => btn(name, () => set(k, v), d[k] === v ? "on" : ""));
+    const doras = (k, name) => {
+      const el = zoneOf(name, d[k]);
+      if (C.pick === k) el.classList.add("sel");
+      el.onclick = () => {
+        C.pick = C.pick === k ? null : k;
+        render();
+      };
+      return el;
+    };
+    return [
+      h("div", { className: "bar2", role: "status" }, h("div", null, r.error ? [h("b", null, r.error.startsWith("역이 없어요") ? "아직 역이 없어요" : "앗, 다시 볼까요?"), h("small", null, r.error.startsWith("역이 없어요") ? "모양은 됐지만 역이 하나는 있어야 이길 수 있어요. 도라는 역이 아니에요." : r.error)] : [h("b", null, `${r.ten}점`), " ", short(r), h("small", null, whoPays(d, r)), C.diff ? h("small", { className: "diff" }, C.diff) : null])),
+      h(
+        "div",
+        { className: "card calc" },
+        h("h2", null, "이것저것 바꿔 보세요"),
+        h("p", { className: "help" }, "누를 때마다 위의 점수가 바로 바뀌어요."),
+        h("h3", null, "마지막 패가 이거였다면?"),
+        h("div", { className: "waits" }, waitsOf(d).map(({ t, r: x }) => h("button", { type: "button", className: t === d.win ? "on" : "", ariaLabel: label(t), on: () => set("win", t) }, h("i", { className: "t k-" + t }), h("small", null, x.error ? "역 없음" : `${x.ten}점`)))),
+        h("h3", null, "다른 답도 바꾸기"),
+        row("나온 법", ...chips("tsumo", [[false, "론"], [true, "쯔모"]])),
+        closed ? row("리치", ...chips("riichi", [[0, "없음"], [1, "리치"], [2, "더블리치"]])) : null,
+        seatRows(d, set),
+        rareRows(d, set),
+        h("div", { className: d.riichi ? "two" : "" }, doras("dora", "도라표시패"), d.riichi ? doras("ura", "뒷도라표시패") : null),
+        C.pick && (C.pick !== "ura" || d.riichi) ? h("div", { className: "tray" }, PALETTE.map((line) => h("div", { className: "tiles pal" }, line.map((t) => tile(t, () => {
+          if (d[C.pick].length < 5) d[C.pick].push(t);
+          C.changed = true;
+          render();
+        }))))) : h("p", { className: "sub" }, "도라 칸을 누르면 패를 더 넣을 수 있어요."),
+        h("div", { className: "row" }, btn("손패 고치기", () => goStep("hand")), wipeBtn())
+      ),
+      r.error ? null : h(
+        "div",
+        { className: "card calc", id: "result" },
+        h("h2", null, "왜 이 점수일까요?"),
+        answerBox(r, d).filter((x) => !/^(res|sub)$/.test(x.className)),
+        h("div", { className: "row" }, btn("해설 그림", () => showImage(d, true), "gold")),
+        h("div", { className: "sub" }, "리치에 건 1,000점은 넣지 않은 점수예요. ", h("a", { href: "/about.html#rule" }, "이 사이트가 쓰는 규칙"))
+      )
+    ];
+  }
+  function setTab(key) {
+    S.tab = key;
+    document.querySelector(".howto").hidden = key === "calc";
   }
   function render() {
     const q = S.q, r = solve(q);
     const tab = (key, name) => btn(name, () => {
       setTab(key);
-      history.replaceState(null, "", CALC ? "#calc" : location.pathname);
+      history.replaceState(null, "", key === "calc" ? "#calc" : location.pathname);
       render();
       scrollTo(0, 0);
     }, S.tab === key ? "on" : "");
@@ -3627,14 +3824,14 @@ ${up100(base * 2)}`;
       }, "fresh")
     );
     const save = h("div", { className: "row" }, btn("문제 그림", () => showImage(q, false), "gold"), btn("해설 그림", () => showImage(q, true), "gold"));
-    const body = CALC ? calcView() : S.tab === "make" ? [board(q), picker, save, editorView()] : [board(q), picker, ...solveView(q, r)];
+    const body = S.tab === "calc" ? calcView() : S.tab === "make" ? [board(q), picker, save, editorView()] : [board(q), picker, ...solveView(q, r)];
     document.getElementById("view").replaceChildren(...[nav, ...body].flat().filter(Boolean));
     persist();
   }
   // 첫 화면의 "내 패로 점수 계산하기"는 /score/#calc로 온다
   if (location.hash === "#calc") setTab("calc");
   addEventListener("hashchange", () => {
-    setTab(location.hash === "#calc" ? "calc" : CALC ? "solve" : S.tab);
+    setTab(location.hash === "#calc" ? "calc" : S.tab === "calc" ? "solve" : S.tab);
     render();
   });
   render();
