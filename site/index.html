@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김마작의 마작 연습장: 점수 맞히기와 나니키루</title>
-<meta name="description" content="리치마작 점수 퀴즈 몇판몇부(何翻何符), 뭘버릴까(나니키루, 何切る), 점수 계산법, 부 계산, 역 목록을 모은 무료 연습장이에요.">
+<meta name="description" content="리치마작 점수 퀴즈 몇판몇부(何翻何符), 나니키루(何切る), 점수 계산기, 점수표, 역 목록을 모은 무료 연습장이에요.">
 <meta name="google-adsense-account" content="ca-pub-0542794622304512">
 <link rel="canonical" href="https://kimmajak.web.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="김마작의 마작 연습장: 점수 맞히기와 나니키루">
-<meta property="og:description" content="리치마작 점수 퀴즈 몇판몇부(何翻何符), 뭘버릴까(나니키루, 何切る), 점수 계산법, 부 계산, 역 목록을 모은 무료 연습장이에요.">
+<meta property="og:description" content="리치마작 점수 퀴즈 몇판몇부(何翻何符), 나니키루(何切る), 점수 계산기, 점수표, 역 목록을 모은 무료 연습장이에요.">
 <meta property="og:url" content="https://kimmajak.web.app/">
 <meta property="og:image" content="https://kimmajak.web.app/og.png">
 <link rel="icon" href="/tiles/7z.svg">
@@ -18,8 +18,8 @@
 <style>
 *{box-sizing:border-box}
 html{background:#2a6ca4}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:28px 14px;color:#fdf6e3;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;background:linear-gradient(180deg,#43a176 0%,#2f8a82 48%,#3179b4 100%)}
-header{text-align:center;margin-bottom:22px}header p{margin:0;color:#fff;font-weight:700}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:20px 14px 12px;color:#fdf6e3;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;background:linear-gradient(180deg,#43a176 0%,#2f8a82 48%,#3179b4 100%)}
+header{text-align:center;margin-bottom:16px}header p{margin:0;color:#fff;font-weight:700}
 h1{margin:4px 0 0;font-size:clamp(25px,7.4vw,36px);line-height:1.3;font-weight:800}
 main{width:100%;max-width:860px;margin:0 auto;display:grid;gap:16px}
 .door{display:block;text-align:center;text-decoration:none;color:#fdf6e3;border:2px solid #e9cf92;border-radius:22px;padding:22px 14px 20px;box-shadow:0 10px 24px rgba(0,30,50,.22);transition:transform .12s}
@@ -31,11 +31,11 @@ main{width:100%;max-width:860px;margin:0 auto;display:grid;gap:16px}
 .tiles{display:flex;justify-content:center;gap:3px;margin:15px 0 18px}.tiles img{width:32px;height:43px;padding:3px;border-radius:5px;background:#f5f0eb;box-shadow:0 3px 0 #d9b25a}
 .tiles .up{transform:translateY(-9px);box-shadow:0 3px 0 #d9b25a,0 0 0 3px #ff8a1f}.tiles .gap{margin-left:9px}
 .go{display:inline-block;background:#ffd23f;color:#3a2500;border-radius:12px;padding:11px 26px;font-weight:700}
-.foot{display:block;margin:22px 0 0;padding:0 0 10px;text-align:center}.foot div{display:flex;flex-wrap:wrap;justify-content:center}.foot a{color:#fff;font-size:14.5px;font-weight:500;padding:9px 10px;text-decoration:none}.foot a:hover,.foot a[aria-current]{text-decoration:underline;text-underline-offset:4px}.foot .small a{font-size:13px;font-weight:400;opacity:.88}@media(max-width:520px){.foot div:first-child{max-width:320px;margin:0 auto}}
+.foot{display:block;margin:12px 0 0;padding:0 0 6px;text-align:center}.foot div{display:flex;flex-wrap:wrap;justify-content:center}.foot a{color:#fff;font-size:14.5px;font-weight:500;padding:9px 10px;text-decoration:none}.foot a:hover,.foot a[aria-current]{text-decoration:underline;text-underline-offset:4px}.foot .small a{font-size:13px;font-weight:400;opacity:.88}@media(max-width:520px){.foot div:first-child{max-width:320px;margin:0 auto}}
 #ad{max-width:860px;margin:16px auto 0;text-align:center}
-/* 첫 칸은 어디를 눌러도 점수 맞히기로, 작은 글씨만 화료계산으로 간다 */
-.score{position:relative;padding-bottom:10px}.main{text-decoration:none}.main::after{content:"";position:absolute;inset:0;border-radius:20px}.mini{position:relative;z-index:1;display:table;margin:4px auto 0;padding:10px 14px;color:#fdf6e3;font-size:15px;text-underline-offset:4px}.main:focus-visible{outline:0}.main:focus-visible::after,.mini:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
-@media(min-width:720px){main{grid-template-columns:1fr 1fr}.door{padding:34px 20px 30px}.score{padding-bottom:16px}}
+/* 문제 칸 아래 작은 칸 두 개 */
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sub a{display:block;padding:14px 8px;border-radius:18px;background:#fdf6e3;color:#2b2116;text-align:center;text-decoration:none;font-size:14px;line-height:1.45;box-shadow:0 8px 18px rgba(0,30,50,.18)}.sub b{display:block;margin-bottom:2px;font-size:18px;font-weight:800;color:#1a5c40}.sub a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}@media(min-width:720px){.sub{grid-column:1/-1;gap:16px}}
+@media(min-width:720px){main{grid-template-columns:1fr 1fr}.door{padding:34px 20px 30px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
 /* 제목 글꼴: Bagel Fat One (SIL OFL) */
 @font-face{font-family:Title;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+BB58}
@@ -57,21 +57,21 @@ header .sign{margin:0;font-family:Brush,'Pretendard Variable',sans-serif;font-we
 <body>
 <header><h1 class="sign">🀄 김마작x아보카도 🥑</h1></header>
 <main>
-<div class="door score">
+<a class="door score" href="/score/">
 <h2>화료는 했는데<br>점수를 모름🥵</h2>
 <p>이긴 손패를 보고 점수 맞히기</p>
 <div class="tiles"><img src="/tiles/2m.svg" alt="" width="30" height="40"><img src="/tiles/3m.svg" alt="" width="30" height="40"><img src="/tiles/4m.svg" alt="" width="30" height="40"><img src="/tiles/0p.svg" alt="" width="30" height="40"><img src="/tiles/6p.svg" alt="" width="30" height="40"><img src="/tiles/7p.svg" alt="" width="30" height="40"><img class="gap" src="/tiles/8p.svg" alt="" width="30" height="40"></div>
-<a class="go main" href="/score/">점수 맞히기</a>
-<a class="mini" href="/score/#calc">내 패로 점수 계산하기</a>
-</div>
+<span class="go">점수 맞히기</span>
+</a>
 <a class="door cut" href="/nanikiru/">
 <h2>뭘 버려야<br>할지 모름🤯</h2>
 <p>14장 중에 버릴 패 고르기</p>
 <div class="tiles"><img src="/tiles/3m.svg" alt="" width="30" height="40"><img src="/tiles/3m.svg" alt="" width="30" height="40"><img src="/tiles/6p.svg" alt="" width="30" height="40"><img src="/tiles/7p.svg" alt="" width="30" height="40"><img class="up" src="/tiles/8s.svg" alt="" width="30" height="40"><img src="/tiles/9s.svg" alt="" width="30" height="40"><img src="/tiles/7z.svg" alt="" width="30" height="40"></div>
 <span class="go">버릴 패 고르기</span>
 </a>
+<div class="sub"><a href="/score/#calc"><b>점수 계산기</b>방금 이긴 내 패,<br>몇 점인지 보기</a><a href="/guide/"><b>마작 안내</b>순서, 예절, 역,<br>점수표, 용어</a></div>
 </main>
-<footer class="foot"><div><a href="/guide/first.html">처음 마작 치는 날</a><a href="/guide/terms.html">용어 설명</a><a href="/guide/yaku.html">역 목록</a><a href="/guide/score.html">점수 계산법</a><a href="/guide/fu.html">부 계산</a></div><div class="small"><a href="/about.html">소개와 사용법</a><a href="/privacy.html">개인정보처리방침</a><a href="https://mahjongboard.tistory.com">마작보드 블로그</a></div></footer>
+<footer class="foot"><div class="small"><a href="/about.html">소개와 사용법</a><a href="/privacy.html">개인정보처리방침</a><a href="https://mahjongboard.tistory.com">마작보드 블로그</a></div></footer>
 <aside id="ad" hidden></aside>
 <script src="/ads.js" defer></script>
 </body>
