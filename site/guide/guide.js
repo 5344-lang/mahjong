@@ -84,6 +84,44 @@ function open() {
 }
 addEventListener("hashchange", () => { open(); scrollTo(0, 0); });
 open();
+// 탁자 고르기(amos 아모스, cn 중국탁). 점수 계산기와 같은 "mj-desk" 하나로 기억한다
+const root = document.documentElement, desks = document.querySelectorAll(".desk");
+function desk(k) {
+  root.dataset.desk = k;
+  for (const img of document.querySelectorAll("img[data-cn]")) {
+    img.dataset.amos ||= img.getAttribute("src");
+    img.src = img.dataset[k];
+  }
+  for (const b of document.querySelectorAll(".desk button")) b.setAttribute("aria-pressed", String(b.dataset.k === k));
+}
+for (const box of desks) {
+  box.setAttribute("role", "group");
+  box.setAttribute("aria-label", "탁자 고르기");
+  if (!box.classList.contains("small")) box.classList.add("chips");
+  for (const [k, name] of [["amos", "아모스"], ["cn", "중국탁"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = name;
+    b.dataset.k = k;
+    b.onclick = () => {
+      // 보던 칸(켜기, 이물질 등)을 바꾼 탁자에서도 그대로 연다
+      const name = document.querySelector(`.${root.dataset.desk} .pick > .on`)?.dataset.name;
+      const same = [...document.querySelectorAll(`.${k} .pick > [data-name]`)].find((x) => x.dataset.name === name);
+      if (same) on(same);
+      if (location.hash.startsWith("#machine-")) history.replaceState(null, "", "#machine");
+      try { localStorage.setItem("mj-desk", JSON.stringify(k)); } catch {}
+      desk(k);
+    };
+    box.append(b);
+  }
+}
+if (root.dataset.desk) desk(root.dataset.desk);
+for (const e of ["storage", "pageshow"]) addEventListener(e, () => {
+  let k = null;
+  try { k = JSON.parse(localStorage.getItem("mj-desk")); } catch {}
+  if (k && root.dataset.desk && k !== root.dataset.desk) desk(k);
+});
+
 // 점수표: 자와 친, 론과 쯔모
 const table = document.getElementById("table");
 if (table) {

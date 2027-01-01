@@ -2531,7 +2531,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
   use(stored && !solve(stored).error ? stored : randomQuestion());
   var persist = () => {
     store.set("mjq2", { q: S.q });
-    store.set("mjq-calc", { d: C.d, seat: C.seat, desk: C.desk });
+    store.set("mjq-calc", { d: C.d, seat: C.seat });
   };
   var shoutsOf = (q) => [q.tsumo ? "쯔모!" : "론!"];
   var flagsOf = (q) => [`${q.honba}본장 (연장)`, q.riichi === 1 && "리치", q.riichi === 2 && "더블리치", q.ippatsu && "일발", q.haitei && (q.tsumo ? "해저" : "하저"), q.kan && (q.tsumo ? "영상" : "창깡"), q.first && "첫 순 쯔모"].filter(Boolean);
@@ -3609,9 +3609,23 @@ ${up100(base * 2)}`;
   }
   // 점수 계산기: 한 화면의 맨 위에서 내 패를 넣고 빼면 아래가 따라 바뀐다. 문제 생성과 따로 저장한다
   var kept = store.get("mjq-calc") || {};
+  // 탁자(amos 아모스, cn 중국탁)는 마작 안내(guide/guide.js)와 같은 "mj-desk" 하나로 기억한다. 예전 설정은 계산기를 쓰던 사람 것만 잇는다
+  function deskNow() {
+    const k = store.get("mj-desk");
+    if (k === "cn" || k === "amos") return k;
+    return kept.desk === "avo" && (kept.seat || kept.d?.hand?.length) ? "cn" : "amos";
+  }
   // target 도라나 뒷도라를 넣는 중, call 운 패를 넣는 중, gone 방금 뺀 패(흐리게 남아 다시 누르면 돌아온다), undo 비우기 전 것
   var fresh = () => ({ target: null, call: null, pick: null, gone: { hand: [], dora: [], ura: [], win: null, meld: null }, undo: null, msg: "", last: null, had: null, now: "", changed: false, diff: "" });
-  var C = { d: clean(kept.d || {}), seat: !!kept.seat, desk: kept.desk === "amos" ? "amos" : "avo", ...fresh() };
+  var C = { d: clean(kept.d || {}), seat: !!kept.seat, desk: deskNow(), ...fresh() };
+  if (kept.desk) store.set("mj-desk", C.desk);
+  // 안내에서 탁자를 바꾸고 돌아오면 따라 바뀐다
+  for (const e of ["storage", "pageshow"]) addEventListener(e, () => {
+    const k = store.get("mj-desk") || C.desk;
+    if (k === C.desk) return;
+    C.desk = k;
+    render();
+  });
   var needOf = (d) => 13 - 3 * (d.melds.length + (C.gone.meld ? 1 : 0));
   var allOf = (d) => [...d.hand, ...d.melds.flatMap((m) => m.tiles)];
   var hasWind = (d) => [1, 2, 3, 4].some((n) => allOf(d).filter((t) => t === n + "z").length > 1);
@@ -3864,8 +3878,9 @@ ${up100(base * 2)}`;
     const count = h("div", { className: "led", role: "group", ariaLabel: `연장 ${d.honba}번` }, h("button", { type: "button", ariaLabel: "연장 한 번 더하기", tabIndex: -1, on: turn(1) }, h("span", { innerHTML: [...String(d.honba)].map(led).join("") })), h("div", { className: "turn" }, h("button", { type: "button", ariaLabel: "연장 한 번 빼기", disabled: !d.honba, on: turn(-1) }, "−"), h("b", null, "연장"), h("button", { type: "button", ariaLabel: "연장 한 번 더하기", disabled: d.honba === 20, on: turn(1) }, "+")));
     return [
       h("div", { className: "mat " + C.desk }, desk, h("div", { className: "edge" }, plate, count), h("button", { type: "button", className: "stick" + (d.riichi ? " lit" : ""), ariaPressed: !!d.riichi, disabled: !closed, on: () => set("riichi", d.riichi ? 0 : 1) }, h("i"), h("b", null, !closed ? "울면 리치를 못 해요" : d.riichi ? "리치했어요" : "리치 안 했어요"))),
-      h("div", { className: "under" }, h("p", null, C.seat ? "" : `${C.desk === "amos" ? "빨갛게" : "파랗게"} 불이 켜진 주사위 버튼(친)을 눌러 주세요.${hasWind(d) ? " 손에 바람패가 있어서 점수가 달라져요." : ""}`), h("div", { role: "group", ariaLabel: "탁자 고르기" }, [["avo", "아보카도 탁"], ["amos", "아모스"]].map(([k, name]) => h("button", { type: "button", className: C.desk === k ? "on" : "", ariaPressed: C.desk === k, on: () => {
+      h("div", { className: "under" }, h("p", null, C.seat ? "" : `${C.desk === "amos" ? "빨갛게" : "파랗게"} 불이 켜진 주사위 버튼(친)을 눌러 주세요.${hasWind(d) ? " 손에 바람패가 있어서 점수가 달라져요." : ""}`), h("div", { role: "group", ariaLabel: "탁자 고르기" }, [["amos", "아모스"], ["cn", "중국탁"]].map(([k, name]) => h("button", { type: "button", className: C.desk === k ? "on" : "", ariaPressed: C.desk === k, on: () => {
         C.desk = k;
+        store.set("mj-desk", k);
         render();
       } }, name))))
     ];
