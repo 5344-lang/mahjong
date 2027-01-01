@@ -67,3 +67,5 @@ li.page{text-align:center}li.page>b{display:block;margin:14px 0 2px;font-size:20
 .hub .t.lie{margin:0 4px;transform:translateY(4px) rotate(-90deg)}@media(max-width:520px){.t.lie{margin:0 4.5px;transform:translateY(4.5px) rotate(-90deg)}}@media(min-width:640px){.hub .t.lie{margin:0 6px;transform:translateY(6px) rotate(-90deg)}}
 /* 역 목록 칸의 국사무쌍 14장 */
 .koku{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:3% 2%;width:100%;height:100%;padding:3% 2%}.koku img{width:17.6%;height:29%;padding:1px;border-radius:3px;background:#f5f0eb;box-shadow:0 1px 0 #d9b25a}@media(min-width:640px){.koku img{border-radius:5px;padding:3px}}
+.terms .mini{gap:5px 7px}.mini .t{width:22px;height:30px;padding:2px}.mini .t.win{box-shadow:0 0 0 2px #e8871e}
+@media(max-width:520px){.terms{grid-template-columns:5.5em 1fr}.terms dt{padding-right:6px}}
