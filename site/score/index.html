@@ -151,7 +151,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
 .answers{display:grid;gap:9px}.answers button{min-height:60px;padding:10px 16px;border:1.5px solid #cdbf9c;border-radius:14px;text-align:left;font-size:17px;font-weight:700}.answers small{display:block;color:var(--mute);font-size:13.5px;font-weight:500}
 .oops{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:#fff3cf;color:#4a3500;font-size:14.5px;font-weight:600}.oops p{margin:0 0 6px}
 .bar2{position:sticky;top:0;z-index:3;margin:14px 0;padding:12px 16px;border-radius:14px;background:var(--felt2);color:#fff;box-shadow:0 4px 14px rgba(0,30,20,.3)}.bar2 b{font-size:29px;line-height:1.2}.bar2 small{display:block;font-size:14px;line-height:1.5}.bar2 .diff{color:#ffd23f;font-weight:700}
-.won{display:flex;flex-wrap:wrap;align-items:flex-end;gap:5px 6px;margin-bottom:9px}.won .tiles{flex-wrap:nowrap}.won .t{display:block;width:min(26px,calc((100vw - 74px)/14 - 1px));height:auto;aspect-ratio:3/4}.won .last .t{outline:2px solid #ffd23f;outline-offset:1px}
+.won{display:flex;justify-content:space-between;max-width:440px;margin-bottom:7px}.won .tiles{flex-wrap:nowrap}.won .t{display:block;width:min(27px,calc((100vw - 54px - var(--g)*7px)/var(--n) - 1px));height:auto;aspect-ratio:3/4}.won .hit{outline:2.5px solid #ffb02e;outline-offset:0}.bar2 .won small{margin-top:5px;text-align:center;font-size:11.5px;line-height:1.3;color:#f3e3b5}
 .headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.headrow .segs{flex:0 0 136px;background:#e6dcc2;border:0;box-shadow:none}.headrow .segs button{color:#5c5142}.headrow .segs button.on{background:var(--felt2);color:#fff}
 .more{margin:12px 0 0;border:1.5px solid #ddcfab;border-radius:14px;padding:0 12px}.more summary{min-height:56px;padding:9px 0}.more summary b{font-size:15.5px}.more summary small{display:block;margin-left:16px;color:var(--mute);font-size:13px;font-weight:500}.more[open]{padding-bottom:10px}
 .rare{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 8px}.rare button{padding:8px 11px;border:1.5px solid #cdbf9c;text-align:left;font-weight:700;line-height:1.35}.rare small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}.rare .on small{color:#dfece4}
@@ -2581,7 +2581,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       return el;
     }));
   };
-  function groupMap(r, q) {
+  function splitOf(r, q) {
     const all = sortTiles([...q.hand, q.win]), names = r.yakuInfo.map((y) => y[0]).filter((n2) => !/도라/.test(n2) && !SITUATION.includes(n2));
     let gs = r.groups, whole = r.whole || [];
     if (!gs.length) {
@@ -2589,6 +2589,10 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       gs = seven ? Array.from({ length: 7 }, (_, i) => ({ tiles: all.slice(i * 2, i * 2 + 2), yaku: ["치또이쯔"], quiet: true })) : [{ tiles: all, yaku: names, quiet: true }];
       whole = names;
     }
+    return { gs, whole };
+  }
+  function groupMap(r, q) {
+    const { gs, whole } = splitOf(r, q);
     let winLeft = true;
     const el = h("div", { className: "gmap" }, gs.map((g) => h(
       "div",
@@ -2632,9 +2636,9 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     i.src = src;
   });
   var FAMILY = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-  async function makeImage(q, r, withAnswer) {
+  async function makeImage(q, r, withAnswer, win) {
     try {
-      await document.fonts.load(`800 40px "Pretendard Variable"`, JSON.stringify([sections(r), q.memo, "김마작 화료는 했는데 점수를 모름 무슨 역일까 몇 판 부 점 장 가 친 쯔모 론 패 도라 표시 뒷 본 해설"]));
+      await document.fonts.load(`800 40px "Pretendard Variable"`, JSON.stringify([sections(r), q.memo, "김마작 화료는 했는데 점수를 모름 무슨 역일까 몇 판 부 점 장 가 친 쯔모 론 패 도라 표시 뒷 본 해설 나온 역 년 월 일 화 수 목 금 토 요일"]));
     } catch {
     }
     const cache = {};
@@ -2732,18 +2736,24 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     text("🀄 김마작x아보카도 🥑", W / 2, 60, "#fff", "center");
     try {
       await document.fonts.load("60px Title", "화료는 했는데 점수를 모름🥵");
+      if (win) await document.fonts.load("60px Win", "오늘의 화료");
     } catch {
     }
-    g.font = `64px Title, ${FAMILY}`;
+    const name = win ? "오늘의 화료" : "화료는 했는데 점수를 모름🥵";
+    g.font = `${win ? 76 : 64}px ${win ? "Win" : "Title"}, ${FAMILY}`;
     g.save();
     g.textAlign = "center";
     g.lineJoin = "round";
     g.strokeStyle = "#237a50";
     g.lineWidth = 12;
-    g.strokeText("화료는 했는데 점수를 모름🥵", W / 2, 150);
+    g.strokeText(name, W / 2, 150);
     g.restore();
-    text("화료는 했는데 점수를 모름🥵", W / 2, 150, "#fff", "center");
-    const top = 190, X = 52, R = W - X, GAP = 26;
+    text(name, W / 2, 150, "#fff", "center");
+    if (win) {
+      font(32, 700);
+      text(win.day, W / 2, 206, "#fff", "center");
+    }
+    const top = win ? 236 : 190, X = 52, R = W - X, GAP = 26;
     try {
       await shoutFont.load();
     } catch {
@@ -2785,7 +2795,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     const doras = [["도라표시패", q.dora], ["뒷도라표시패", q.riichi ? q.ura : []]].filter((d) => d[1].length);
     if (!doras.length) {
       putText("doraLabel", "도라 없음", 27, X, y);
-      y += 27 + GAP;
+      y += 27 + GAP + (win ? 50 : 0);
     } else {
       let dx = X;
       for (const [name, a] of doras) {
@@ -2798,10 +2808,10 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
     }
     const word = shoutsOf(q)[0], SH = 112;
     g.font = `100px Shout, ${FAMILY}`;
-    const sw = g.measureText(word).width, sy = y;
-    put("shout", (W - sw) / 2 - 10, sy, sw + 20, SH, () => {
+    const sw = g.measureText(word).width, sy = win ? y - (doras.length ? 30 + TH + GAP : 117 + GAP) : y, sx = win ? R - sw / 2 - 30 : W / 2;
+    put("shout", sx - sw / 2 - 10, sy, sw + 20, SH, () => {
       g.save();
-      g.translate(W / 2, sy + SH / 2 + 36);
+      g.translate(sx, sy + SH / 2 + 36);
       g.rotate(-4 * Math.PI / 180);
       g.font = `100px Shout, ${FAMILY}`;
       g.textAlign = "center";
@@ -2813,6 +2823,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       g.fillText(word, 0, 0);
       g.restore();
     });
+    if (!win) {
     y += SH + 48;
     const hand = sortTiles(q.hand), WG = 22;
     const tw = Math.min(84, Math.floor((R - X - WG) / (hand.length + 1)));
@@ -2841,22 +2852,24 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       }
       y += 38 + mh + 7 + GAP;
     }
+    }
     rect(28, top, W - 56, y - top, 36, "#1a5c40", "#e9cf92", 5);
     ops.forEach((f) => f());
     window.lastLayout = { boxes, card: { x: 28, y: top, w: W - 56, h: y - top } };
     y += 24;
-    if (withAnswer && r.groups.length) {
-      const count = r.groups.reduce((a, g2) => a + g2.tiles.length, 0), gap = 18;
-      const w = Math.min(56, Math.floor((W - 2 * P - gap * (r.groups.length - 1)) / count));
-      const labels = r.groups.map((g2) => [
-        [g2.name, "#2b2116"],
+    const split = win ? splitOf(r, q) : { gs: r.groups, whole: r.whole };
+    if (withAnswer && split.gs.length) {
+      const count = split.gs.reduce((a, g2) => a + g2.tiles.length, 0), gap = 18;
+      const w = Math.min(win ? 62 : 56, Math.floor((W - 2 * P - gap * (split.gs.length - 1)) / count));
+      const labels = split.gs.map((g2) => [
+        g2.name && [g2.name, "#2b2116"],
         g2.wait && [g2.wait, "#5c5142"],
         g2.fu && [`+${g2.fu}부`, "#a32d2d"],
-        ...g2.yaku.map((n) => [n.replace("역패 ", "역패·"), "#0f6e45"])
+        ...(g2.quiet ? [] : g2.yaku).map((n) => [n.replace("역패 ", "역패·"), "#0f6e45"])
       ].filter(Boolean));
-      const rowsMax = Math.max(...labels.map((l) => l.length));
+      const rowsMax = Math.max(0, ...labels.map((l) => l.length));
       font(30, 800);
-      const whole = r.whole.length ? wrap(`손패 전체로 되는 역: ${r.whole.join(", ")}`, W - 2 * P) : [];
+      const whole = split.whole.length ? wrap(`손패 전체로 되는 역: ${split.whole.join(", ")}`, W - 2 * P) : [];
       const hgt = 150 + w * 4 / 3 + rowsMax * 32 + (whole.length ? 16 + whole.length * 42 : 0);
       rect(28, y, W - 56, hgt, 36, "#fdf8ec");
       font(34, 800);
@@ -2869,15 +2882,15 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
         rect(kx - 18, y + 40, 18, 20, 4, null, label2 === "화료패" ? "#e8860c" : color, 4);
         kx -= 36;
       }
-      let gx = (W - count * w - gap * (r.groups.length - 1)) / 2;
+      let gx = (W - count * w - gap * (split.gs.length - 1)) / 2;
       let winLeft = true;
-      r.groups.forEach((g2, i) => {
+      split.gs.forEach((g2, i) => {
         const gw = g2.tiles.length * w;
         const color = g2.yaku.length ? "#0f6e45" : g2.fu ? "#a32d2d" : "#d9bd76";
         rect(gx - 7, y + 88, gw + 14, w * 4 / 3 + 22, 12, g2.yaku.length ? "#e2f1e8" : g2.fu ? "#f9e5e2" : null, color, g2.yaku.length || g2.fu ? 4 : 2);
         g2.tiles.forEach((t, j) => {
           draw(t, gx + j * w, y + 96, w);
-          if (winLeft && g2.wait && t === q.win) {
+          if (winLeft && (g2.wait || g2.quiet) && t === q.win) {
             winLeft = false;
             rect(gx + j * w + 2, y + 98, w - 4, w * 4 / 3 - 4, 7, null, "#e8860c", 5);
           }
@@ -2898,7 +2911,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
       y += 110;
     } else {
       const rows = [];
-      for (const [name, lines] of sections(r)) {
+      for (const [name, lines] of win ? [["나온 역", r.yakuInfo.map(([l, v]) => [l, v])]] : sections(r)) {
         rows.push({ head: name });
         for (const [l, v, why, set] of lines) {
           font(30, 800);
@@ -2951,6 +2964,18 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
         }
       }
       y += hgt;
+    }
+    if (win?.photo) {
+      const im = win.photo, pw = W - 56, ph = Math.round(pw * Math.min(1.15, Math.max(0.6, im.naturalHeight / im.naturalWidth)));
+      const k = Math.max(pw / im.naturalWidth, ph / im.naturalHeight), sw2 = pw / k, sh2 = ph / k;
+      y += 24;
+      g.save();
+      rect(28, y, pw, ph, 36, "#1a5c40");
+      g.clip();
+      g.drawImage(im, (im.naturalWidth - sw2) / 2, (im.naturalHeight - sh2) / 2, sw2, sh2, 28, y, pw, ph);
+      g.restore();
+      rect(28, y, pw, ph, 36, null, "#e9cf92", 5);
+      y += ph;
     }
     const out = document.createElement("canvas");
     out.width = W;
@@ -3777,7 +3802,15 @@ ${up100(base * 2)}`;
     };
     const chips = (k, list) => list.map(([v, name]) => btn(name, () => set(k, v), d[k] === v ? "on" : ""));
     const none = r.error && r.error.startsWith("역이 없어요");
-    const mine = h("div", { className: "won" }, h("div", { className: "tiles fix" }, sortTiles(d.hand).map((t) => h("i", { className: "t k-" + t }))), h("div", { className: "tiles fix last" }, h("i", { className: "t k-" + d.win })), d.melds.map((m) => h("div", { className: "tiles fix" }, m.tiles.map((t) => h("i", { className: "t k-" + t })))));
+    const won = r.error ? [{ tiles: sortTiles(d.hand) }, { tiles: [d.win], wait: 1 }, ...d.melds] : splitOf(r, d).gs;
+    let left = true;
+    const mine = h("div", { className: "won" }, won.map((g) => h("div", null, h("div", { className: "tiles" }, g.tiles.map((t) => {
+      const hit = left && (g.wait || g.quiet) && t === d.win;
+      if (hit) left = false;
+      return h("i", { className: "t k-" + t + (hit ? " hit" : "") });
+    })), g.name ? h("small", null, g.name) : null)));
+    mine.style.setProperty("--n", d.hand.length + 1 + d.melds.reduce((a, m) => a + m.tiles.length, 0));
+    mine.style.setProperty("--g", won.length - 1);
     mine.setAttribute("aria-label", `내 패 ${sortTiles(allOf(d)).map(label).join(", ")}, 나온 패 ${label(d.win)}`);
     const more = h("details", { className: "more", open: !!C.more }, h("summary", null, h("b", null, "일발, 뒷도라, 탁자 고치기"), h("small", null, chosen(d))), rareRows(d, set), d.riichi ? [h("button", { type: "button", className: "ura" + (C.pick === "ura" ? " sel" : ""), on: () => {
       C.pick = C.pick === "ura" ? null : "ura";
@@ -3844,126 +3877,8 @@ ${up100(base * 2)}`;
   };
   var showWin = (d) => {
     const q = clean(d), photo = C.photo, day = today();
-    return picture({ make: () => makeWin(q, solve(q), photo, day.text), downloads: () => downloads, filename: `hwaryo-${day.file}.png`, alt: "오늘의 화료 그림", title: "오늘의 화료" });
+    return picture({ make: () => makeImage(q, solve(q), true, { day: day.text, photo }), downloads: () => downloads, filename: `hwaryo-${day.file}.png`, alt: "오늘의 화료 그림", title: "오늘의 화료" });
   };
-  // 오늘의 화료 그림: 날짜, 점수, 내 패, 역, 맨 아래에 사진
-  async function makeWin(q, r, photo, day) {
-    const word = shoutsOf(q)[0], yaku = r.yaku.map(([n, v]) => [n, v]);
-    await Promise.allSettled([document.fonts.load("100px Win", "오늘의 화료0123456789점"), document.fonts.load("33px Brush", "김마작x아보카도"), shoutFont.load(), document.fonts.load(`800 40px "Pretendard Variable"`, JSON.stringify([yaku, day, short(r), "도라표시패 뒷도라표시패 연장 번 장 내가 친 바람"]))]);
-    const img = {};
-    for (const k of ["front", "back", ...allOf(q), q.win, ...q.dora, ...q.ura]) img[k] ||= await loadImg(TILES[k]);
-    const W = 1080, X = 56, cv = h("canvas"), g = cv.getContext("2d");
-    const font = (size, weight = 800, face = "") => g.font = `${weight} ${size}px ${face}${FAMILY}`;
-    const text = (s, x, y2, color, align = "left") => {
-      g.fillStyle = color;
-      g.textAlign = align;
-      g.fillText(s, x, y2);
-    };
-    const box = (x, y2, w, hh, rad, fill) => {
-      g.beginPath();
-      g.roundRect ? g.roundRect(x, y2, w, hh, rad) : g.rect(x, y2, w, hh);
-      g.fillStyle = fill;
-      g.fill();
-    };
-    const draw = (t, x, y2, w) => {
-      const hh = w * 4 / 3;
-      box(x + 1, y2 + 7, w - 2, hh, w * 0.12, "#d9b25a");
-      g.drawImage(t ? img.front : img.back, x, y2, w, hh);
-      if (t) g.drawImage(img[t], x + w * 0.08, y2 + hh * 0.08, w * 0.84, hh * 0.84);
-    };
-    // 자리를 먼저 재고 그린다
-    const hand = sortTiles(q.hand), HG = 26, n = hand.length + 1, tw = Math.min(88, Math.floor((W - 2 * X - HG - n * 3) / n)), th = tw * 4 / 3 + 7;
-    const info = [`${KAZE[q.bakaze - 1]}장`, C.seat && (q.jikaze === 1 ? "내가 친" : `내 바람 ${KAZE[q.jikaze - 1]}`), q.honba && `연장 ${q.honba}번`].filter(Boolean).join("  ·  ");
-    const MW = 60, doras = [["도라표시패", q.dora], ["뒷도라표시패", q.riichi ? q.ura : []]].filter((x) => x[1].length);
-    font(36);
-    const lines = [[]];
-    let lx = 0;
-    for (const [name, v] of yaku) {
-      const w = g.measureText(`${name} ${v}`).width + 56;
-      if (lx + w > W - 2 * X) {
-        lines.push([]);
-        lx = 0;
-      }
-      lines[lines.length - 1].push([name, v, w]);
-      lx += w + 14;
-    }
-    const pw = W - 2 * X + 24, ph = photo ? Math.round(pw * Math.min(1.15, Math.max(0.6, photo.naturalHeight / photo.naturalWidth))) : 0;
-    const top = 286, scoreH = 250, handY = top + scoreH, meldY = handY + th + 30, doraY = meldY + (q.melds.length ? MW * 4 / 3 + 40 : 0);
-    const cardEnd = doraY + (doras.length ? 54 + MW * 4 / 3 + 40 : 14), yakuY = cardEnd + 34, photoY = yakuY + lines.length * 84 + 18, H = photoY + (photo ? ph + 34 : 0) + 62;
-    cv.width = W;
-    cv.height = Math.round(H);
-    const bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#3f9d72");
-    bg.addColorStop(1, "#1f6a47");
-    g.fillStyle = bg;
-    g.fillRect(0, 0, W, H);
-    font(36, 600);
-    text(day, W / 2, 84, "#fff", "center");
-    font(118, 400, "Win, ");
-    text("오늘의 화료", W / 2, 222, "#ffd23f", "center");
-    box(28, top, W - 56, cardEnd - top, 40, "#154a33");
-    font(128, 400, "Win, ");
-    text(`${r.ten}점`, X + 6, top + 146, "#fff");
-    font(40);
-    text(short(r), X + 10, top + 208, "#f3e3b5");
-    font(30, 600);
-    text(info, X + 14 + (font(40), g.measureText(short(r)).width) + 26, top + 206, "#cfe3d7");
-    g.save();
-    g.translate(W - 190, top + 84);
-    g.rotate(-6 * Math.PI / 180);
-    font(104, 400, "Shout, ");
-    g.textAlign = "center";
-    g.lineJoin = "round";
-    g.lineWidth = 20;
-    g.strokeStyle = "#fff";
-    g.strokeText(word, 0, 36);
-    text(word, 0, 36, "#ff5a0a", "center");
-    g.restore();
-    let x = (W - n * (tw + 3) - HG) / 2;
-    for (const t of hand) {
-      draw(t, x, handY, tw);
-      x += tw + 3;
-    }
-    x += HG;
-    box(x - 7, handY - 7, tw + 14, th + 14, 14, "#ffd23f");
-    draw(q.win, x, handY, tw);
-    x = X;
-    for (const m of q.melds) {
-      m.tiles.forEach((t, i) => draw(m.type === "ankan" && (i === 0 || i === 3) ? null : t, x + i * (MW + 2), meldY, MW));
-      x += m.tiles.length * (MW + 2) + 16;
-    }
-    x = X;
-    for (const [name, list] of doras) {
-      font(28, 600);
-      text(name, x, doraY + 32, "#cfe3d7");
-      list.forEach((t, i) => draw(t, x + i * (MW + 2), doraY + 50, MW));
-      x += Math.max(g.measureText(name).width, list.length * (MW + 2)) + 44;
-    }
-    lines.forEach((line, i) => {
-      let px = (W - line.reduce((a, l) => a + l[2] + 14, -14)) / 2;
-      for (const [name, v, w] of line) {
-        const py = yakuY + i * 84;
-        box(px, py, w, 68, 34, "#fdf8ec");
-        font(36);
-        text(name, px + 24, py + 47, "#2b2116");
-        text(v, px + w - 24, py + 47, "#b3361f", "right");
-        px += w + 14;
-      }
-    });
-    if (photo) {
-      const px = (W - pw) / 2, s = Math.max(pw / photo.naturalWidth, ph / photo.naturalHeight), sw = pw / s, sh = ph / s;
-      box(px - 10, photoY - 10, pw + 20, ph + 20, 40, "#fff");
-      g.save();
-      g.beginPath();
-      g.roundRect ? g.roundRect(px, photoY, pw, ph, 32) : g.rect(px, photoY, pw, ph);
-      g.clip();
-      g.drawImage(photo, (photo.naturalWidth - sw) / 2, (photo.naturalHeight - sh) / 2, sw, sh, px, photoY, pw, ph);
-      g.restore();
-    }
-    g.font = `34px Brush, ${FAMILY}`;
-    text("김마작x아보카도", W / 2, H - 28, "#fff", "center");
-    return cv;
-  }
   function setTab(key) {
     S.tab = key;
     document.querySelector(".howto").hidden = key === "calc";
