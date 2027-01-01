@@ -169,7 +169,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
 /* 메뉴 네 개 */.site{align-items:flex-start}@media(max-width:374px){.site{gap:11px!important}.site a{font-size:13px!important}}
 /* 접힌 손패와 탁자 */
 .card.thin{padding-top:12px;padding-bottom:12px}.folded:has(+.headrow){margin-bottom:16px!important}.card button.folded{display:block;width:100%;margin:0;min-height:52px;padding:9px 12px;border:1.5px solid #ddcfab;border-radius:14px;background:#f3ead2;color:var(--ink,#2b2116);box-shadow:none;text-align:left;font-weight:500}.folded .strip{display:flex;gap:7px;margin-bottom:8px}.folded .mini{display:flex;gap:1px;min-width:0}.card .folded .t{display:block;flex:0 1 32px;width:32px;height:auto;aspect-ratio:3/4}.folded .sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;line-height:1.5}.folded .sum>b{margin-left:auto;color:#14603f;font-size:14px;text-decoration:underline;text-underline-offset:3px}.folded em{font-style:normal;font-weight:700;color:#b4470a}.folded .dora{display:flex;align-items:center;gap:5px;color:var(--mute)}.card .folded .dora .t{flex-basis:20px;width:20px}
-.card .see{position:sticky;bottom:10px;z-index:2;width:100%;min-height:54px;margin-top:8px;font-size:18px;box-shadow:0 4px 14px rgba(60,40,0,.28)}.card .shut{display:block;min-height:40px;margin:0 auto 6px;padding:0 14px;border:0;background:none;box-shadow:none;color:#14603f;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.card.calc .before{margin:0 0 12px;text-align:left;line-height:1.5}.before span{display:block}.card .see{position:sticky;bottom:10px;z-index:2;width:100%;min-height:54px;margin-top:8px;font-size:18px;box-shadow:0 4px 14px rgba(60,40,0,.28)}.card .shut{display:block;min-height:40px;margin:0 auto 6px;padding:0 14px;border:0;background:none;box-shadow:none;color:#14603f;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 넓은 화면에서 손패가 너무 커지지 않게 */
 .cells{max-width:470px;margin-inline:auto}
 /* 연장 글자 옆 −, +: 보이는 것은 작고 눌리는 자리는 넓다 */
@@ -3829,6 +3829,8 @@ ${up100(base * 2)}`;
     return [topBar(h("b", null, big), small), h(
       "div",
       { className: "card calc", id: "ask" },
+      // 13장이 찰 때까지 그대로 둔다. 도중에 사라지면 패 자리가 움직여 잘못 누른다
+      h("p", { className: "hint before" }, h("span", null, "장, 친, 연장은 아래 탁자에서 미리 맞춰 두세요."), " ", h("span", null, "치는 중에 쓰려면 함께 치는 분들께 먼저 양해를 구해 주세요.")),
       handGrid(d, need),
       n < 0 && !type && !C.target ? null : tray(d),
       h("div", { className: "cries" }, h("span", null, "운 패"), Object.entries(MELD).map(([k, v]) => btn(v, () => {
