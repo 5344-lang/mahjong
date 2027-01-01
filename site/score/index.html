@@ -3765,7 +3765,7 @@ ${up100(base * 2)}`;
     return h("div", { className: "doraline" }, part("dora", "도라표시패"), d.riichi && d.win ? part("ura", "뒷도라표시패") : null);
   }
   // 도라 줄과 탁자 그림은 어느 화면에서나 붙어 다닌다
-  var deskOf = (d) => tableView(d, (k, v) => {
+  var deskOf = (d) => deskView(d, (k, v) => {
     d[k] = v;
     C.changed = true;
     C.undo = null;
@@ -3885,7 +3885,7 @@ ${up100(base * 2)}`;
     return `<svg viewBox="0 0 16 28" aria-hidden="true">${Object.entries(seg).map(([k, p]) => `<polygon points="${p}"${on.includes(k) ? "" : ' class="off"'}/>`).join("")}</svg>`;
   };
   // 전동 탁자 가운데를 위에서 본 그림. 불은 친, 창은 바람과 연장, 봉은 리치
-  function tableView(d, set) {
+  function deskView(d, set) {
     const closed = isMenzen(d), oya = C.seat ? (5 - d.jikaze) % 4 : -1;
     // 내 자리에서 본 방향: 0 나, 1 오른쪽, 2 맞은편, 3 왼쪽. 차례는 친부터 오른쪽으로 돈다
     const lamp = (i) => h("button", { type: "button", className: `lamp at${i}` + (oya === i ? " lit" : ""), ariaPressed: oya === i, ariaLabel: `${["나", "하가, 오른쪽", "대가, 맞은편", "상가, 왼쪽"][i]}${oya === i ? ", 친" : ""}`, on: () => {
