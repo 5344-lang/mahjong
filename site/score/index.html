@@ -167,6 +167,11 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
 @media(max-width:340px){.more{padding:0 7px}.calc .more summary small{margin-left:14px}.desk{flex-basis:73%}.edge span{width:54px}.lamp{width:56px}.lamp small{gap:2px}.lamp b{font-size:12.5px}.lamp span{font-size:10px}.at0,.at2{left:calc(50% - 28px)}.at1{right:1px}.at3{left:-2px}.headrow h2{font-size:18px}.wait p{font-size:12px}.wait b{font-size:13.5px}.wait div{gap:5px}}
 .calc .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.calc .lbl{min-width:52px}
 /* 메뉴 네 개 */.site{align-items:flex-start}@media(max-width:374px){.site{gap:11px!important}.site a{font-size:13px!important}}
+/* 접힌 손패와 탁자 */
+.card.thin{padding-top:12px;padding-bottom:12px}.folded:has(+.headrow){margin-bottom:16px!important}.card button.folded{display:block;width:100%;margin:0;min-height:52px;padding:9px 12px;border:1.5px solid #ddcfab;border-radius:14px;background:#f3ead2;color:var(--ink,#2b2116);box-shadow:none;text-align:left;font-weight:500}.folded .strip{display:flex;gap:7px;margin-bottom:8px}.folded .mini{display:flex;gap:1px;min-width:0}.card .folded .t{display:block;flex:0 1 32px;width:32px;height:auto;aspect-ratio:3/4}.folded .sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;line-height:1.5}.folded .sum>b{margin-left:auto;color:#14603f;font-size:14px;text-decoration:underline;text-underline-offset:3px}.folded em{font-style:normal;font-weight:700;color:#b4470a}.folded .dora{display:flex;align-items:center;gap:5px;color:var(--mute)}.card .folded .dora .t{flex-basis:20px;width:20px}
+.card .see{position:sticky;bottom:10px;z-index:2;width:100%;min-height:54px;margin-top:8px;font-size:18px;box-shadow:0 4px 14px rgba(60,40,0,.28)}.card .shut{display:block;min-height:40px;margin:0 auto 6px;padding:0 14px;border:0;background:none;box-shadow:none;color:#14603f;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 넓은 화면에서 손패가 너무 커지지 않게 */
+.cells{max-width:470px;margin-inline:auto}
 /* 연장 글자 옆 −, +: 보이는 것은 작고 눌리는 자리는 넓다 */
 .led{display:flex;flex-direction:column;align-items:center}.edge .led>button{gap:0}.edge .turn{position:relative;display:flex;align-items:center;justify-content:center;width:84px;height:34px}.edge .turn button{position:absolute;top:0;bottom:0;width:50%;height:auto;min-height:0;justify-content:center;color:#cfe8da;font-size:19px;font-weight:600;line-height:1}.edge .turn button:first-child{left:0;align-items:flex-start;padding-left:7px}.edge .turn button:last-child{right:0;align-items:flex-end;padding-right:7px}.edge .turn button:disabled{opacity:.35}.edge .turn b{position:relative;color:#fff;z-index:1;pointer-events:none}@media(max-width:340px){.edge .turn{width:72px}}
 @font-face{font-family:Title;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+AE30}
@@ -3615,8 +3620,8 @@ ${up100(base * 2)}`;
     if (k === "cn" || k === "amos") return k;
     return kept.desk === "avo" && (kept.seat || kept.d?.hand?.length) ? "cn" : "amos";
   }
-  // target 도라나 뒷도라를 넣는 중, call 운 패를 넣는 중, gone 방금 뺀 패(흐리게 남아 다시 누르면 돌아온다), undo 비우기 전 것
-  var fresh = () => ({ target: null, call: null, pick: null, gone: { hand: [], dora: [], ura: [], win: null, meld: null }, undo: null, msg: "", last: null, had: null, now: "", changed: false, diff: "" });
+  // fold 패와 탁자를 한 줄로 접음, target 도라나 뒷도라를 넣는 중, call 운 패를 넣는 중, gone 방금 뺀 패(흐리게 남아 다시 누르면 돌아온다), undo 비우기 전 것
+  var fresh = () => ({ fold: false, target: null, call: null, pick: null, gone: { hand: [], dora: [], ura: [], win: null, meld: null }, undo: null, msg: "", last: null, had: null, now: "", changed: false, diff: "" });
   var C = { d: clean(kept.d || {}), seat: !!kept.seat, desk: deskNow(), ...fresh() };
   if (kept.desk) store.set("mj-desk", C.desk);
   // 안내에서 탁자를 바꾸고 돌아오면 따라 바뀐다
@@ -3766,6 +3771,25 @@ ${up100(base * 2)}`;
     C.undo = null;
     render();
   });
+  // 다 넣고 "점수 보기"를 누르면 접힌다. 누르던 자리가 움직이지 않게 저절로 접지는 않는다
+  var fold = (v) => () => {
+    // 마지막 패를 빠르게 두 번 누른 것이 버튼으로 넘어가지 않게 한다
+    if (v && Date.now() - (C.at || 0) < 400) return;
+    C.fold = v;
+    C.target = null;
+    render();
+  };
+  // 접힌 모습. 손패와 탁자를 작게 적고, 누르면 다시 펼쳐진다
+  function folded(d, hand) {
+    const small = (list) => h("span", { className: "mini" }, list.map((t) => h("i", { className: "t k-" + t })));
+    const seat = C.seat ? d.jikaze === 1 ? "내가 친" : `${KAZE[d.jikaze - 1]}가` : null;
+    return h(
+      "button",
+      { type: "button", className: "folded", ariaExpanded: false, on: fold(false) },
+      hand ? h("span", { className: "strip" }, small(sortTiles(d.hand)), d.melds.map((m) => small(m.tiles))) : null,
+      h("span", { className: "sum" }, h("span", null, `${KAZE[d.bakaze - 1]}장 · `, seat || h("em", null, "친 안 고름"), ` · 연장 ${d.honba} · ${d.riichi ? "리치" : isMenzen(d) ? "리치 안 함" : "울었음"}`), hand ? h("span", { className: "dora" }, d.dora.length ? ["도라표시패", small(d.dora)] : "도라 안 넣음") : null, h("b", null, "고치기"))
+    );
+  }
   // 누르는 패판. 네 장을 다 쓴 패는 못 누른다
   function tray(d) {
     const k = C.target, type = C.call, seen = [...allOf(d), ...d.dora, ...d.ura, d.win].filter(Boolean).map(norm);
@@ -3822,8 +3846,11 @@ ${up100(base * 2)}`;
     const base = { ...d, win: null, ippatsu: false, haitei: false, kan: false, first: false, ura: [] };
     const ron = waitsOf({ ...base, tsumo: false }), tsumo = waitsOf({ ...base, tsumo: true });
     const won = (r) => r.error ? h("em", null, "역 없음") : h("b", null, `${r.ten}점`);
-    const mine = h("div", { className: "card calc", id: "ask" }, handGrid(d, needOf(d)), doraRow(d), C.target ? tray(d) : null, deskOf(d));
-    if (!ron.length) return [topBar(h("b", null, "아직 완성이 안 돼요"), "바꿀 패를 누르면 빠져요."), mine];
+    const mine = (cta) => C.fold && cta ? h("div", { className: "card calc thin", id: "ask" }, folded(d, true)) : h("div", { className: "card calc", id: "ask" }, handGrid(d, needOf(d)), doraRow(d), C.target ? tray(d) : null, deskOf(d), cta ? h("button", { type: "button", className: "gold see", on: () => {
+      fold(true)();
+      if (C.fold) scrollTo(0, 0);
+    } }, "점수 보기") : null);
+    if (!ron.length) return [topBar(h("b", null, "아직 완성이 안 돼요"), "바꿀 패를 누르면 빠져요."), mine(false)];
     const noYaku = ron.some((x) => x.r.error);
     const go = (t, v) => () => {
       // 마지막 패를 빠르게 두 번 누른 것이 점수 누르기로 넘어가지 않게 한다
@@ -3834,12 +3861,13 @@ ${up100(base * 2)}`;
       C.gone.win = null;
       C.changed = true;
       C.msg = "";
+      C.fold = true;
       render();
       scrollTo(0, 0);
     };
     return [
       topBar(h("b", null, `${ron.length}가지 패로 이겨요`), C.msg || "진짜로 나왔으면 그 점수를 눌러 주세요."),
-      mine,
+      mine(true),
       h(
         "div",
         { className: "card calc" },
@@ -3962,7 +3990,7 @@ ${up100(base * 2)}`;
         "div",
         { className: "card calc" },
         r.error ? [handGrid(d, needOf(d)), doraRow(d), C.target ? tray(d) : null] : why(),
-        deskOf(d),
+        C.fold && !r.error ? folded(d, false) : [deskOf(d), r.error ? null : h("button", { type: "button", className: "shut", on: fold(true) }, "탁자 접기")],
         h("div", { className: "headrow" }, h("h2", null, "다른 패였다면?"), h("div", { className: "segs" }, chips("tsumo", [[false, "론"], [true, "쯔모"]]))),
         h("div", { className: "waits" }, waitsOf(d).map(({ t, r: x }) => h("button", { type: "button", className: t === d.win ? "on" : "", ariaLabel: label(t), on: () => set("win", t) }, h("i", { className: "t k-" + t }), h("small", null, x.error ? "역 없음" : `${x.ten}점`)))),
         more
