@@ -145,11 +145,12 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
 .tray.big{margin:14px 0 6px}.tray.big p{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--felt)}.tray.big p button{flex:none;padding:8px 13px;font-size:13.5px}.big .pal{margin:0 0 9px;gap:3px}.card .big .pal button.t{width:min(38px,calc((100% - 27px)/10))}.card .big .pal button.t:disabled{opacity:.25}
 .cries{display:flex;align-items:center;gap:6px;margin-top:10px}.cries span{flex:none;color:var(--mute);font-size:14px;font-weight:700;margin-right:2px}.cries button{flex:1;min-height:44px;padding:0 2px}
 .calc .gmap{--w:min(34px,calc((100cqw - 50px)/9))}.calc .gmap .t{cursor:pointer}.calc .gmap .gb:has(:nth-child(10)){--w:min(38px,calc((100cqw - 30px)/7));flex-wrap:wrap;justify-content:center;gap:7px 1px}
-.seat{display:flex;gap:10px;margin:8px 0}.desk{position:relative;flex:1 1 56%;height:168px;border-radius:18px;background:#1d2a48;border:6px solid #1a6b47;color:#fff}.desk button{position:absolute;padding:0;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.desk small{font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap}
+.mat{display:flex;gap:4px;height:168px;margin:8px 0;padding:6px;border-radius:18px;background:#1a6b47}.desk{position:relative;flex:0 0 70%;border-radius:13px;background:#1d2a48;color:#fff}.desk button{position:absolute;padding:0;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.desk small{font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap}
 .lamp{width:64px;height:46px}.lamp small{display:flex;align-items:center;gap:4px}.lamp b{font-size:13.5px;font-weight:800}.lamp span{font-size:11px;color:#b9c4e2}.at0 b{min-width:20px;padding:0 5px;border-radius:999px;background:#fff;color:#1d2a48;text-align:center}.lamp i{width:36px;height:24px;border-radius:6px;border:1.5px solid #55648a;background:#0b1225 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3cbe0' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/%3E%3C/svg%3E") center/18px no-repeat}.lamp.lit i{background-color:#2456ff;border-color:#a9c0ff;box-shadow:0 0 12px 3px #4b78ff}.desk .lamp.lit span{font-size:13px;font-weight:800;color:#ffd23f}
 .at0{left:calc(50% - 32px);bottom:35px}.at1{right:6px;top:37px}.at2{left:calc(50% - 32px);top:0}.at3{left:2px;top:37px}
 .desk .stick{left:12%;bottom:0;width:76%;height:36px;gap:3px}.stick i{width:84%;height:9px;border-radius:5px;border:1.5px dashed #8996b8}.stick.lit i{border:0;background:radial-gradient(circle at 50% 50%,#d3302a 0 3px,transparent 3.5px) #fff}.stick.lit small{color:#ffd23f}
-.boxes{flex:1 1 40%;display:grid;gap:6px;min-width:0}.boxes button{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;padding:4px 9px;border:1.5px solid #cdbf9c;border-radius:12px}.boxes small{font-size:12.5px;color:var(--mute);white-space:nowrap}.boxes b{display:flex;font-size:16px;color:var(--felt);white-space:nowrap}.boxes .t{width:24px;height:32px}.boxes .t+.t{margin-left:-16px}.boxes .sel{border-color:var(--felt2);background:#eef6f1}
+.desk .led{left:50%;top:46px;height:29px;transform:translateX(-50%)}.desk .led{flex-direction:row;gap:5px;padding:2px 7px!important;border:1.5px solid #55648a;border-radius:7px;background:#0a0d16}.desk .led.sel{border-color:#ffd23f}.led small{font-size:11px;color:#b9c4e2}.led span{display:flex;gap:2px;transform:skewX(-6deg)}.led svg{width:12px;height:21px;fill:#ff6a1f;filter:drop-shadow(0 0 3px rgba(255,106,31,.75))}.led .off{fill:#2b2430}
+.plate{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;border:0;background:none;color:#fff;box-shadow:none}.plate span{width:56px;height:46px;margin-bottom:7px;border-radius:6px;background:linear-gradient(#ff7a2b,#ee5a12);box-shadow:0 3px 0 #a83a06,0 6px 10px rgba(0,0,0,.28);display:grid;place-items:center}.plate i{width:34px;height:38px;background:center/contain no-repeat;filter:brightness(0)}.plate b{font-size:16px}.plate small{font-size:11.5px;color:#cfe6d8;white-space:nowrap}
 .panel{margin-top:10px;padding:10px 12px;border-radius:14px;background:#f3ead2}
 .answers{display:grid;gap:9px}.answers button{min-height:60px;padding:10px 16px;border:1.5px solid #cdbf9c;border-radius:14px;text-align:left;font-size:17px;font-weight:700}.answers small{display:block;color:var(--mute);font-size:13.5px;font-weight:500}
 .oops{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:#fff3cf;color:#4a3500;font-size:14.5px;font-weight:600}.oops p{margin:0 0 6px}
@@ -162,7 +163,7 @@ h1{-webkit-text-stroke:5px #237a50;paint-order:stroke fill;stroke-linejoin:round
 .rare{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 8px}.rare button{padding:8px 11px;border:1.5px solid #cdbf9c;text-align:left;font-weight:700;line-height:1.35}.rare small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}.rare .on small{color:#dfece4}
 .keep{display:flex;gap:10px;align-items:stretch}.keep .gold{flex:1;min-height:76px;font-size:17px}.addshot{flex:0 0 124px;border:2px dashed #b9a878;background:#fff;font-weight:700}.addshot small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}.shot{position:relative;flex:0 0 124px}.shot button:first-child{width:100%;height:76px;padding:0;border:0;overflow:hidden}.shot img{display:block;width:100%;height:100%;object-fit:cover}.shot .x{position:absolute;right:-8px;top:-10px;width:34px;height:34px;padding:0;border-radius:50%;background:#2b2116;color:#fff;border:2px solid #fff;font-size:18px;line-height:1}
 .waits{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.waits button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;padding:8px 6px 6px}.waits .t{display:block}.waits small{font-size:13px;font-weight:700}
-@media(max-width:340px){.more{padding:0 7px}.calc .more summary small{margin-left:14px}.seat{gap:6px}.desk{flex-basis:62%}.lamp{width:56px}.lamp small{gap:2px}.lamp b{font-size:12.5px}.lamp span{font-size:10px}.at0,.at2{left:calc(50% - 28px)}.at1{right:1px}.at3{left:-2px}.headrow h2{font-size:18px}.boxes button{padding:4px 7px}.boxes small{font-size:11.5px}.wait p{font-size:12px}.wait b{font-size:13.5px}.wait div{gap:5px}}
+@media(max-width:340px){.more{padding:0 7px}.calc .more summary small{margin-left:14px}.desk{flex-basis:73%}.plate span{width:48px;height:40px}.plate small{font-size:10.5px}.lamp{width:56px}.lamp small{gap:2px}.lamp b{font-size:12.5px}.lamp span{font-size:10px}.at0,.at2{left:calc(50% - 28px)}.at1{right:1px}.at3{left:-2px}.headrow h2{font-size:18px}.wait p{font-size:12px}.wait b{font-size:13.5px}.wait div{gap:5px}}
 .calc .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.calc .lbl{min-width:52px}
 </style>
 </head>
@@ -3829,6 +3830,12 @@ ${up100(base * 2)}`;
       )
     ];
   }
+  // 전자시계처럼 일곱 칸으로 켜지는 숫자
+  var led = (n) => {
+    const on = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"][n];
+    const seg = { a: "3,1 13,1 11,4 5,4", b: "14,2 14,12 12.5,13.2 11,11.5 11,5", c: "14,16 14,26 11,23 11,16.5 12.5,14.8", d: "3,27 13,27 11,24 5,24", e: "2,16 2,26 5,23 5,16.5 3.5,14.8", f: "2,2 2,12 3.5,13.2 5,11.5 5,5", g: "4,14 5.5,12.5 10.5,12.5 12,14 10.5,15.5 5.5,15.5" };
+    return `<svg viewBox="0 0 16 28" aria-hidden="true">${Object.entries(seg).map(([k, p]) => `<polygon points="${p}"${on.includes(k) ? "" : ' class="off"'}/>`).join("")}</svg>`;
+  };
   // 전동 탁자 가운데를 위에서 본 그림. 불은 친, 창은 바람과 연장, 봉은 리치
   function tableView(d, set) {
     const closed = isMenzen(d), oya = C.seat ? (5 - d.jikaze) % 4 : -1;
@@ -3845,14 +3852,16 @@ ${up100(base * 2)}`;
       "div",
       { className: "desk" },
       [0, 1, 2, 3].map(lamp),
+      h("button", { type: "button", className: "led" + (C.pick === "honba" ? " sel" : ""), ariaLabel: `연장 ${d.honba}번, 누르면 고치기`, on: open("honba") }, h("small", null, "연장"), h("span", { innerHTML: [...String(d.honba)].map(led).join("") })),
       h("button", { type: "button", className: "stick" + (d.riichi ? " lit" : ""), ariaPressed: !!d.riichi, disabled: !closed, on: () => set("riichi", d.riichi ? 0 : 1) }, h("i"), h("small", null, !closed ? "울면 리치 불가" : d.riichi ? "리치했어요" : "리치봉"))
     );
-    const box = (k, name, ...value) => h("button", { type: "button", className: C.pick === k ? "sel" : "", on: open(k) }, h("small", null, name), h("b", null, ...value));
-    const boxes = h("div", { className: "boxes" }, box("wind", "바람", `${KAZE[d.bakaze - 1]}장`), box("honba", "연장", `${d.honba}번`));
+    // 탁자 모서리에 놓는 주황색 장풍 표시
+    const south = d.bakaze !== 1, mark = h("i");
+    mark.style.backgroundImage = `url("${TILES[d.bakaze + "z"]}")`;
+    const plate = h("button", { type: "button", className: "plate", ariaLabel: `${KAZE[d.bakaze - 1]}장, 누르면 ${south ? "동" : "남"}장`, on: () => set("bakaze", south ? 1 : 2) }, h("span", null, mark), h("b", null, `${KAZE[d.bakaze - 1]}장`), h("small", null, `누르면 ${south ? "동" : "남"}장`));
     return [
-      h("div", { className: "seat" }, desk, boxes),
+      h("div", { className: "mat" }, desk, plate),
       C.seat ? null : h("p", { className: "sub" }, hasWind(d) ? "손에 바람패가 있어서 불이 켜진 주사위 버튼(친)을 눌러야 점수가 정확해요." : "불이 켜진 주사위 버튼(친)을 눌러 주세요."),
-      C.pick === "wind" ? h("div", { className: "panel" }, h("p", { className: "help" }, "탁자 창에 東이 보이면 동장, 南이면 남장이에요."), h("div", { className: "row" }, KAZE.map((name, i) => btn(`${name}장`, () => set("bakaze", i + 1), d.bakaze === i + 1 ? "on" : "")))) : null,
       C.pick === "honba" ? h("div", { className: "panel" }, h("p", { className: "help" }, "연장은 몇 번째인가요? 창에 보이는 숫자예요. 1번마다 300점이 더해져요."), h("div", { className: "row" }, btn("−", () => set("honba", Math.max(0, d.honba - 1)), "", !d.honba), h("b", null, `연장 ${d.honba}번`), btn("+", () => set("honba", Math.min(20, d.honba + 1))))) : null
     ];
   }
