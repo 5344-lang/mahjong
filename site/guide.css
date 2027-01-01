@@ -60,3 +60,5 @@ li.page{text-align:center}li.page>b{display:block;margin:14px 0 2px;font-size:20
 .js[data-desk=amos] .cn,.js[data-desk=cn] .amos{display:none}html:not(.js) .desk{display:none}.js #machine .pick>*>h3:first-child{position:absolute}
 .desk.chips{margin:12px 0}.desk.small{display:flex;justify-content:center;gap:6px;margin:4px 0 14px}.desk.small button{padding:9px 12px;border:0;background:none;color:var(--mute);font:600 14px/1.4 inherit;font-family:inherit;cursor:pointer}.desk.small [aria-pressed=true]{color:var(--felt2);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .sticks b small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+/* 마작 순서는 마지막 장에서만 문제로 가는 버튼을 보인다 */
+.js .topics:has(>#order.on):not(:has(#order .page.on:last-child))~.go{display:none}
