@@ -165,7 +165,7 @@ function render() {
     S.findOpen ? finder() : null,
     S.msg ? h('p', { className: 'note', role: 'status' }, S.msg) : null,
     S.done ? result() : [
-      h('div', { className: 'card ask' }, h('p', { className: 'hint' }, S.sel ? `${josa(name(S.sel), '을', '를')} 버릴까요?` : '14장 중에 버릴 패를 눌러 주세요'), Object.assign(btn(S.sel ? `${name(S.sel)} 버리기` : '패를 먼저 골라요', submit, 'cta'), { disabled: !S.sel })),
+      h('div', { className: 'card ask' }, S.sel ? h('p', { className: 'hint' }, `${josa(name(S.sel), '을', '를')} 버릴까요?`) : null, Object.assign(btn(S.sel ? `${name(S.sel)} 버리기` : '패를 먼저 골라요', submit, 'cta'), { disabled: !S.sel })),
       h('div', { className: 'row' }, btn('문제 그림', () => showImage(false)), btn('다른 문제', another), isDaily(S.no) ? null : btn('오늘의 문제', () => openNo(today())))],
 
     rules(),

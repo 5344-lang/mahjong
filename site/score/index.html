@@ -3681,7 +3681,7 @@ ${up100(base * 2)}`;
     return h(
       "div",
       { className: "bar2" + (points ? "" : " todo") },
-      h("div", { role: "status" }, big, h("small", null, small)),
+      h("div", { role: "status" }, big, small ? h("small", null, small) : null),
       C.undo && !any ? btn("되돌리기", () => {
         Object.assign(C, fresh(), C.undo);
         render();
@@ -3751,7 +3751,7 @@ ${up100(base * 2)}`;
       render();
       scrollTo(0, 0);
     } }, h("span", { className: "sum" }, h("span", null, `${KAZE[d.bakaze - 1]}장 · `, C.seat ? d.jikaze === 1 ? "내가 친" : `${KAZE[d.jikaze - 1]}가` : h("em", null, "친 안 고름"), ` · 연장 ${d.honba}`), h("b", null, "고치기")));
-    return h("div", { className: "card calc", id: "desk" }, h("p", { className: "hint before" }, h("span", null, "장, 친, 연장을 먼저 맞춰 두세요."), " ", h("span", null, "치는 중에 쓰려면 함께 치는 분들께 먼저 양해를 구해 주세요.")), deskView(d, change(d)), h("button", { type: "button", className: "gold done", on: () => {
+    return h("div", { className: "card calc", id: "desk" }, h("p", { className: "hint before" }, h("span", null, "치는 중에 쓰려면 함께 치는 분들께 먼저 양해를 구해 주세요.")), deskView(d, change(d)), h("button", { type: "button", className: "gold done", on: () => {
       C.ready = true;
       C.setAt = Date.now();
       render();
@@ -3815,7 +3815,7 @@ ${up100(base * 2)}`;
   }
   function handView(d, need) {
     const n = need - d.hand.length, type = C.call;
-    const [big, small] = type ? [`${MELD[type]}한 패를 눌러 주세요`, "안 울었으면 버튼을 한 번 더 눌러 주세요."] : n < 0 ? [`${-n}장을 빼 주세요`, `운 패가 있어서 손패는 ${need}장이면 돼요.`] : !d.hand.length && !d.melds.length ? C.undo ? ["패를 비웠어요", "잘못 눌렀으면 되돌릴 수 있어요."] : C.ready ? ["내 패 13장을 눌러 주세요", "이기기 한 장 전이면 돼요."] : ["탁자부터 맞춰 주세요", "그다음에 내 패 13장을 넣어요."] : [`${n}장만 더 눌러 주세요`, "잘못 넣은 패는 누르면 빠져요."];
+    const [big, small] = type ? [`${MELD[type]}한 패를 눌러 주세요`, "안 울었으면 버튼을 한 번 더 눌러 주세요."] : n < 0 ? [`${-n}장을 빼 주세요`, `운 패가 있어서 손패는 ${need}장이면 돼요.`] : !d.hand.length && !d.melds.length ? C.undo ? ["패를 비웠어요", "잘못 눌렀으면 되돌릴 수 있어요."] : C.ready ? ["내 패 13장을 눌러 주세요", "이기기 한 장 전이면 돼요."] : ["탁자부터 맞춰 주세요"] : [`${n}장만 더 눌러 주세요`, "잘못 넣은 패는 누르면 빠져요."];
     return [topBar(h("b", null, big), small), deskTop(d), h(
       "div",
       { className: "card calc", id: "ask" },
